@@ -23,6 +23,6 @@ Only the latest release gets security fixes. SaveWave Editor 1.31.0 and later in
 
 ## Downloads
 
-Download SaveWave Editor only from [savegarage.dev](https://savegarage.dev) or the
-[releases on this repository](https://github.com/NotHGM/save-garage/releases). Fake "GTA 6" tools spread malware; the
-site's [Safety page](https://savegarage.dev/safety) shows how to check a download.
+Download SaveWave Editor only from the [releases on this repository](https://github.com/clsbanks/savewave-editor/releases).
+Fake "GTA 6" tools spread malware. [CODE_SIGNING.md](CODE_SIGNING.md) explains how releases are signed, and
+`SHA256SUMS.txt` shows how to check a download.

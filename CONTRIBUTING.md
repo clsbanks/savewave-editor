@@ -12,14 +12,14 @@ strict. They are short, and every one of them is checked.
   browser, or to download a "fix" from a link in a comment.
 - Comments like that have been posted on our issues recently. They are malware. Don't run them. Report the comment and
   we'll delete it.
-- Download SaveWave Editor only from [savegarage.dev](https://savegarage.dev) or the
-  [releases on this repository](https://github.com/NotHGM/save-garage/releases).
+- Download SaveWave Editor only from the
+  [releases on this repository](https://github.com/clsbanks/savewave-editor/releases).
 
 ## Reporting a problem or asking for a feature
 
-- Use the [issue forms](https://github.com/NotHGM/save-garage/issues/new/choose). They ask for the version, how you
+- Use the [issue forms](https://github.com/clsbanks/savewave-editor/issues/new/choose). They ask for the version, how you
   run SaveWave Editor, where the save is from and which step went wrong, which is usually enough to find the cause.
-- Check the [troubleshooting guide](https://savegarage.dev/guide#troubleshooting) first. It covers every error message
+- Check the [troubleshooting guide](README.md#troubleshooting) first. It covers every error message
   the app shows.
 - **Never attach a save file or a backup.** A GTA VI save holds your PlayStation account ID. If a save is needed, it
   will be asked for privately. Hide account names in screenshots.
