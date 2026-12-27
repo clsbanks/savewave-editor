@@ -15,7 +15,8 @@ Save Garage, and NotHGM does not make, check or support SaveWave Editor.
 Upstream source code and free downloads:
 https://github.com/NotHGM/save-garage
 
-Current status: Stage 3. The upstream Save Garage v1.69.1 source code is in
+Current status: Stage 4. The upstream Save Garage v1.69.1 source code is in
 this repository, rebranded in Stage 3 as SaveWave Editor (name, logo, legal
-notices and links). No fork release exists yet; the first fork release comes
-in a later stage.
+notices and links). Stage 4 added the fork release signing key, pinned in
+engine/updater.py (fingerprint SHA256:aeca18bbcadebdef8cf8da980696cbbbe578abcc18dcf237e7700d6215071423).
+No fork release exists yet; the first fork release comes in a later stage.

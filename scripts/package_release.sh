@@ -6,7 +6,7 @@
 #   SHA256SUMS.txt
 # Each package holds build.json, the build marker engine/updater.py reads to update it: its flavour and version, and for
 # Windows and macOS the app files and launchers an update replaces and a fingerprint of the Python runtime (an update
-# that changes it has to be downloaded by hand). dev_scratch/ship.sh then signs SHA256SUMS.txt (scripts/sign_release.py).
+# that changes it has to be downloaded by hand). Sign SHA256SUMS.txt with scripts/sign_release.py before publishing.
 # Output goes to build_out/release, or to OUT=<folder>. Needs python3, curl and internet access.
 set -euo pipefail
 cd "$(dirname "$0")/.."

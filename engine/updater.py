@@ -53,11 +53,12 @@ else:
     import fcntl
 
 REPO = 'clsbanks/savewave-editor'
-# The public half of the release key (Ed25519, raw 32 bytes), fingerprint
-# SHA256:869f51ec785be3965a30092c9f9efab9a553096f3d6e95ed585ab691ab325e0a (the SHA-256 of these bytes). Only a
-# SHA256SUMS.txt signed with its private key is ever installed. The private key is kept by the maintainer, outside every
-# repository; scripts/sign_release.py signs each release with it.
-PUBLIC_KEY = bytes.fromhex('6f0bfbc6f95630242a67f5559cdc2254de0cc75f52b385075b21d56e9e8b3f51')
+# The public half of the SaveWave Editor fork release key (Ed25519, raw 32 bytes), fingerprint
+# SHA256:aeca18bbcadebdef8cf8da980696cbbbe578abcc18dcf237e7700d6215071423 (the SHA-256 of these bytes). Only a
+# SHA256SUMS.txt signed with its private key is ever installed. The private key is kept by the fork maintainer, outside
+# every repository (~/.config/savewave-release/ed25519.key); scripts/sign_release.py signs each release with it. This is
+# the fork's own key, separate from the upstream Save Garage release key.
+PUBLIC_KEY = bytes.fromhex('7dd9b91eef28c7b6b1846ad170374cf2a40581e338a6a1c596184820327048fa')
 USER_AGENT = 'SaveWaveEditor-update-check (+https://github.com/clsbanks/savewave-editor)'
 NOTES = 'https://github.com/clsbanks/savewave-editor/releases/tag/v%s'
 CHECK_EVERY = 6 * 3600                  # seconds between automatic checks

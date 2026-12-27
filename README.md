@@ -8,6 +8,7 @@ Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)
 - Fork source code: https://github.com/clsbanks/savewave-editor
 - Licence: [LICENSE](LICENSE) · Notice: [NOTICE](NOTICE) · Changes: [CHANGES.md](CHANGES.md) · Source note: [SOURCE.txt](SOURCE.txt)
 - Stage 3: the app is rebranded as SaveWave Editor, with its own name, logo, app icon and legal notices. The code comes from upstream Save Garage v1.69.1.
+- Stage 4: the fork has its own Ed25519 release signing key, pinned in `engine/updater.py` (fingerprint `SHA256:aeca18bbcadebdef8cf8da980696cbbbe578abcc18dcf237e7700d6215071423`). See [CODE_SIGNING.md](CODE_SIGNING.md).
 - The README text below is the upstream Save Garage README, kept for credit and reference. It describes upstream Save Garage, its official downloads, website and support links, not SaveWave Editor. SaveWave Editor has no release yet.
 
 ---

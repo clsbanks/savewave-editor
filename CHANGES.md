@@ -56,4 +56,22 @@ SaveWave Editor is a modified version of Save Garage and is not the official Sav
 - `.venv/Scripts/python -m compileall -q engine` passed with exit code 0. `node --check` passed for all `ui/*.js` files. All `ui/i18n/*.json` files parse as JSON. `node --test tests/boot_check.test.mjs` gave 16 passed.
 - `pytest` on 9 test modules (frozen data, updater on Windows, boot check, update prompt, updater proxy, black page, GarlicSaves header and sign-in, proxy detection) gave 124 passed and 2 failed. The 2 failures are proxy tests in `tests/test_garlic190_signin.py` and `tests/test_signin43_156.py`: they expect uppercase/lowercase proxy variable names that this Windows Python resolves differently. They are not from the rebrand. This is not a full test-suite pass, and no full-suite run was made in this stage.
 
-Next stage: set up the fork release key and publish the first SaveWave Editor build with its matching source.
+## 27 December 2026 - Stage 4: fork release signing key
+
+- Created the SaveWave Editor fork release key (Ed25519) with `scripts/sign_release.py keygen`. The private key is at `~/.config/savewave-release/ed25519.key` (mode 600) on the maintainer's computer. It is not in this repository, and it is not printed in logs or chat.
+- Public key: `7dd9b91eef28c7b6b1846ad170374cf2a40581e338a6a1c596184820327048fa`
+- Fingerprint: `SHA256:aeca18bbcadebdef8cf8da980696cbbbe578abcc18dcf237e7700d6215071423`
+- Pinned the fork public key in `engine/updater.py` (`PUBLIC_KEY`) in place of the upstream Save Garage key. The updater checks releases from `clsbanks/savewave-editor` and verifies `SHA256SUMS.txt` signatures with this fork key.
+- Updated `scripts/sign_release.py` to use the fork key folder `~/.config/savewave-release/ed25519.key` and the fork PEM example name.
+- Rewrote `CODE_SIGNING.md` for the fork: no Authenticode signing yet, the fork Ed25519 release key and how to sign a release.
+- Updated `README.md` and `SOURCE.txt` for Stage 4. No release was published in this stage.
+
+### Check after setting up the key (27 December 2026)
+
+- `scripts/sign_release.py pubkey` shows the public key and fingerprint above.
+- `scripts/sign_release.py sign` and `verify` passed on a test release folder with the three SaveWave Editor archive names for 1.69.1 (exit 0). `updater.verified_sums` accepted the signed list.
+- Tampered sums were refused with `bad_signature`. A changed archive file was refused with `does not match its SHA-256`. A signature from a different key was refused with `bad_signature`. `sign` with a different key was refused because it is not the pinned key.
+- Python compile check passed. `node --check ui/app.js` passed. 5 updater and boot test modules gave 48 passed.
+- Not done: no release was built, signed or published in this stage. A full test-suite run was not made.
+
+Next stage: publish the first SaveWave Editor build with its signed `SHA256SUMS.txt` and matching source.
