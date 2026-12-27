@@ -25,6 +25,28 @@ from the upstream Save Garage release key.
     checks it with the key pinned in `engine/updater.py`.
   - `python scripts/sign_release.py verify <release folder>` checks a signed release folder.
 
+## Release checklist
+
+1. Set the version in `engine/app.py` and update the docs. Commit and push to `main`. Make the release tag for that
+   commit (`git tag -a vX.Y.Z -m "SaveWave Editor X.Y.Z"`) and push the tag.
+2. On GitHub, run the **Portable packages** workflow with `tag` set to the release tag (for example `v1.69.1`). It
+   checks the tag against `engine/app.py`, builds and checks the Windows, macOS and Linux packages, and uploads them as
+   `savewave-editor-X.Y.Z-packages`. Download that artifact.
+3. Put the packages and a source archive made from the tag (`SaveWaveEditor-X.Y.Z-source.tar.gz`) in one release
+   folder. Make a `SHA256SUMS.txt` that lists every file in the folder except `SHA256SUMS.txt` and
+   `SHA256SUMS.txt.sig`, with LF line endings. Do not use the workflow's unsigned list as it is.
+4. Sign and check the folder:
+
+   ```
+   python scripts/sign_release.py sign <release folder>
+   python scripts/sign_release.py verify <release folder>
+   ```
+
+5. On GitHub, create a published release for the tag (not a draft or prerelease). Upload the Windows, macOS and Linux
+   packages, the source archive, `SHA256SUMS.txt` and `SHA256SUMS.txt.sig`. Write the release notes.
+6. Download the published files and run `python scripts/sign_release.py verify <download folder>` again. Confirm the
+   updater sees the new release and its files before you announce it.
+
 ## What protects every release
 
 - Every release carries a `SHA256SUMS.txt` that lists each file and its SHA-256.
