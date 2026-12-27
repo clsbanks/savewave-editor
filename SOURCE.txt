@@ -1,0 +1,19 @@
+SaveWave Editor source code, licence and credit
+===============================================
+
+Source code: https://github.com/clsbanks/savewave-editor
+Licence: GNU General Public License version 3 (GPL-3.0). See LICENSE and
+https://github.com/NotHGM/save-garage/blob/main/LICENSE
+Additional terms: see NOTICE and
+https://github.com/NotHGM/save-garage/blob/main/NOTICE
+
+Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)
+
+SaveWave Editor is a modified version of Save Garage. It is not the official
+Save Garage, and NotHGM does not make, check or support SaveWave Editor.
+
+Upstream source code and free downloads:
+https://github.com/NotHGM/save-garage
+
+Current status: Stage 1. The upstream source code and new branding will be
+added in later commits. No app release exists yet.
