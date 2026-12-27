@@ -32,9 +32,14 @@ from the upstream Save Garage release key.
 2. On GitHub, run the **Portable packages** workflow with `tag` set to the release tag (for example `v1.69.1`). It
    checks the tag against `engine/app.py`, builds and checks the Windows, macOS and Linux packages, and uploads them as
    `savewave-editor-X.Y.Z-packages`. Download that artifact.
-3. Put the packages and a source archive made from the tag (`SaveWaveEditor-X.Y.Z-source.tar.gz`) in one release
-   folder. Make a `SHA256SUMS.txt` that lists every file in the folder except `SHA256SUMS.txt` and
-   `SHA256SUMS.txt.sig`, with LF line endings. Do not use the workflow's unsigned list as it is.
+3. Build the release folder from the downloaded artifact and the tag with the helper. It copies the three packages,
+   makes `SaveWaveEditor-X.Y.Z-source.tar.gz` from the tag, writes `SHA256SUMS.txt` and checks every file with the
+   updater code before signing (use `--out <folder>` to pick another folder or `--force` to replace a non-empty one):
+
+   ```
+   python scripts/prepare_release.py vX.Y.Z <artifact zip or folder>
+   ```
+
 4. Sign and check the folder:
 
    ```
