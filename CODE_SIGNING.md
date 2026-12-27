@@ -47,8 +47,13 @@ from the upstream Save Garage release key.
    python scripts/sign_release.py verify <release folder>
    ```
 
-5. On GitHub, create a published release for the tag (not a draft or prerelease). Upload the Windows, macOS and Linux
-   packages, the source archive, `SHA256SUMS.txt` and `SHA256SUMS.txt.sig`. Write the release notes.
+5. On GitHub, create a published release for the tag (not a draft or prerelease). Then upload the signed folder and
+   update the release notes with the helper. It checks the signature before uploading, replaces files with the same
+   names, uploads `SHA256SUMS.txt` and `SHA256SUMS.txt.sig` last, and checks the uploaded sizes and notes on GitHub:
+
+   ```
+   python scripts/publish_release.py vX.Y.Z <release folder> --notes <notes file>
+   ```
 6. Download the published files and run `python scripts/sign_release.py verify <download folder>` again. Confirm the
    updater sees the new release and its files before you announce it.
 
