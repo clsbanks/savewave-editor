@@ -1,11 +1,14 @@
-"""Focused tests for scripts/prepare_release.py: a good release folder, a bad tag, a missing package and a bad checksum."""
+"""Focused tests for scripts/prepare_release.py: a good release folder, a bad tag, a missing package, a bad checksum,
+a zipped workflow artifact and --source-archive."""
 import hashlib
 import importlib.util
 import io
+import shutil
 import subprocess
 import tarfile
 import tempfile
 import unittest
+import zipfile
 from contextlib import redirect_stdout
 from pathlib import Path
 from unittest import mock
@@ -62,11 +65,14 @@ class PrepareReleaseTests(unittest.TestCase):
             patcher.start()
             self.addCleanup(patcher.stop)
 
-    def main(self, *extra):
+    def run_main(self, artifact, *extra):
         buf = io.StringIO()
         with redirect_stdout(buf):
-            code = prepare_release.main([TAG, str(self.artifact), '--out', str(self.out)] + list(extra))
+            code = prepare_release.main([TAG, str(artifact), '--out', str(self.out)] + list(extra))
         return code, buf.getvalue()
+
+    def main(self, *extra):
+        return self.run_main(self.artifact, *extra)
 
     def test_good_release_folder(self):
         code, printed = self.main()
@@ -114,6 +120,45 @@ class PrepareReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(prepare_release.Refused, 'does not match the artifact SHA256SUMS.txt'):
             self.main()
         self.assertFalse(self.out.exists())
+
+    def test_zipped_artifact(self):
+        zip_path = Path(self.td.name) / 'savewave-editor-1.0.0-packages.zip'
+        with zipfile.ZipFile(zip_path, 'w') as z:
+            for name, data in PACKAGES:
+                z.writestr(name, data)
+            z.writestr(SUMS, ''.join('%s  %s\n' % (sha256(data), name) for name, data in PACKAGES))
+        shutil.rmtree(self.artifact)
+
+        code, printed = self.run_main(zip_path)
+        self.assertEqual(code, 0)
+        expected = sorted([name for name, _ in PACKAGES] + [SOURCE, SUMS])
+        self.assertEqual(sorted(p.name for p in self.out.iterdir()), expected)
+        version, listed = prepare_release.updater.parse_sums((self.out / SUMS).read_bytes())
+        self.assertEqual(version, VERSION)
+        self.assertEqual(sorted(listed), sorted([name for name, _ in PACKAGES] + [SOURCE]))
+        self.assertIn('sign_release.py sign', printed)
+
+    def test_source_archive_option(self):
+        given = Path(self.td.name) / 'provided-source.tar.gz'
+        with tarfile.open(given, 'w:gz') as t:
+            app = b"VERSION = '1.0.0'\n"
+            info = tarfile.TarInfo('ProvidedSource/engine/app.py')
+            info.size = len(app)
+            t.addfile(info, io.BytesIO(app))
+            marker = b'from the provided source archive\n'
+            info = tarfile.TarInfo('ProvidedSource/marker.txt')
+            info.size = len(marker)
+            t.addfile(info, io.BytesIO(marker))
+
+        code, printed = self.main('--source-archive', str(given))
+        self.assertEqual(code, 0)
+        self.assertEqual((self.out / SOURCE).read_bytes(), given.read_bytes())
+        with tarfile.open(self.out / SOURCE, 'r:gz') as t:
+            self.assertIn('ProvidedSource/marker.txt', t.getnames())
+        version, listed = prepare_release.updater.parse_sums((self.out / SUMS).read_bytes())
+        self.assertEqual(version, VERSION)
+        self.assertEqual(listed[SOURCE], sha256(given.read_bytes()))
+        self.assertIn('copied from', printed)
 
 
 if __name__ == '__main__':
