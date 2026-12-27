@@ -74,4 +74,21 @@ SaveWave Editor is a modified version of Save Garage and is not the official Sav
 - Python compile check passed. `node --check ui/app.js` passed. 5 updater and boot test modules gave 48 passed.
 - Not done: no release was built, signed or published in this stage. A full test-suite run was not made.
 
-Next stage: publish the first SaveWave Editor build with its signed `SHA256SUMS.txt` and matching source.
+## 27 December 2026 - Stage 5: first public release (v1.69.1)
+
+- Published the first SaveWave Editor release on GitHub: https://github.com/clsbanks/savewave-editor/releases/tag/v1.69.1 . The release tag `v1.69.1` points at the release commit on `main`.
+- Release assets:
+  - `SaveWaveEditor-1.69.1-windows-x64.zip` (58,512,316 bytes, SHA-256 `eacefa0036c4888a1b4f368f2d1b6275daebd3ff75332d3bb70316417d36f5dc`): the portable Windows 10/11 build. It holds the app files, the official embeddable Python 3.14.10, `cryptography` 44.0.3, `psutil` 7.2.2 and their dependencies, `Start SaveWave Editor.bat`, `README.txt` and `build.json`. Built with the Windows steps of `scripts/package_release.sh`.
+  - `SaveWaveEditor-1.69.1-source.tar.gz`: the matching source at tag `v1.69.1`. GitHub also gives the tag's source zip and tar.gz on the release page.
+  - `SHA256SUMS.txt` and `SHA256SUMS.txt.sig`: the SHA-256 of the Windows zip and the source archive, signed with the fork Ed25519 release key (fingerprint `SHA256:aeca18bbcadebdef8cf8da980696cbbbe578abcc18dcf237e7700d6215071423`).
+- This first release has no macOS or Linux package. The updater on those systems reports no asset for 1.69.1 until such builds exist. The Windows files are not Authenticode signed (see `CODE_SIGNING.md`).
+- Updated the fork notice in `README.md` and the status in `SOURCE.txt` for the release.
+
+### Check before publishing (27 December 2026)
+
+- `engine/updater.py` unpacked the Windows zip and `check_package` accepted it as the Windows build of 1.69.1: 896 app files and 208 Python runtime files, with the runtime fingerprint in `build.json` matching.
+- Started the app from the unpacked zip with the embedded Python 3.14.10 (`app/engine/main.py --no-browser --port 7433 --host 127.0.0.1`). The embedded Python imported `cryptography` 44.0.3 and `psutil` 7.2.2. `GET /` returned HTTP 200, the title `SaveWave Editor: GTA VI save editor for PS5 and Xbox`, the footer `SaveWave Editor © 2026 CLS Enterprises.`, the exact credit line with its link, and the modified-version notice.
+- `python -m compileall -q engine` passed. `node --check` passed for all `ui/*.js` files. 5 updater and boot test modules gave 48 passed.
+- Not done in this stage: no full test-suite run; no macOS or Linux build; no browser visual check; no console test.
+
+Next stage: test a real update from the published 1.69.1 release and add macOS and Linux packages when they can be built and checked.
