@@ -79,9 +79,12 @@ SaveWave Editor is a modified version of Save Garage and is not the official Sav
 - Published the first SaveWave Editor release on GitHub: https://github.com/clsbanks/savewave-editor/releases/tag/v1.69.1 . The release tag `v1.69.1` points at the release commit on `main`.
 - Release assets:
   - `SaveWaveEditor-1.69.1-windows-x64.zip` (58,512,316 bytes, SHA-256 `eacefa0036c4888a1b4f368f2d1b6275daebd3ff75332d3bb70316417d36f5dc`): the portable Windows 10/11 build. It holds the app files, the official embeddable Python 3.14.10, `cryptography` 44.0.3, `psutil` 7.2.2 and their dependencies, `Start SaveWave Editor.bat`, `README.txt` and `build.json`. Built with the Windows steps of `scripts/package_release.sh`.
+  - `SaveWaveEditor-1.69.1-macos.zip` (42,256,734 bytes, SHA-256 `d73dbfd5446bd673f2c1020ef5576cbbbfb9d6cf99fa228f4554b5d3c6d9196c`): the macOS package with the app files, `Start SaveWave Editor.command`, `README.txt` and `build.json`. It uses the Mac's Python 3.9 or newer on first start. Not signed or notarised by Apple.
+  - `SaveWaveEditor-1.69.1-linux-x64.tar.gz` (68,125,967 bytes, SHA-256 `f924855250d707ac2841de4b607c3560fcdbdb86be894de20a7d582d271e3a08`): the self-contained Linux PyInstaller build with `SaveWaveEditor`, `_internal`, `README.txt` and `build.json`.
   - `SaveWaveEditor-1.69.1-source.tar.gz`: the matching source at tag `v1.69.1`. GitHub also gives the tag's source zip and tar.gz on the release page.
-  - `SHA256SUMS.txt` and `SHA256SUMS.txt.sig`: the SHA-256 of the Windows zip and the source archive, signed with the fork Ed25519 release key (fingerprint `SHA256:aeca18bbcadebdef8cf8da980696cbbbe578abcc18dcf237e7700d6215071423`).
-- This first release has no macOS or Linux package. The updater on those systems reports no asset for 1.69.1 until such builds exist. The Windows files are not Authenticode signed (see `CODE_SIGNING.md`).
+  - `SHA256SUMS.txt` and `SHA256SUMS.txt.sig`: the SHA-256 of the Windows, macOS and Linux packages and the source archive, signed with the fork Ed25519 release key (fingerprint `SHA256:aeca18bbcadebdef8cf8da980696cbbbe578abcc18dcf237e7700d6215071423`).
+- The macOS and Linux packages were added on 27 December 2026 after the first Windows-only upload. They were built from tag `v1.69.1` with `.github/workflows/portable-packages.yml` on Ubuntu, which runs `scripts/package_release.sh`. `SHA256SUMS.txt` and its signature were replaced with the list of all four files. The source archive at tag `v1.69.1` is unchanged.
+- The Windows files are not Authenticode signed (see `CODE_SIGNING.md`).
 - Updated the fork notice in `README.md` and the status in `SOURCE.txt` for the release.
 
 ### Check before publishing (27 December 2026)
@@ -89,6 +92,7 @@ SaveWave Editor is a modified version of Save Garage and is not the official Sav
 - `engine/updater.py` unpacked the Windows zip and `check_package` accepted it as the Windows build of 1.69.1: 896 app files and 208 Python runtime files, with the runtime fingerprint in `build.json` matching.
 - Started the app from the unpacked zip with the embedded Python 3.14.10 (`app/engine/main.py --no-browser --port 7433 --host 127.0.0.1`). The embedded Python imported `cryptography` 44.0.3 and `psutil` 7.2.2. `GET /` returned HTTP 200, the title `SaveWave Editor: GTA VI save editor for PS5 and Xbox`, the footer `SaveWave Editor © 2026 CLS Enterprises.`, the exact credit line with its link, and the modified-version notice.
 - `python -m compileall -q engine` passed. `node --check` passed for all `ui/*.js` files. 5 updater and boot test modules gave 48 passed.
-- Not done in this stage: no full test-suite run; no macOS or Linux build; no browser visual check; no console test.
+- After adding the macOS and Linux packages: `updater.unpack` and `check_package` accepted `SaveWaveEditor-1.69.1-macos.zip` (macos 1.69.1, 896 files) and `SaveWaveEditor-1.69.1-linux-x64.tar.gz` (linux 1.69.1, 854 files). The Linux build started on the Ubuntu runner (`--no-browser --port 7444 --host 127.0.0.1`) and served the SaveWave Editor page with the credit line and modified-version notice. The mac launcher passed `bash -n`, and its zip keeps the executable bit. The mac launcher was not run on a Mac.
+- Not done in this stage: no full test-suite run; no browser visual check; no console test; no run of the macOS package on a Mac.
 
 Next stage: test a real update from the published 1.69.1 release and add macOS and Linux packages when they can be built and checked.
