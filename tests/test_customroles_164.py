@@ -134,8 +134,8 @@ class Translations(unittest.TestCase):
                     self.assertTrue(v and v.strip())
                     self.assertNotEqual(v, k)                                             # translated, not English
                     self.assertEqual('£10' in v, '£10' in k)                              # the price as it is
-                    if 'Save Garage' in k:
-                        self.assertIn('Save Garage', v)
+                    if 'SaveWave Editor' in k:
+                        self.assertIn('SaveWave Editor', v)
                     if 'Discord' in k:
                         self.assertIn('Discord', v)
                     self.assertNotIn('—', v)

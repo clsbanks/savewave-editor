@@ -4,9 +4,11 @@ SaveWave Editor is a modified version of Save Garage. It is not the official Sav
 
 Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)
 
+- Fork owner: CLS Enterprises
 - Fork source code: https://github.com/clsbanks/savewave-editor
 - Licence: [LICENSE](LICENSE) · Notice: [NOTICE](NOTICE) · Changes: [CHANGES.md](CHANGES.md) · Source note: [SOURCE.txt](SOURCE.txt)
-- Stage 2: the code and files below come from upstream Save Garage v1.69.1 with no rebrand yet. The rest of this README is the upstream README.
+- Stage 3: the app is rebranded as SaveWave Editor, with its own name, logo, app icon and legal notices. The code comes from upstream Save Garage v1.69.1.
+- The README text below is the upstream Save Garage README, kept for credit and reference. It describes upstream Save Garage, its official downloads, website and support links, not SaveWave Editor. SaveWave Editor has no release yet.
 
 ---
 

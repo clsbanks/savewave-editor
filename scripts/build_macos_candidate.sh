@@ -1,6 +1,6 @@
 #!/bin/bash
 # CANDIDATE native-window macOS build (ad-hoc signed, for local verification only; NOT for release).
-# Builds build_out/candidate/dist/SaveGarage.app as universal2 with the pywebview native window, then an ad-hoc dmg.
+# Builds build_out/candidate/dist/SaveWaveEditor.app as universal2 with the pywebview native window, then an ad-hoc dmg.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$PWD"
@@ -8,7 +8,7 @@ OUT="build_out/candidate"
 rm -rf "$OUT"
 mkdir -p "$OUT"
 
-.venv/bin/python -m PyInstaller "$ROOT/engine/main.py" --name SaveGarage --windowed --onedir --noconfirm --clean --target-arch universal2 \
+.venv/bin/python -m PyInstaller "$ROOT/engine/main.py" --name SaveWaveEditor --windowed --onedir --noconfirm --clean --target-arch universal2 \
   --icon "$ROOT/assets/icon.icns" --osx-bundle-identifier io.github.nothgm.savegarage \
   --distpath "$OUT/dist" --workpath "$OUT/work" --specpath "$OUT" \
   --paths "$ROOT/engine" \
@@ -23,7 +23,7 @@ mkdir -p "$OUT"
   --collect-all webview --collect-all objc --collect-all AppKit --collect-all Foundation --collect-all WebKit \
   --collect-all Quartz --collect-all Security --collect-all UniformTypeIdentifiers --collect-submodules PyObjCTools
 
-APP="$OUT/dist/SaveGarage.app"
+APP="$OUT/dist/SaveWaveEditor.app"
 PLIST="$APP/Contents/Info.plist"
 # Native window: a normal app with a Dock icon and menu bar (NOT LSUIElement), so it looks like a program and can be quit.
 plutil -replace LSUIElement -bool false "$PLIST"
@@ -31,5 +31,5 @@ plutil -replace NSLocalNetworkUsageDescription -string "Finds your PS5 and moves
 plutil -replace NSHighResolutionCapable -bool true "$PLIST"
 codesign --force --deep --sign - "$APP"
 echo "=== app binary arch ==="
-lipo -archs "$APP/Contents/MacOS/SaveGarage"
+lipo -archs "$APP/Contents/MacOS/SaveWaveEditor"
 echo "Built $APP"

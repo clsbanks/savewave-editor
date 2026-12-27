@@ -4,7 +4,7 @@
 // game's own weapon family files). No three.js here: app.js reads the section with readWeapons() and hands build()'s
 // answer to the Viewer (viewer3d.js setPieces), which loads the files.
 //
-// Only Save Garage 1.57.0 and later read the section: older pages read the manifest keys they know and never look at
+// Only SaveWave Editor 1.57.0 and later read the section: older pages read the manifest keys they know and never look at
 // this one, so they have no 3D button for guns.
 //
 // THE FORMAT:

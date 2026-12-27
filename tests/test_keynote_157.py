@@ -179,7 +179,7 @@ console.log(JSON.stringify(out));
         for c in (kept, kept2):
             self.assertEqual((c['hint'], c['again'], c['ended']), ('upload_save_on_ps5', True, False))
             for w in ('The PS5 didn’t take the save', 'CE-120064-3', 'Delete the GTA VI save on the PS5.',
-                      'Start Data Transfer on the PS5 again and pick Save Garage.', 'Keep this page open: it waits for the PS5.', WORDS[0]):
+                      'Start Data Transfer on the PS5 again and pick SaveWave Editor.', 'Keep this page open: it waits for the PS5.', WORDS[0]):
                 self.assertIn(w, c['html'])
         self.assertNotIn(WORDS[0], first['html'])
         self.assertEqual((o['ended']['ended'], o['ended']['again']), (True, True))

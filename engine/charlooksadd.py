@@ -1,5 +1,5 @@
 # Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
-"""Add a character (Kerosene) (Save Garage 1.65.0, kerosene-165, EXPERIMENTAL, not tested on a PS5 yet). A panel in
+"""Add a character (Kerosene) (SaveWave Editor 1.65.0, kerosene-165, EXPERIMENTAL, not tested on a PS5 yet). A panel in
 Character looks (charlooks.py), in the NPC swap UI behind Experimental options. The community built this; it is
 replicated here in our own code. A player pastes ONE ped-appearance JSON dump (the format a PS5 mod menu / SixNG
 character dump saves, the same shape as the Vice Outfit JSON files) and it appears in the Character looks list as a
@@ -468,7 +468,7 @@ class Kept:
         return out
 
     def save(self, store):
-        """Write the store; False when the folder can't be written (the looks then last until Save Garage closes)."""
+        """Write the store; False when the folder can't be written (the looks then last until SaveWave Editor closes)."""
         try:
             self.path.parent.mkdir(parents=True, exist_ok=True)
             tmp = self.path.with_name(self.path.name + '.tmp')

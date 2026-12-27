@@ -1,5 +1,5 @@
-"""hungcopy-169: a start while something that never answers holds Save Garage's port (Discord, 23 Dec 2026: a black page
-that loaded for hours, on Windows, however often Save Garage was started again)."""
+"""hungcopy-169: a start while something that never answers holds SaveWave Editor's port (Discord, 23 Dec 2026: a black page
+that loaded for hours, on Windows, however often SaveWave Editor was started again)."""
 import json, os, pathlib, socket, subprocess, sys, tempfile, threading, time, types, unittest
 from unittest import mock
 
@@ -100,7 +100,7 @@ class MacWindow(unittest.TestCase):
 
     def test_the_usual_port(self):
         self.assertEqual(self.pick({100}), (100, None))
-        self.assertEqual(self.pick(set(), {100}), (100, None))      # a Save Garage that answers: its page is shown
+        self.assertEqual(self.pick(set(), {100}), (100, None))      # a SaveWave Editor that answers: its page is shown
 
     def test_a_taken_port(self):
         self.assertEqual(self.pick({102, 103}), (102, '102'))

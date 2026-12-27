@@ -1,29 +1,29 @@
-; Save Garage for Windows: the installer.
+; SaveWave Editor for Windows: the installer.
 ;
 ; NSIS 3 with Modern UI 2 for the window and nsDialogs for the pages, built on Linux by build_installer.sh with the
 ; makensis in electron-builder's cache (no Windows needed):
-;   ./build_installer.sh ["build/<version>/Save Garage"]  ->  build/<version>/SaveGarage-<version>-windows-x64-setup.exe
+;   ./build_installer.sh ["build/<version>/SaveWave Editor"]  ->  build/<version>/SaveWaveEditor-<version>-windows-x64-setup.exe
 ; build.sh runs it after every app build.
 ;
-; What it does (the decisions are the Inno Setup draft's, SaveGarage.iss, which this replaces):
+; What it does (the decisions are the Inno Setup draft's, SaveWaveEditor.iss, which this replaces):
 ; - Installs for the current Windows user only, without administrator rights. The folder is the player's choice, on
-;   any drive (the folder page, after the welcome page); %LOCALAPPDATA%\Programs\Save Garage is offered first. It has
+;   any drive (the folder page, after the welcome page); %LOCALAPPDATA%\Programs\SaveWave Editor is offered first. It has
 ;   to be one the engine's in-app updater can write to without administrator rights, so setup refuses Program Files,
 ;   the Windows folder, the top of a drive, network drives and UNC paths, the data folder, a folder holding other
-;   files (an earlier Save Garage is fine), and any folder it can't make a file in (sgCheckDir). An update or a
-;   reinstall uses the folder Save Garage is in (Apps & features' InstallLocation) without asking, unless the player
-;   clicks "Change folder": then Save Garage moves, and the old folder's copy is removed. The data folder never moves.
+;   files (an earlier SaveWave Editor is fine), and any folder it can't make a file in (sgCheckDir). An update or a
+;   reinstall uses the folder SaveWave Editor is in (Apps & features' InstallLocation) without asking, unless the player
+;   clicks "Change folder": then SaveWave Editor moves, and the old folder's copy is removed. The data folder never moves.
 ; - A Start menu shortcut and, if ticked on the last page, a desktop one. Both carry the taskbar ID the app sets
-;   (NotHGM.SaveGarage), so a pinned Save Garage and its window are one taskbar button.
+;   (NotHGM.SaveWaveEditor), so a pinned SaveWave Editor and its window are one taskbar button.
 ; - An entry in Apps & features (HKCU): name, version, publisher, icon, size and savegarage.dev.
-; - Updates: a running Save Garage is closed first, after asking, with "Save Garage.exe" --quit. That stops the engine
+; - Updates: a running SaveWave Editor is closed first, after asking, with "SaveWave Editor.exe" --quit. That stops the engine
 ;   properly, and the app asks its own user first when a PS5 transfer runs or the page has unsaved edits. app\ is
 ;   only replaced when the engine in it isn't newer than this setup's: the in-app updater may already have installed
 ;   a newer one, which must not be rolled back.
 ; - The uninstaller removes the program, app\ and the updater's .update\, and asks before deleting the data folder
-;   (%LOCALAPPDATA%\SaveGarage: downloaded saves, backups, PS5 pairings, the GarlicSaves sign-in, settings, the app's
+;   (%LOCALAPPDATA%\SaveWaveEditor: downloaded saves, backups, PS5 pairings, the GarlicSaves sign-in, settings, the app's
 ;   logs). By default the data stays.
-; - Silent: /S installs or updates with no questions (a running Save Garage is closed); /D=<folder> picks the folder,
+; - Silent: /S installs or updates with no questions (a running SaveWave Editor is closed); /D=<folder> picks the folder,
 ;   checked as the folder page checks it (exit code 2 when it's refused). The uninstaller's /S keeps the data;
 ;   "/S /deletedata" deletes it too.
 ; - A folder that refuses a file part way through (1.56.0, haydyboy20: "error writing to file python314.zip", then
@@ -46,7 +46,7 @@ Unicode true
   !endif
 !macroend
 !insertmacro sgRequire VERSION       ; the engine version in app\build.json, x.y.z
-!insertmacro sgRequire SOURCE_DIR    ; the app folder: Save Garage.exe, WebView2Loader.dll, app\
+!insertmacro sgRequire SOURCE_DIR    ; the app folder: SaveWave Editor.exe, WebView2Loader.dll, app\
 !insertmacro sgRequire ART_DIR       ; make_installer_art.py's output
 !insertmacro sgRequire ICON          ; the app's icon (.ico)
 !insertmacro sgRequire OUT_FILE
@@ -54,24 +54,24 @@ Unicode true
 !insertmacro sgRequire PAYLOAD_KB    ; what the app folder takes, in KB (these stubs leave the section instructions out)
 !insertmacro sgRequire MAX_DIR       ; the longest install folder path the app's files still fit under (MAX_PATH)
 
-!define APP "Save Garage"
-!define EXE "Save Garage.exe"
-!define UNINSTALLER "Uninstall Save Garage.exe"
-!define APP_ID "NotHGM.SaveGarage"
+!define APP "SaveWave Editor"
+!define EXE "SaveWave Editor.exe"
+!define UNINSTALLER "Uninstall SaveWave Editor.exe"
+!define APP_ID "CLS.SaveWaveEditor"
 ; the draft's AppId: permanent once released
 !define UNINST_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\{6B1E3C52-8F0A-4E1D-9B7C-5A2D4F6E8C31}"
-!define SITE "https://savegarage.dev"
+!define SITE "https://github.com/clsbanks/savewave-editor"
 !define WEBVIEW2_URL "https://developer.microsoft.com/microsoft-edge/webview2/"
 !define WEBVIEW2_CLIENT "Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
-!define COPYRIGHT "Copyright (C) 2026 NotHGM. GNU GPL v3 with the additional terms in NOTICE."
+!define COPYRIGHT "Copyright (C) 2026 CLS Enterprises. Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage). GNU GPL v3 with the additional terms in NOTICE."
 !define TAGLINE "Edit your GTA VI story save on PS5"
 !define DEFAULT_DIR "$LOCALAPPDATA\Programs\${APP}"
-!define DATA_DIR "$LOCALAPPDATA\SaveGarage"
+!define DATA_DIR "$LOCALAPPDATA\SaveWaveEditor"
 !getdllversion "${SOURCE_DIR}/${EXE}" SHELL_V_
 
 Name "${APP}"
-Caption "Save Garage setup"
-UninstallCaption "Remove Save Garage"
+Caption "SaveWave Editor setup"
+UninstallCaption "Remove SaveWave Editor"
 OutFile "${OUT_FILE}"
 InstallDir "${DEFAULT_DIR}"
 InstallDirRegKey HKCU "${UNINST_KEY}" "InstallLocation"
@@ -89,15 +89,15 @@ AutoCloseWindow true
 BrandingText " "
 SetFont "Segoe UI" 9
 CompletedText "Done"
-FileErrorText "Setup can't write this file:$\r$\n$\r$\n$0$\r$\n$\r$\nIf Save Garage is open, close it. Antivirus or Windows' Controlled folder access may also be blocking the folder: allow Save Garage's setup there. Then click Retry." \
-              "Setup can't write this file:$\r$\n$\r$\n$0$\r$\n$\r$\nIf Save Garage is open, close it. Antivirus or Windows' Controlled folder access may also be blocking the folder: allow Save Garage's setup there. Then click Retry."
+FileErrorText "Setup can't write this file:$\r$\n$\r$\n$0$\r$\n$\r$\nIf SaveWave Editor is open, close it. Antivirus or Windows' Controlled folder access may also be blocking the folder: allow SaveWave Editor's setup there. Then click Retry." \
+              "Setup can't write this file:$\r$\n$\r$\n$0$\r$\n$\r$\nIf SaveWave Editor is open, close it. Antivirus or Windows' Controlled folder access may also be blocking the folder: allow SaveWave Editor's setup there. Then click Retry."
 
 VIProductVersion "${VERSION}.0"
 VIFileVersion "${VERSION}.0"
 VIAddVersionKey /LANG=1033 "ProductName" "${APP}"
-VIAddVersionKey /LANG=1033 "CompanyName" "NotHGM"
+VIAddVersionKey /LANG=1033 "CompanyName" "CLS Enterprises"
 VIAddVersionKey /LANG=1033 "LegalCopyright" "${COPYRIGHT}"
-VIAddVersionKey /LANG=1033 "FileDescription" "Save Garage setup"
+VIAddVersionKey /LANG=1033 "FileDescription" "SaveWave Editor setup"
 VIAddVersionKey /LANG=1033 "FileVersion" "${VERSION}"
 VIAddVersionKey /LANG=1033 "ProductVersion" "${VERSION}"
 
@@ -128,12 +128,12 @@ VIAddVersionKey /LANG=1033 "ProductVersion" "${VERSION}"
 !define MUI_CUSTOMFUNCTION_UNGUIINIT un.sgGUIInit
 ; No "are you sure?" on Cancel: before Install nothing has happened yet, and during it Cancel is off.
 
-Var sgMutex          ; the app's single-instance mutex: Local\SaveGarage.Desktop.<id>
+Var sgMutex          ; the app's single-instance mutex: Local\SaveWaveEditor.Desktop.<id>
 Var sgOld            ; the installed engine version ("" when there is none)
 Var sgMode           ; install, update, reinstall or newer (the installed engine is newer than this setup's)
 Var sgKeepApp        ; 1: keep the installed app\ (its engine is newer)
-Var sgKeepExe        ; 1: keep the installed Save Garage.exe (it's newer)
-Var sgAsked          ; 1: the user agreed to close a running Save Garage
+Var sgKeepExe        ; 1: keep the installed SaveWave Editor.exe (it's newer)
+Var sgAsked          ; 1: the user agreed to close a running SaveWave Editor
 Var sgWebView2       ; 1: the WebView2 Runtime is installed
 Var sgHC             ; 1: high contrast is on (then the system's colours stay)
 Var sgFontOK         ; 1: ArchivoSG.ttf is loaded
@@ -149,8 +149,8 @@ Var sgDeleteData     ; uninstaller: 1 to delete the data folder
 Var sgHeadTitle
 Var sgHeadSub
 Var sgHorizon        ; the sunset line under the header
-Var sgPrev           ; the folder Save Garage is installed in now ("" when it isn't)
-Var sgAppDir         ; the folder whose Save Garage is closed before the files change: $sgPrev, else $INSTDIR
+Var sgPrev           ; the folder SaveWave Editor is installed in now ("" when it isn't)
+Var sgAppDir         ; the folder whose SaveWave Editor is closed before the files change: $sgPrev, else $INSTDIR
 Var sgChange         ; 1: the player clicked "Change folder" on the welcome page of an update or reinstall
 Var sgDirEdit        ; the folder page's box, its line about space, and what was typed in it
 Var sgDirInfo
@@ -158,7 +158,7 @@ Var sgDirText
 Var sgDirWhy         ; sgCheckDir's answer: what's wrong with the folder ("" when it's fine), and the folder written out
 Var sgDirPath
 Var sgWriting        ; 1 while the section writes the app's files: a stop then is a write that failed part way
-Var sgFresh          ; 1: the install folder had no Save Garage in it before (a failed write's files are taken away)
+Var sgFresh          ; 1: the install folder had no SaveWave Editor in it before (a failed write's files are taken away)
 Var sgWriteAsked     ; 1: sgWriteRetry has asked already
 Var sgAbortSub       ; the progress page's subtitle when setup didn't finish
 
@@ -169,7 +169,7 @@ Page custom sgFolder sgFolderLeave
 !define MUI_PAGE_HEADER_TEXT "$sgHeadTitle"
 !define MUI_PAGE_HEADER_SUBTEXT "$sgHeadSub"
 !define MUI_PAGE_CUSTOMFUNCTION_SHOW sgProgressShow
-!define MUI_INSTFILESPAGE_FINISHHEADER_TEXT "Save Garage is installed"
+!define MUI_INSTFILESPAGE_FINISHHEADER_TEXT "SaveWave Editor is installed"
 !define MUI_INSTFILESPAGE_FINISHHEADER_SUBTEXT " "
 !define MUI_PAGE_CUSTOMFUNCTION_LEAVE sgProgressLeave
 !define MUI_INSTFILESPAGE_ABORTHEADER_TEXT "Setup didn't finish"
@@ -186,9 +186,9 @@ UninstPage custom un.sgConfirm un.sgConfirmLeave
 !define MUI_PAGE_HEADER_TEXT "$sgHeadTitle"
 !define MUI_PAGE_HEADER_SUBTEXT "$sgHeadSub"
 !define MUI_PAGE_CUSTOMFUNCTION_SHOW un.sgProgressShow
-!define MUI_INSTFILESPAGE_FINISHHEADER_TEXT "Save Garage is removed"
+!define MUI_INSTFILESPAGE_FINISHHEADER_TEXT "SaveWave Editor is removed"
 !define MUI_INSTFILESPAGE_FINISHHEADER_SUBTEXT " "
-!define MUI_INSTFILESPAGE_ABORTHEADER_TEXT "Save Garage wasn't removed"
+!define MUI_INSTFILESPAGE_ABORTHEADER_TEXT "SaveWave Editor wasn't removed"
 !define MUI_INSTFILESPAGE_ABORTHEADER_SUBTEXT "Close this window, and try again when you're ready."
 !insertmacro MUI_UNPAGE_INSTFILES
 
@@ -276,8 +276,8 @@ ReserveFile /plugin System.dll
 ; -------------------------------------------------------------------------- functions for setup and the uninstaller
 !macro sgShared UN
 
-; The name of the app's single-instance mutex (Program.cs, SingleInstance): "Local\SaveGarage.Desktop." and the first
-; 16 hex digits, upper case, of SHA-256 over the user's SID as text. With it, "is Save Garage running?" has the same
+; The name of the app's single-instance mutex (Program.cs, SingleInstance): "Local\SaveWaveEditor.Desktop." and the first
+; 16 hex digits, upper case, of SHA-256 over the user's SID as text. With it, "is SaveWave Editor running?" has the same
 ; answer here as in the app, whatever folder it runs from.
 Function ${UN}sgMutexName
   Push $0
@@ -330,7 +330,7 @@ Function ${UN}sgMutexName
             IntFmt $0 "%02X" $0
             StrCpy $5 "$5$0"
           ${Next}
-          StrCpy $sgMutex "Local\SaveGarage.Desktop.$5"
+          StrCpy $sgMutex "Local\SaveWaveEditor.Desktop.$5"
         ${EndIf}
         System::Free $3
         System::Call 'advapi32::CryptDestroyHash(p r2)'
@@ -348,9 +348,9 @@ Function ${UN}sgMutexName
   Pop $0
 FunctionEnd
 
-; Pushes 1 when Save Garage is running for this user (its mutex exists), else 0. Without a mutex name (if it couldn't
-; be worked out), a locked Save Garage.exe in the install folder counts as running. The install folder here is
-; $sgAppDir: the one Save Garage runs from, which isn't $INSTDIR while setup moves it to another folder.
+; Pushes 1 when SaveWave Editor is running for this user (its mutex exists), else 0. Without a mutex name (if it couldn't
+; be worked out), a locked SaveWave Editor.exe in the install folder counts as running. The install folder here is
+; $sgAppDir: the one SaveWave Editor runs from, which isn't $INSTDIR while setup moves it to another folder.
 Function ${UN}sgRunning
   Push $0
   Push $1
@@ -414,9 +414,9 @@ Function ${UN}sgWaitForFiles
   Pop $0
 FunctionEnd
 
-; Closes a running Save Garage the way it wants to be closed: "Save Garage.exe" --quit, which asks the running copy to
+; Closes a running SaveWave Editor the way it wants to be closed: "SaveWave Editor.exe" --quit, which asks the running copy to
 ; quit and returns once it has (the app asks its user first when it's busy with the PS5 or has unsaved edits).
-; Pushes 0 when Save Garage isn't running any more, 1 when the user gave up.
+; Pushes 0 when SaveWave Editor isn't running any more, 1 when the user gave up.
 Function ${UN}sgCloseApp
   Push $0
   Push $1
@@ -428,11 +428,11 @@ Function ${UN}sgCloseApp
       ${ExitDo}
     ${EndIf}
     ${If} $sgAsked != 1
-      MessageBox MB_YESNO|MB_ICONQUESTION "Save Garage is open, and setup needs to close it first.$\r$\n$\r$\nClose Save Garage now?" /SD IDYES IDYES +2
+      MessageBox MB_YESNO|MB_ICONQUESTION "SaveWave Editor is open, and setup needs to close it first.$\r$\n$\r$\nClose SaveWave Editor now?" /SD IDYES IDYES +2
         Goto sgCloseGaveUp
       StrCpy $sgAsked 1
     ${EndIf}
-    DetailPrint "Closing Save Garage…"
+    DetailPrint "Closing SaveWave Editor…"
     SetDetailsPrint none                       ; (ExecWait would put its command line on the status line)
     ${If} ${FileExists} "$sgAppDir\${EXE}"
       ExecWait '"$sgAppDir\${EXE}" --quit' $1
@@ -463,7 +463,7 @@ Function ${UN}sgCloseApp
     ${If} $0 = 0
       ${ExitDo}
     ${EndIf}
-    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Save Garage is still open. It may be finishing something with your PS5.$\r$\n$\r$\nWait for it to finish, or close it yourself, then click Retry." /SD IDCANCEL IDRETRY +2
+    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "SaveWave Editor is still open. It may be finishing something with your PS5.$\r$\n$\r$\nWait for it to finish, or close it yourself, then click Retry." /SD IDCANCEL IDRETRY +2
       Goto sgCloseGaveUp
   ${Loop}
   Pop $2
@@ -763,7 +763,7 @@ Function .onInit
   ${EndIf}
   StrCpy $4 0
   ${Do}
-    System::Call 'kernel32::CreateMutexW(p 0, i 0, w "Local\SaveGarage.Setup") p .r0 ?e'
+    System::Call 'kernel32::CreateMutexW(p 0, i 0, w "Local\SaveWaveEditor.Setup") p .r0 ?e'
     Pop $1
     ${If} $1 <> 183
     ${OrIf} $3 <> 1
@@ -775,19 +775,19 @@ Function .onInit
     IntOp $4 $4 + 1
   ${Loop}
   ${If} $1 = 183
-    MessageBox MB_OK|MB_ICONINFORMATION "Save Garage setup is already open." /SD IDOK
+    MessageBox MB_OK|MB_ICONINFORMATION "SaveWave Editor setup is already open." /SD IDOK
     Abort
   ${EndIf}
   ${IfNot} ${RunningX64}
   ${OrIfNot} ${AtLeastBuild} 17763
-    MessageBox MB_OK|MB_ICONSTOP "Save Garage needs 64-bit Windows 10 (version 1809 or later) or Windows 11." /SD IDOK
+    MessageBox MB_OK|MB_ICONSTOP "SaveWave Editor needs 64-bit Windows 10 (version 1809 or later) or Windows 11." /SD IDOK
     SetErrorLevel 3
     Abort
   ${EndIf}
 
   Call sgMutexName
-  ; where Save Garage is installed now: Apps & features' InstallLocation (InstallDirRegKey made it $INSTDIR, unless
-  ; /D= gave another folder), else the default folder, if a Save Garage is there
+  ; where SaveWave Editor is installed now: Apps & features' InstallLocation (InstallDirRegKey made it $INSTDIR, unless
+  ; /D= gave another folder), else the default folder, if a SaveWave Editor is there
   ReadRegStr $sgPrev HKCU "${UNINST_KEY}" "InstallLocation"
   ${If} $sgPrev == ""
     StrCpy $sgPrev "${DEFAULT_DIR}"
@@ -826,7 +826,7 @@ Function .onInit
       StrCpy $sgMode "update"
     ${EndIf}
   ${EndIf}
-  ; and the program: never put an older Save Garage.exe over a newer one
+  ; and the program: never put an older SaveWave Editor.exe over a newer one
   ${If} $sgPrev != ""
   ${AndIf} ${FileExists} "$sgPrev\${EXE}"
     GetDLLVersion "$sgPrev\${EXE}" $0 $1
@@ -845,7 +845,7 @@ Function .onInit
   ${EndIf}
 
   ; WebView2 (the Edge part that shows the page in the window) comes with Windows 11 and recent Windows 10. Without
-  ; it Save Garage opens in the browser, and the last page says so.
+  ; it SaveWave Editor opens in the browser, and the last page says so.
   StrCpy $sgWebView2 0
   ReadRegStr $0 HKLM "SOFTWARE\${WEBVIEW2_CLIENT}" "pv"
   ${If} $0 == ""
@@ -897,27 +897,27 @@ Function sgWelcome
   Call sgSize
   Pop $1
   ${If} $sgMode == "update"
-    StrCpy $2 "Update Save Garage"
-    StrCpy $3 "This updates Save Garage $sgOld to ${VERSION}. Your saves, backups and settings stay as they are."
+    StrCpy $2 "Update SaveWave Editor"
+    StrCpy $3 "This updates SaveWave Editor $sgOld to ${VERSION}. Your saves, backups and settings stay as they are."
     StrCpy $5 "Update"
   ${ElseIf} $sgMode == "reinstall"
-    StrCpy $2 "Reinstall Save Garage"
-    StrCpy $3 "Save Garage ${VERSION} is already installed. Installing it again repairs it, and your saves, backups and settings stay as they are."
+    StrCpy $2 "Reinstall SaveWave Editor"
+    StrCpy $3 "SaveWave Editor ${VERSION} is already installed. Installing it again repairs it, and your saves, backups and settings stay as they are."
     StrCpy $5 "Reinstall"
   ${ElseIf} $sgMode == "newer"
-    StrCpy $2 "Reinstall Save Garage"
-    StrCpy $3 "Save Garage $sgOld is installed, which is newer than this setup's ${VERSION}. Setup keeps the newer version and repairs the rest."
+    StrCpy $2 "Reinstall SaveWave Editor"
+    StrCpy $3 "SaveWave Editor $sgOld is installed, which is newer than this setup's ${VERSION}. Setup keeps the newer version and repairs the rest."
     StrCpy $5 "Reinstall"
   ${Else}
-    StrCpy $2 "Welcome to Save Garage"
-    StrCpy $3 "${TAGLINE}. Setup installs Save Garage just for you, so it doesn't need an administrator password."
+    StrCpy $2 "Welcome to SaveWave Editor"
+    StrCpy $3 "${TAGLINE}. Setup installs SaveWave Editor just for you, so it doesn't need an administrator password."
     StrCpy $5 "Next"
   ${EndIf}
   !insertmacro sgText 132 24 184 10 "${SG_SMOKE}" 0 "Version ${VERSION}"
   !insertmacro sgText 132 35 184 24 "${SG_SHELL}" $sgFontTitle "$2"
   !insertmacro sgText 132 62 184 48 "${SG_HAZE}" $sgFontLead "$3"
   ${If} $sgMode != "install"
-    ; an update or a reinstall stays where Save Garage is, unless the player changes it (the folder page)
+    ; an update or a reinstall stays where SaveWave Editor is, unless the player changes it (the folder page)
     ${If} $INSTDIR == $sgPrev
       StrCpy $4 "Installed in"
     ${Else}
@@ -949,7 +949,7 @@ Function sgWelcomeLeave
   Call sgReady
 FunctionEnd
 
-; The folder page: where Save Garage goes. A new install always shows it; an update or a reinstall only after "Change
+; The folder page: where SaveWave Editor goes. A new install always shows it; an update or a reinstall only after "Change
 ; folder". The box is a borderless edit on the sunken colour in a hairline frame (line-2), the text centred in it, as
 ; the app's own inputs look; "Browse..." opens Windows' folder picker. With high contrast on, a plain edit box.
 Function sgFolder
@@ -964,11 +964,11 @@ Function sgFolder
   ${EndIf}
   ${If} $sgMode == "install"
     StrCpy $2 "Choose a folder"
-    StrCpy $3 "Save Garage can go on any drive, in a folder you can change without administrator rights."
+    StrCpy $3 "SaveWave Editor can go on any drive, in a folder you can change without administrator rights."
     StrCpy $5 "Install"
   ${Else}
-    StrCpy $2 "Move Save Garage"
-    StrCpy $3 "Save Garage moves to the folder you choose, and the copy in its old folder is removed."
+    StrCpy $2 "Move SaveWave Editor"
+    StrCpy $3 "SaveWave Editor moves to the folder you choose, and the copy in its old folder is removed."
     ${If} $sgMode == "update"
       StrCpy $5 "Update"
     ${Else}
@@ -1055,12 +1055,12 @@ Function sgFolderTyped
   Call sgFolderInfo
 FunctionEnd
 
-; The line under the box: the space Save Garage needs, and what the folder's drive has free.
+; The line under the box: the space SaveWave Editor needs, and what the folder's drive has free.
 Function sgFolderInfo
   Push ${PAYLOAD_KB}
   Call sgSize
   Pop $1
-  StrCpy $2 "Save Garage needs $1."
+  StrCpy $2 "SaveWave Editor needs $1."
   ; (a drive letter only: a network path is refused anyway)
   StrCpy $3 $sgDirText 1 1
   StrCpy $4 $sgDirText 1 2
@@ -1080,12 +1080,12 @@ Function sgFolderInfo
   SendMessage $sgDirInfo ${WM_SETTEXT} 0 "STR:$2"
 FunctionEnd
 
-; Windows' folder picker. A folder that isn't Save Garage's own gets "\Save Garage" on the end, so D:\Games becomes
-; D:\Games\Save Garage, as other installers do; a folder already called that, or holding Save Garage, stays as it is.
+; Windows' folder picker. A folder that isn't SaveWave Editor's own gets "\SaveWave Editor" on the end, so D:\Games becomes
+; D:\Games\SaveWave Editor, as other installers do; a folder already called that, or holding SaveWave Editor, stays as it is.
 Function sgBrowse
   Pop $0
   ${NSD_GetText} $sgDirEdit $0
-  nsDialogs::SelectFolderDialog "Choose a folder for Save Garage" "$0"
+  nsDialogs::SelectFolderDialog "Choose a folder for SaveWave Editor" "$0"
   Pop $0
   ${If} $0 == "error"
   ${OrIf} $0 == ""
@@ -1120,7 +1120,7 @@ Function sgFolderLeave
   Call sgReady
 FunctionEnd
 
-; The last step before installing, on whichever page comes last: close a running Save Garage (ask now, while the
+; The last step before installing, on whichever page comes last: close a running SaveWave Editor (ask now, while the
 ; player is here), room on the drive, and the progress page's header.
 Function sgReady
   StrCpy $sgAppDir $sgPrev
@@ -1130,7 +1130,7 @@ Function sgReady
   Call sgRunning
   Pop $0
   ${If} $0 = 1
-    MessageBox MB_YESNO|MB_ICONQUESTION "Save Garage is open, and setup needs to close it first.$\r$\n$\r$\nIf it's in the middle of something, Save Garage asks you before it closes. Close it now?" IDYES +2
+    MessageBox MB_YESNO|MB_ICONQUESTION "SaveWave Editor is open, and setup needs to close it first.$\r$\n$\r$\nIf it's in the middle of something, SaveWave Editor asks you before it closes. Close it now?" IDYES +2
       Abort
     StrCpy $sgAsked 1
   ${EndIf}
@@ -1146,17 +1146,17 @@ Function sgReady
     Push ${PAYLOAD_KB}
     Call sgSize
     Pop $1
-    MessageBox MB_OK|MB_ICONEXCLAMATION "There isn't enough free space on $2 for Save Garage, which needs $1. Free up some space or choose another drive, then try again."
+    MessageBox MB_OK|MB_ICONEXCLAMATION "There isn't enough free space on $2 for SaveWave Editor, which needs $1. Free up some space or choose another drive, then try again."
     Abort
   ${EndIf}
   ${If} $sgMode == "update"
-    StrCpy $sgHeadTitle "Updating Save Garage"
+    StrCpy $sgHeadTitle "Updating SaveWave Editor"
     StrCpy $sgHeadSub "To version ${VERSION}. Your saves, backups and settings stay as they are."
   ${ElseIf} $sgMode == "install"
-    StrCpy $sgHeadTitle "Installing Save Garage"
+    StrCpy $sgHeadTitle "Installing SaveWave Editor"
     StrCpy $sgHeadSub "Version ${VERSION}, for your Windows account. This takes a few seconds."
   ${Else}
-    StrCpy $sgHeadTitle "Reinstalling Save Garage"
+    StrCpy $sgHeadTitle "Reinstalling SaveWave Editor"
     StrCpy $sgHeadSub "This takes a few seconds."
   ${EndIf}
 FunctionEnd
@@ -1201,9 +1201,9 @@ Function sgInside
   Pop $3
 FunctionEnd
 
-; Checks a folder for Save Garage: one the player can write to without administrator rights, which the in-app updater
+; Checks a folder for SaveWave Editor: one the player can write to without administrator rights, which the in-app updater
 ; can keep up to date. In (on the stack): the folder as typed. Out: $sgDirWhy, what's wrong with it in a sentence or
-; two ("" when it's fine), and $sgDirPath, the folder written out in full. The folder Save Garage is in now is fine as
+; two ("" when it's fine), and $sgDirPath, the folder written out in full. The folder SaveWave Editor is in now is fine as
 ; it is. A folder that isn't there yet is made to try it, then taken away again.
 Function sgCheckDir
   Exch $0
@@ -1257,7 +1257,7 @@ Function sgCheckDir
     StrCpy $sgDirWhy "Type a folder, or click Browse to choose one."
   ${ElseIf} $2 == "\\"
   ${OrIf} $2 == "//"
-    StrCpy $sgDirWhy "Save Garage can't be installed on a network drive. Pick a folder on this PC, like D:\Games\${APP}."
+    StrCpy $sgDirWhy "SaveWave Editor can't be installed on a network drive. Pick a folder on this PC, like D:\Games\${APP}."
   ${ElseIf} $5 != 1
     StrCpy $sgDirWhy "Type the whole path of a folder, starting with its drive, like $7. Or click Browse to choose one."
   ${Else}
@@ -1284,7 +1284,7 @@ Function sgCheckDir
   ${EndIf}
   ${If} $sgPrev != ""
   ${AndIf} $0 == $sgPrev
-    Goto sgCheckDirDone                 ; where Save Garage is now
+    Goto sgCheckDirDone                 ; where SaveWave Editor is now
   ${EndIf}
   StrLen $4 $0
   StrCpy $5 $0 3                        ; the drive, "D:\"
@@ -1292,14 +1292,14 @@ Function sgCheckDir
   ${If} $3 != $2
     StrCpy $sgDirWhy "A folder's name can't have < > : $\" | ? or * in it. Pick a folder like $7."
   ${ElseIf} $4 > ${MAX_DIR}
-    StrCpy $sgDirWhy "That folder's path is too long for Save Garage's files. Pick a shorter one, like $7."
+    StrCpy $sgDirWhy "That folder's path is too long for SaveWave Editor's files. Pick a shorter one, like $7."
   ${ElseIf} $6 = 4                      ; DRIVE_REMOTE: a network drive
-    StrCpy $sgDirWhy "Save Garage can't be installed on a network drive. Pick a folder on this PC, like D:\Games\${APP}."
+    StrCpy $sgDirWhy "SaveWave Editor can't be installed on a network drive. Pick a folder on this PC, like D:\Games\${APP}."
   ${ElseIf} $6 < 2                      ; DRIVE_UNKNOWN, DRIVE_NO_ROOT_DIR
     StrCpy $5 $0 2
     StrCpy $sgDirWhy "There's no drive $5 on this PC. Pick a folder on a drive you have, like C:\Games\${APP}."
   ${ElseIf} $4 <= 3
-    StrCpy $sgDirWhy "Save Garage needs a folder of its own, not the top of a drive.$\r$\n$\r$\nPick a folder you can write to without administrator rights, like $7."
+    StrCpy $sgDirWhy "SaveWave Editor needs a folder of its own, not the top of a drive.$\r$\n$\r$\nPick a folder you can write to without administrator rights, like $7."
   ${EndIf}
   ${If} $sgDirWhy != ""
     Goto sgCheckDirDone
@@ -1326,20 +1326,20 @@ Function sgCheckDir
     ${EndIf}
   ${EndIf}
   ${If} $5 != ""
-    StrCpy $sgDirWhy "Save Garage can't go in $5. It updates itself, and changes there need administrator rights.$\r$\n$\r$\nPick a folder you can write to without administrator rights, like $7."
+    StrCpy $sgDirWhy "SaveWave Editor can't go in $5. It updates itself, and changes there need administrator rights.$\r$\n$\r$\nPick a folder you can write to without administrator rights, like $7."
     Goto sgCheckDirDone
   ${EndIf}
   StrCpy $1 "${DATA_DIR}"
   Call sgInside
   ${If} $2 = 1
-    StrCpy $sgDirWhy "That's where Save Garage keeps your saves and settings. Pick another folder for the program, like $7."
+    StrCpy $sgDirWhy "That's where SaveWave Editor keeps your saves and settings. Pick another folder for the program, like $7."
     Goto sgCheckDirDone
   ${EndIf}
-  ; a Git work tree (.git in it or a folder above): the updater leaves those alone, so Save Garage would never update
+  ; a Git work tree (.git in it or a folder above): the updater leaves those alone, so SaveWave Editor would never update
   StrCpy $5 $0
   ${Do}
     ${If} ${FileExists} "$5\.git"
-      StrCpy $sgDirWhy "That folder is in a Git repository, and Save Garage doesn't update itself there. Pick another folder, like $7."
+      StrCpy $sgDirWhy "That folder is in a Git repository, and SaveWave Editor doesn't update itself there. Pick another folder, like $7."
       Goto sgCheckDirDone
     ${EndIf}
     StrLen $2 $5
@@ -1348,10 +1348,10 @@ Function sgCheckDir
     ${EndIf}
     ${GetParent} "$5" $5
   ${Loop}
-  ; what's in it: nothing, or an earlier Save Garage (the desktop app), which is updated
+  ; what's in it: nothing, or an earlier SaveWave Editor (the desktop app), which is updated
   ${If} ${FileExists} "$0\*.*"
-    ${If} ${FileExists} "$0\Start Save Garage.bat"
-      StrCpy $sgDirWhy "That folder has the zip version of Save Garage in it. Pick another folder, like $7. The zip version keeps working, with the same saves."
+    ${If} ${FileExists} "$0\Start SaveWave Editor.bat"
+      StrCpy $sgDirWhy "That folder has the zip version of SaveWave Editor in it. Pick another folder, like $7. The zip version keeps working, with the same saves."
       Goto sgCheckDirDone
     ${EndIf}
     ${IfNot} ${FileExists} "$0\${EXE}"
@@ -1394,7 +1394,7 @@ Function sgCheckDir
     ClearErrors
     FileOpen $4 "$3" w
     ${IfNot} ${Errors}
-      FileWrite $4 "Save Garage setup"
+      FileWrite $4 "SaveWave Editor setup"
       FileClose $4
       ClearErrors
       Delete "$3"
@@ -1414,7 +1414,7 @@ Function sgCheckDir
     ${GetParent} "$3" $3
   ${Loop}
   ${If} $6 != 1
-    StrCpy $sgDirWhy "Setup can't write to $0.$\r$\n$\r$\nPick a folder you can write to without administrator rights, like $7. If it's one you can, antivirus or Windows' Controlled folder access may be blocking it: allow Save Garage's setup there."
+    StrCpy $sgDirWhy "Setup can't write to $0.$\r$\n$\r$\nPick a folder you can write to without administrator rights, like $7. If it's one you can, antivirus or Windows' Controlled folder access may be blocking it: allow SaveWave Editor's setup there."
   ${EndIf}
   sgCheckDirDone:
   Pop $7
@@ -1427,18 +1427,18 @@ Function sgCheckDir
   Pop $0
 FunctionEnd
 
-Section "Save Garage" SecApp
+Section "SaveWave Editor" SecApp
   SectionIn RO
   SetDetailsPrint textonly
   Call sgCloseApp
   Pop $0
   ${If} $0 = 1
-    DetailPrint "Save Garage is still open, so nothing was changed."
+    DetailPrint "SaveWave Editor is still open, so nothing was changed."
     SetErrorLevel 4
     Abort
   ${EndIf}
 
-  ; moving Save Garage to another folder (Change folder, or /D=): the new folder gets a whole copy, and the old one's
+  ; moving SaveWave Editor to another folder (Change folder, or /D=): the new folder gets a whole copy, and the old one's
   ; is removed at the end; a newer engine or program there comes along
   StrCpy $R9 0
   ${If} $sgPrev != ""
@@ -1446,7 +1446,7 @@ Section "Save Garage" SecApp
     StrCpy $R9 1
   ${EndIf}
 
-  ; a folder with no Save Garage in it yet: what a failed copy leaves there is taken away (sgWriteUndo)
+  ; a folder with no SaveWave Editor in it yet: what a failed copy leaves there is taken away (sgWriteUndo)
   StrCpy $sgFresh 0
   ${IfNot} ${FileExists} "$INSTDIR\${EXE}"
   ${AndIfNot} ${FileExists} "$INSTDIR\${UNINSTALLER}"
@@ -1468,7 +1468,7 @@ Section "Save Garage" SecApp
     SetDetailsPrint textonly
   ${EndIf}
 
-  DetailPrint "Copying Save Garage…"
+  DetailPrint "Copying SaveWave Editor…"
   SetDetailsPrint none
   ; a file setup can't open sets the error flag (SetOverwrite try) rather than stopping setup with NSIS's own box: the
   ; whole copy is then asked about and tried again (sgWriteFailed). A file that stops part way still stops setup
@@ -1504,14 +1504,14 @@ Section "Save Garage" SecApp
       SetErrorLevel 5
       Abort
     ${EndIf}
-    DetailPrint "Copying Save Garage…"
+    DetailPrint "Copying SaveWave Editor…"
     SetDetailsPrint none
   ${Loop}
   StrCpy $sgWriting 0
   SetOverwrite on
   SetDetailsPrint textonly
 
-  DetailPrint "Adding Save Garage to the Start menu…"
+  DetailPrint "Adding SaveWave Editor to the Start menu…"
   SetOutPath "$INSTDIR"
   CreateShortcut "$SMPROGRAMS\${APP}.lnk" "$INSTDIR\${EXE}" "" "$INSTDIR\${EXE}" 0 SW_SHOWNORMAL "" "${TAGLINE}"
   WinShell::SetLnkAUMI "$SMPROGRAMS\${APP}.lnk" "${APP_ID}"
@@ -1531,7 +1531,7 @@ Section "Save Garage" SecApp
   ${EndIf}
   WriteRegStr HKCU "${UNINST_KEY}" "DisplayName" "${APP}"
   WriteRegStr HKCU "${UNINST_KEY}" "DisplayVersion" "$0"
-  WriteRegStr HKCU "${UNINST_KEY}" "Publisher" "NotHGM"
+  WriteRegStr HKCU "${UNINST_KEY}" "Publisher" "CLS Enterprises"
   WriteRegStr HKCU "${UNINST_KEY}" "DisplayIcon" "$INSTDIR\${EXE},0"
   WriteRegStr HKCU "${UNINST_KEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${UNINST_KEY}" "UninstallString" '"$INSTDIR\${UNINSTALLER}"'
@@ -1547,9 +1547,9 @@ Section "Save Garage" SecApp
   WriteRegDWORD HKCU "${UNINST_KEY}" "EstimatedSize" $1
 
   ${If} $R9 = 1
-    ; the copy in the old folder, as the uninstaller removes it: only Save Garage's own files, and the folder if
+    ; the copy in the old folder, as the uninstaller removes it: only SaveWave Editor's own files, and the folder if
     ; nothing else is left in it
-    DetailPrint "Removing Save Garage from its old folder…"
+    DetailPrint "Removing SaveWave Editor from its old folder…"
     SetDetailsPrint none
     Delete "$sgPrev\${EXE}"
     Delete "$sgPrev\WebView2Loader.dll"
@@ -1568,14 +1568,14 @@ SectionEnd
 ; The copy couldn't write a file it opened (SetOverwrite try set the error flag): what's blocking the folder, in words,
 ; and Retry or Cancel. Out (on the stack): 1 to try again. Silent: Cancel.
 Function sgWriteFailed
-  MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Setup can't write Save Garage's files to this folder:$\r$\n$\r$\n$INSTDIR$\r$\n$\r$\nSomething on this PC is blocking it, usually antivirus or Windows' Controlled folder access (Windows Security, Virus & threat protection, Ransomware protection). Allow Save Garage's setup there, or close Save Garage if it's open, then click Retry.$\r$\n$\r$\nOr click Cancel, then run setup again and pick another folder." /SD IDCANCEL IDRETRY sgWriteFailedRetry
+  MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Setup can't write SaveWave Editor's files to this folder:$\r$\n$\r$\n$INSTDIR$\r$\n$\r$\nSomething on this PC is blocking it, usually antivirus or Windows' Controlled folder access (Windows Security, Virus & threat protection, Ransomware protection). Allow SaveWave Editor's setup there, or close SaveWave Editor if it's open, then click Retry.$\r$\n$\r$\nOr click Cancel, then run setup again and pick another folder." /SD IDCANCEL IDRETRY sgWriteFailedRetry
   Push 0
   Return
   sgWriteFailedRetry:
   Push 1
 FunctionEnd
 
-; After a failed copy into a folder that had no Save Garage in it: take away what was written there, so the folder
+; After a failed copy into a folder that had no SaveWave Editor in it: take away what was written there, so the folder
 ; page takes that folder again (it refuses one with other files in it).
 Function sgWriteUndo
   ${If} $sgFresh = 1
@@ -1599,7 +1599,7 @@ Function sgWriteRetry
   StrCpy $sgAbortSub "Something on this PC stopped setup writing its files. Run setup again when it's allowed, or pick another folder."
   SetErrorLevel 5
   Call sgWriteUndo
-  MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Save Garage isn't installed yet: something on this PC stopped setup writing its files in this folder:$\r$\n$\r$\n$INSTDIR$\r$\n$\r$\nThis is usually antivirus or Windows' Controlled folder access (Windows Security, Virus & threat protection, Ransomware protection). Allow Save Garage's setup there, then click Retry: setup starts again, and you can pick another folder on its folder page instead.$\r$\n$\r$\nYour saves and settings aren't in this folder, so they're safe. Cancel closes setup." /SD IDCANCEL IDRETRY +2
+  MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "SaveWave Editor isn't installed yet: something on this PC stopped setup writing its files in this folder:$\r$\n$\r$\n$INSTDIR$\r$\n$\r$\nThis is usually antivirus or Windows' Controlled folder access (Windows Security, Virus & threat protection, Ransomware protection). Allow SaveWave Editor's setup there, then click Retry: setup starts again, and you can pick another folder on its folder page instead.$\r$\n$\r$\nYour saves and settings aren't in this folder, so they're safe. Cancel closes setup." /SD IDCANCEL IDRETRY +2
   Return
   Exec '"$EXEPATH" /sgretry /D=$INSTDIR'
   Quit
@@ -1618,13 +1618,13 @@ FunctionEnd
 Function sgFinish
   Call sgPage
   ${If} $sgMode == "update"
-    StrCpy $2 "Save Garage is updated"
+    StrCpy $2 "SaveWave Editor is updated"
     StrCpy $3 "You're on version ${VERSION} now. Your saves, backups and settings are as you left them."
   ${ElseIf} $sgMode == "install"
-    StrCpy $2 "Save Garage is ready"
+    StrCpy $2 "SaveWave Editor is ready"
     StrCpy $3 "You'll find it in the Start menu."
   ${Else}
-    StrCpy $2 "Save Garage is ready"
+    StrCpy $2 "SaveWave Editor is ready"
     StrCpy $3 "It's repaired, and your saves, backups and settings are as you left them."
   ${EndIf}
   !insertmacro sgText 132 24 184 10 "${SG_SMOKE}" 0 "Version ${VERSION}"
@@ -1632,11 +1632,11 @@ Function sgFinish
   !insertmacro sgText 132 62 184 30 "${SG_HAZE}" $sgFontLead "$3"
   StrCpy $9 98
   ${If} $sgWebView2 != 1
-    !insertmacro sgText 132 96 184 34 "${SG_SIGN_YELLOW_TEXT}" 0 "This PC doesn't have the Microsoft Edge WebView2 Runtime, so Save Garage opens in your web browser. Install the runtime to give Save Garage its own window."
+    !insertmacro sgText 132 96 184 34 "${SG_SIGN_YELLOW_TEXT}" 0 "This PC doesn't have the Microsoft Edge WebView2 Runtime, so SaveWave Editor opens in your web browser. Install the runtime to give SaveWave Editor its own window."
     !insertmacro sgLink 132 130 184 10 "Get WebView2 from Microsoft" sgOpenWebView2
     StrCpy $9 146
   ${EndIf}
-  !insertmacro sgCheckbox 132 $9 184 12 "Start Save Garage"
+  !insertmacro sgCheckbox 132 $9 184 12 "Start SaveWave Editor"
   StrCpy $sgCheckRun $0
   ${NSD_Check} $sgCheckRun
   IntOp $9 $9 + 15
@@ -1645,7 +1645,7 @@ Function sgFinish
   ${If} ${FileExists} "$DESKTOP\${APP}.lnk"
     ${NSD_Check} $sgCheckDesktop
   ${EndIf}
-  !insertmacro sgLink 132 177 184 10 "savegarage.dev" sgOpenSite
+  !insertmacro sgLink 132 177 184 10 "github.com/clsbanks/savewave-editor" sgOpenSite
   ${NSD_SetFocus} $sgCheckRun
   !insertmacro sgLastButton "Finish"
   nsDialogs::Show
@@ -1709,17 +1709,17 @@ Function un.sgConfirm
   ${If} $sgOld != ""
     !insertmacro sgText 132 24 184 10 "${SG_SMOKE}" 0 "Version $sgOld"
   ${EndIf}
-  !insertmacro sgText 132 35 184 24 "${SG_SHELL}" $sgFontTitle "Remove Save Garage"
-  !insertmacro sgText 132 62 184 30 "${SG_HAZE}" $sgFontLead "This removes Save Garage and its shortcuts."
+  !insertmacro sgText 132 35 184 24 "${SG_SHELL}" $sgFontTitle "Remove SaveWave Editor"
+  !insertmacro sgText 132 62 184 30 "${SG_HAZE}" $sgFontLead "This removes SaveWave Editor and its shortcuts."
   StrCpy $sgCheckData 0
-  ${If} ${FileExists} "$LOCALAPPDATA\SaveGarage\*.*"
-    ${GetSize} "$LOCALAPPDATA\SaveGarage" "/S=0K" $1 $2 $3
+  ${If} ${FileExists} "$LOCALAPPDATA\SaveWaveEditor\*.*"
+    ${GetSize} "$LOCALAPPDATA\SaveWaveEditor" "/S=0K" $1 $2 $3
     Push $1
     Call un.sgSize
     Pop $1
-    !insertmacro sgCheckbox 132 100 184 12 "Also delete my Save Garage data"
+    !insertmacro sgCheckbox 132 100 184 12 "Also delete my SaveWave Editor data"
     StrCpy $sgCheckData $0
-    !insertmacro sgText 144 114 172 42 "${SG_SMOKE}" 0 "Downloaded saves, backups, PS5 pairings and settings ($1). The zip version of Save Garage uses them too. Leave this unticked to keep them for next time."
+    !insertmacro sgText 144 114 172 42 "${SG_SMOKE}" 0 "Downloaded saves, backups, PS5 pairings and settings ($1). The zip version of SaveWave Editor uses them too. Leave this unticked to keep them for next time."
   ${EndIf}
   SendMessage $mui.Button.Next ${WM_SETTEXT} 0 "STR:Remove"
   nsDialogs::Show
@@ -1738,11 +1738,11 @@ Function un.sgConfirmLeave
   Call un.sgRunning
   Pop $0
   ${If} $0 = 1
-    MessageBox MB_YESNO|MB_ICONQUESTION "Save Garage is open, and it has to close before it can be removed.$\r$\n$\r$\nIf it's in the middle of something, Save Garage asks you before it closes. Close it now?" IDYES +2
+    MessageBox MB_YESNO|MB_ICONQUESTION "SaveWave Editor is open, and it has to close before it can be removed.$\r$\n$\r$\nIf it's in the middle of something, SaveWave Editor asks you before it closes. Close it now?" IDYES +2
       Abort
     StrCpy $sgAsked 1
   ${EndIf}
-  StrCpy $sgHeadTitle "Removing Save Garage"
+  StrCpy $sgHeadTitle "Removing SaveWave Editor"
   StrCpy $sgHeadSub "This takes a few seconds."
 FunctionEnd
 
@@ -1752,12 +1752,12 @@ Section "Uninstall"
   Call un.sgCloseApp
   Pop $0
   ${If} $0 = 1
-    DetailPrint "Save Garage is still open, so nothing was removed."
+    DetailPrint "SaveWave Editor is still open, so nothing was removed."
     SetErrorLevel 4
     Abort
   ${EndIf}
 
-  DetailPrint "Removing Save Garage…"
+  DetailPrint "Removing SaveWave Editor…"
   SetDetailsPrint none
   ${If} ${FileExists} "$SMPROGRAMS\${APP}.lnk"
     WinShell::UninstShortcut "$SMPROGRAMS\${APP}.lnk"
@@ -1781,14 +1781,14 @@ Section "Uninstall"
   SetDetailsPrint textonly
 
   ${If} $sgDeleteData = 1
-  ${AndIf} ${FileExists} "$LOCALAPPDATA\SaveGarage\*.*"
-    DetailPrint "Deleting your Save Garage data…"
+  ${AndIf} ${FileExists} "$LOCALAPPDATA\SaveWaveEditor\*.*"
+    DetailPrint "Deleting your SaveWave Editor data…"
     SetDetailsPrint none
     ; the web view's own processes can hold its profile (desktop\webview2) for a moment after the app has gone
     StrCpy $1 0
     ${Do}
-      RMDir /r "$LOCALAPPDATA\SaveGarage"
-      ${IfNot} ${FileExists} "$LOCALAPPDATA\SaveGarage\*.*"
+      RMDir /r "$LOCALAPPDATA\SaveWaveEditor"
+      ${IfNot} ${FileExists} "$LOCALAPPDATA\SaveWaveEditor\*.*"
       ${OrIf} $1 >= 10
         ${ExitDo}
       ${EndIf}
@@ -1802,13 +1802,13 @@ SectionEnd
 
 Function un.sgDone
   Call un.sgPage
-  !insertmacro sgText 132 35 184 24 "${SG_SHELL}" $sgFontTitle "Save Garage is removed"
-  ${If} ${FileExists} "$LOCALAPPDATA\SaveGarage\*.*"
-    !insertmacro sgText 132 62 184 30 "${SG_HAZE}" $sgFontLead "Your saves, backups and settings are still in your user folder. If you install Save Garage again, it picks up where you left off."
-    !insertmacro sgPath 132 98 184 10 "$LOCALAPPDATA\SaveGarage"
+  !insertmacro sgText 132 35 184 24 "${SG_SHELL}" $sgFontTitle "SaveWave Editor is removed"
+  ${If} ${FileExists} "$LOCALAPPDATA\SaveWaveEditor\*.*"
+    !insertmacro sgText 132 62 184 30 "${SG_HAZE}" $sgFontLead "Your saves, backups and settings are still in your user folder. If you install SaveWave Editor again, it picks up where you left off."
+    !insertmacro sgPath 132 98 184 10 "$LOCALAPPDATA\SaveWaveEditor"
     !insertmacro sgLink 132 112 184 10 "Open that folder" un.sgOpenData
   ${ElseIf} $sgDeleteData = 1
-    !insertmacro sgText 132 62 184 30 "${SG_HAZE}" $sgFontLead "Your Save Garage data was deleted too."
+    !insertmacro sgText 132 62 184 30 "${SG_HAZE}" $sgFontLead "Your SaveWave Editor data was deleted too."
   ${Else}
     !insertmacro sgText 132 62 184 30 "${SG_HAZE}" $sgFontLead "It's no longer on this PC."
   ${EndIf}
@@ -1818,5 +1818,5 @@ Function un.sgDone
 FunctionEnd
 
 Function un.sgOpenData
-  ExecShell "open" "$LOCALAPPDATA\SaveGarage"
+  ExecShell "open" "$LOCALAPPDATA\SaveWaveEditor"
 FunctionEnd

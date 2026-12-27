@@ -1,5 +1,5 @@
 # Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
-"""Heist prep (Save Garage feature module, shown in the Completion tab's Experiments): a read-only readout of the bank
+"""Heist prep (SaveWave Editor feature module, shown in the Completion tab's Experiments): a read-only readout of the bank
 and airport heist boards, and three experimental writes: the number of cell towers rigged in Hidden Charges (issue #123),
 a Story fix, Monty's intel from The Missing Link (issue #13), and Company Property's crates (issue #123).
 

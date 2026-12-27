@@ -120,10 +120,10 @@ class Page(unittest.TestCase):
         for s in (pagecheck.TITLE, pagecheck.LEAD, pagecheck.FIX) + pagecheck.STEPS:
             self.assertIn(s, html)
         self.assertIn('styles.css (missing), app.js (missing)', html)
-        self.assertIn('href="https://savegarage.dev"', html)
-        self.assertIn('href="https://github.com/NotHGM/save-garage/releases"', html)
+        self.assertIn('href="https://github.com/clsbanks/savewave-editor"', html)
+        self.assertIn('href="https://github.com/clsbanks/savewave-editor/releases"', html)
         self.assertEqual(set(re.findall(r'href="(https?://[^"]+)"', html)),
-                         {'https://savegarage.dev', 'https://github.com/NotHGM/save-garage/releases'})
+                         {'https://github.com/clsbanks/savewave-editor', 'https://github.com/clsbanks/savewave-editor/releases'})
         self.assertIn('href="/"', html)                                     # Reload, without a script
         self.assertIn('lang="en" dir="ltr"', html)
 
@@ -150,8 +150,8 @@ class Page(unittest.TestCase):
             for s in (pagecheck.TITLE, pagecheck.LEAD, pagecheck.REASON, pagecheck.FIX, pagecheck.RELOAD) + pagecheck.STEPS:
                 self.assertTrue(d.get(s), (code, s))
                 self.assertNotIn('—', d[s], (code, s))
-                if 'Save Garage' in s:
-                    self.assertIn('Save Garage', d[s], (code, s))
+                if 'SaveWave Editor' in s:
+                    self.assertIn('SaveWave Editor', d[s], (code, s))
 
     def test_the_card_and_the_page_say_the_same(self):
         boot = (UI / 'boot-check.js').read_text('utf-8')

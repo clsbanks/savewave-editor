@@ -5,7 +5,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 
-namespace SaveGarage.Desktop;
+namespace SaveWaveEditor.Desktop;
 
 /// <summary>Why the engine isn't available, worded for the person using the app. Details is the tail of what the
 /// engine printed (a Python traceback, say), for the details box and bug reports.</summary>
@@ -44,7 +44,7 @@ internal sealed class Engine : IDisposable
     public const int ZipPort = 7283;                    // the port the zip/web version listens on (engine/app.py)
 
     /// <summary>Said on every message about a start that didn't work: people ask (Discord, 10 Dec 2026).</summary>
-    public const string NoPython = "You don't need to install Python: Save Garage has its own.";
+    public const string NoPython = "You don't need to install Python: SaveWave Editor has its own.";
 
     private readonly AppLayout layout;
     private readonly LogFile engineLog = new(Path.Combine(AppLayout.LogDir, "engine.log"));
@@ -186,8 +186,8 @@ internal sealed class Engine : IDisposable
     {
         layout.RepairInterruptedUpdate();
         if (layout.Missing() is string missing)
-            throw new EngineProblem("Save Garage is incomplete",
-                "A file the engine needs isn't there, so Save Garage can't start. Install Save Garage again " +
+            throw new EngineProblem("SaveWave Editor is incomplete",
+                "A file the engine needs isn't there, so SaveWave Editor can't start. Install SaveWave Editor again " +
                 "(your saves and settings are kept).", "Missing: " + missing, canRetry: false);
         for (int attempt = 1; ; attempt++)
         {
@@ -250,12 +250,12 @@ internal sealed class Engine : IDisposable
             string why = watch.Last?.Result == CheckResult.Blocked
                 ? "Windows refuses this window's connection to it, so a firewall, VPN or network tool on this PC is blocking connections inside the computer. "
                 : "Something on this PC may be blocking connections inside the computer (often a VPN, a firewall or a network booster such as ExitLag, NoPing, or a Killer or GameFirst network app), or the engine is stuck. ";
-            return new EngineProblem("Save Garage can't reach its engine",
+            return new EngineProblem("SaveWave Editor can't reach its engine",
                 $"Its engine started and runs at 127.0.0.1:{Port}, but this window gets no answer from it. " + why +
-                "Click Open in your browser to try Save Garage there, or turn that program off and click Try again. " + NoPython, details)
+                "Click Open in your browser to try SaveWave Editor there, or turn that program off and click Try again. " + NoPython, details)
             { Slow = StartVerdict.Unreachable };
         }
-        return new EngineProblem("Save Garage is taking long to start",
+        return new EngineProblem("SaveWave Editor is taking long to start",
             $"Its engine has been starting for {launched.Elapsed.TotalSeconds:0} seconds and hasn't opened its page yet. Keep waiting, " +
             "or click Try again. If it keeps happening, restart your computer; if that doesn't help, click Open the log folder and share " +
             "desktop.log and engine.log in Save Garage's Discord. " + NoPython, details)
@@ -272,7 +272,7 @@ internal sealed class Engine : IDisposable
         string diagnosis = StartDiagnosis;
         Log.Info(diagnosis);
         LogTail();
-        return new EngineProblem("Save Garage didn't start",
+        return new EngineProblem("SaveWave Editor didn't start",
             "Its engine didn't answer within 4 minutes. Try again; if it keeps happening, restart your computer. If that doesn't " +
             "help, click Open the log folder and share desktop.log and engine.log in Save Garage's Discord. " + NoPython,
             diagnosis + "\r\n\r\n" + Tail());
@@ -292,14 +292,14 @@ internal sealed class Engine : IDisposable
         string log = Tail();
         string message = $"Its engine stopped while starting (exit code {code}).";
         if (log.Contains("still installing an update"))
-            message = "Another start of Save Garage is still installing an update. Wait a minute, then try again.";
-        else if (log.Contains("Close it, then start this again") || log.Contains("another Save Garage still runs"))
-            message = "An update didn't finish and another copy of Save Garage still runs. Close it, then try again.";
+            message = "Another start of SaveWave Editor is still installing an update. Wait a minute, then try again.";
+        else if (log.Contains("Close it, then start this again") || log.Contains("another SaveWave Editor still runs"))
+            message = "An update didn't finish and another copy of SaveWave Editor still runs. Close it, then try again.";
         else if ((uint)code == 0xC0000135)
             message = "Windows couldn't load a part the engine needs (a missing DLL). Install the latest Windows updates, then try again.";
         else if ((uint)code == 0xC0000005)
-            message = "Its engine crashed while starting. Try again; your antivirus may be blocking Save Garage's files.";
-        return new EngineProblem("Save Garage couldn't start", message, log);
+            message = "Its engine crashed while starting. Try again; your antivirus may be blocking SaveWave Editor's files.";
+        return new EngineProblem("SaveWave Editor couldn't start", message, log);
     }
 
     private void Launch()
@@ -358,8 +358,8 @@ internal sealed class Engine : IDisposable
         }
         catch (Exception e)
         {
-            throw new EngineProblem("Save Garage couldn't start",
-                "Windows didn't let Save Garage start its engine. If your antivirus blocked it, allow Save Garage and try again.",
+            throw new EngineProblem("SaveWave Editor couldn't start",
+                "Windows didn't let SaveWave Editor start its engine. If your antivirus blocked it, allow SaveWave Editor and try again.",
                 e.Message + "\r\n" + layout.Python);
         }
         process = p;
@@ -391,8 +391,8 @@ internal sealed class Engine : IDisposable
             while (tail.Count > 300)
                 tail.Dequeue();
         }
-        if (line.StartsWith("Save Garage: ", StringComparison.Ordinal))
-            Progress?.Invoke(line["Save Garage: ".Length..]);
+        if (line.StartsWith("SaveWave Editor: ", StringComparison.Ordinal))
+            Progress?.Invoke(line["SaveWave Editor: ".Length..]);
     }
 
     /// <summary>Check /api/state until it answers (Ready), the engine ends (Exited, or PortTaken when the port was taken),
@@ -523,7 +523,7 @@ internal sealed class Engine : IDisposable
         }
     }
 
-    /// <summary>Is the zip/web version of Save Garage (port 7283, started with Start Save Garage.bat) running?</summary>
+    /// <summary>Is the zip/web version of SaveWave Editor (port 7283, started with Start SaveWave Editor.bat) running?</summary>
     public async Task<bool> ZipVersionRunningAsync()
     {
         try

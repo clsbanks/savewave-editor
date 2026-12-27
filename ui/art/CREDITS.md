@@ -1,8 +1,8 @@
 # Image credits
 
-Save Garage is a fan-made tool, not made, approved or endorsed by Rockstar Games or Take-Two Interactive. The
+SaveWave Editor is a fan-made tool, not made, approved or endorsed by Rockstar Games or Take-Two Interactive. The
 images in this folder show Grand Theft Auto VI. GTA VI and everything shown in them are (c) Rockstar Games /
-Take-Two Interactive. They are not covered by Save Garage's licence (the GNU GPL v3): the GPL covers Save
+Take-Two Interactive. They are not covered by SaveWave Editor's licence (the GNU GPL v3): the GPL covers Save
 Garage's own code and drawings only.
 
 ## Standout vehicle captures
@@ -400,5 +400,6 @@ links to its file page and names its uploader.
 
 ## Our own drawings
 
-The Save Garage wordmark (`wordmark.svg`) and app icon (`icon.svg`) were drawn for Save Garage and are part of it
-(see NOTICE about the name and logo).
+The SaveWave Editor wordmark (`wordmark.svg`) and app icon (`icon.svg`) were drawn for SaveWave Editor and are part of it.
+They replace the Save Garage wordmark and app icon, which SaveWave Editor does not use (see NOTICE about the name and logo).
+The gun and ammo icons and the road signs in the page were drawn for Save Garage and stay under its licence.

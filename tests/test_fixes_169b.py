@@ -162,8 +162,8 @@ class EveryLanguage(unittest.TestCase):
     """1.69.0's new texts, in every language (the page's key: each number is a placeholder)."""
     KEYS = ['A car can be on its police spec or on another drive, not both. Save one change first, then make the other.',
             'All-wheel drive',
-            ('An estimate of the game’s own bars, worked out by Save Garage from the handling set this car is on a'
-             'nd the upgrades fitted. What each upgrade adds is Save Garage’s guess: the game’s own amounts aren’t'
+            ('An estimate of the game’s own bars, worked out by SaveWave Editor from the handling set this car is on a'
+             'nd the upgrades fitted. What each upgrade adds is SaveWave Editor’s guess: the game’s own amounts aren’t'
              ' in its data.'),
             'Clothes made for a character',
             'Decks you finish in the game later count on past {0}, and Bret’s final reward may not come this way.',
@@ -182,7 +182,7 @@ class EveryLanguage(unittest.TestCase):
             'No outfit matches that search.',
             ('Not every course reads gold with these picks, so they change the progress menu and the trophy count '
              'only. The map and the ranges keep their medals until all {0} read gold.'),
-            'Not included, Save Garage has no drawing data for it:',
+            'Not included, SaveWave Editor has no drawing data for it:',
             'Nothing leaves the wardrobe. A part of the body the outfit has nothing for keeps what it has on.',
             ('Only one car has been tested, on a PC and a PS5: a Sugoi on the setup of its own rally version. A se'
              'tup from another car has not been tested, and nothing has been tested on an Xbox. Keep a backup, and'
@@ -194,19 +194,19 @@ class EveryLanguage(unittest.TestCase):
              ' or an Xbox as whole outfits yet.'),
             'RWD',
             'Rear-wheel drive',
-            'Save Garage doesn’t know this hash. It may be wrong or belong to another part, and the game may not show it.',
+            'SaveWave Editor doesn’t know this hash. It may be wrong or belong to another part, and the game may not show it.',
             'Search outfits by character, like “Mandy”',
             'Show its clothes',
-            ('So Save Garage can’t tell whether the PS5 is let in. If pairing fails with CE-{0}-{1}, allow Save Ga'
+            ('So SaveWave Editor can’t tell whether the PS5 is let in. If pairing fails with CE-{0}-{1}, allow Save Ga'
              'rage in Windows Firewall by hand.'),
             'Take off Jason’s own clothes where the outfit has its own',
             'Take off Lucia’s own clothes where the outfit has its own',
-            'That drive isn’t one Save Garage offers for that car. Pick another one in the Garage.',
+            'That drive isn’t one SaveWave Editor offers for that car. Pick another one in the Garage.',
             'The game has no other drive that fits that car.',
             ('The game’s cars either drive the front wheels only ({0}) or send at least half of the power to the r'
              'ear. Only one electric van sits in between, so there is no setup to pick there.'),
             ('The look brings the face, hair and body. Its clothes are not put on with it: pick them under Clothes'
-             ' made for a character once it is added. Make-up and kits Save Garage doesn’t know are left out and l'
+             ' made for a character once it is added. Make-up and kits SaveWave Editor doesn’t know are left out and l'
              'isted.'),
             ('The whole setup comes along: weight, engine, gears, grip, brakes and suspension. This car keeps its '
              'looks and its parts.'),
@@ -218,7 +218,7 @@ class EveryLanguage(unittest.TestCase):
             'Usual clothes',
             'What else changes',
             'Why is there nothing between {0} and {1}?',
-            'Windows didn’t let Save Garage read its firewall rules',
+            'Windows didn’t let SaveWave Editor read its firewall rules',
             'You still need to claim it in the game through GTA+: a player’s car came only after that.',
             'clothing (pick it under Clothes made for a character)',
             'trousers, shorts or skirt',

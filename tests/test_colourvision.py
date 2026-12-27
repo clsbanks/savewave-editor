@@ -14,7 +14,7 @@ deuteranopia or tritanopia, or high contrast, from the Colours button in the top
 - the dialog works with the keyboard and screen readers, on a phone and a desktop;
 - its words are in every language the page offers.
 
-The browser part runs tests/colourvision_browser.mjs in headless Chromium (Playwright for Node) against Save Garage's
+The browser part runs tests/colourvision_browser.mjs in headless Chromium (Playwright for Node) against SaveWave Editor's
 own server and tests/fixtures/colourvision_fixture.html (synthetic stand-ins for game colours); it is skipped where
 Node or Playwright isn't installed. Set SG_SHOTS to a folder to keep its screenshots."""
 import functools
@@ -274,8 +274,8 @@ class Palettes(unittest.TestCase):
 # ====================================================================================================== the words
 TEXTS = [
     'Colours', 'Close', 'Colour vision', 'Default', 'Protanopia', 'Deuteranopia', 'Tritanopia', 'High contrast', 'Reset to default',
-    'Choose the colours that work best for your eyes. This changes only Save Garage’s own screens: game colours such as paint, liveries and clothing always look as they do in the game. Your choice is kept on this computer.',
-    'The standard Save Garage colours.',
+    'Choose the colours that work best for your eyes. This changes only SaveWave Editor’s own screens: game colours such as paint, liveries and clothing always look as they do in the game. Your choice is kept on this computer.',
+    'The standard SaveWave Editor colours.',
     'For red-blind or red-weak vision: blue, yellow and bright orange, with shapes.',
     'For green-blind or green-weak vision: light blue, pale yellow and dark orange, with shapes.',
     'For blue-blind or blue-weak vision: cyan, light yellow and rose red, with shapes.',
@@ -300,8 +300,8 @@ class Words(unittest.TestCase):
                     self.assertTrue(d.get(t), 'missing')
                     self.assertNotIn('—', d[t])
                     self.assertEqual(re.findall(r'\{\d+\}', d[t]), re.findall(r'\{\d+\}', t))
-                    if 'Save Garage' in t:
-                        self.assertIn('Save Garage', d[t])         # the name stays as it is
+                    if 'SaveWave Editor' in t:
+                        self.assertIn('SaveWave Editor', d[t])         # the name stays as it is
 
 
 # ====================================================================================================== in a browser

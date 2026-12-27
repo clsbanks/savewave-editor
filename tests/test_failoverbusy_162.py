@@ -1,7 +1,7 @@
 # Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.63.0 (failoverbusy-162; GitHub #463): the backup-first race could strand a save on GarlicSaves alone.
 
-When Save Garage sends a job to the backup first (right after it did one for a backed-up GarlicSaves queue), the backup
+When SaveWave Editor sends a job to the backup first (right after it did one for a backed-up GarlicSaves queue), the backup
 starts as an early hedge before GarlicSaves' own try. If that hedge comes back busy before GarlicSaves' try has started,
 the finished hedge is left in the race. GarlicSaves then starts, is rate-limited on a free account with the free queue
 closed, and waits out its limit without ending. Before this fix the free-wait rescue and the re-hedge were both gated on

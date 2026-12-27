@@ -2,7 +2,7 @@ using System.Diagnostics;
 using System.Reflection;
 using Microsoft.Web.WebView2.Core;
 
-namespace SaveGarage.Desktop;
+namespace SaveWaveEditor.Desktop;
 
 /// <summary>
 /// The window. It starts the engine, shows the page when the engine answers (or the problem, in plain words, when it
@@ -11,10 +11,10 @@ namespace SaveGarage.Desktop;
 /// </summary>
 internal sealed class MainForm : Form
 {
-    private const string Releases = "https://github.com/NotHGM/save-garage/releases";
+    private const string Releases = "https://github.com/clsbanks/savewave-editor/releases";
     private const string OpenBrowser = "Open in your browser", LogFolder = "Open the log folder", TryAgain = "Try again";
 
-    /// <summary>How long "Opening Save Garage…" may show before the window offers the browser and a reload.</summary>
+    /// <summary>How long "Opening SaveWave Editor…" may show before the window offers the browser and a reload.</summary>
     private static readonly TimeSpan PageGrace = TimeSpan.FromSeconds(30);
     private readonly Options options;
     private readonly AppLayout layout = AppLayout.Find();
@@ -37,7 +37,7 @@ internal sealed class MainForm : Form
         engine = new Engine(layout, Program.ShellVersion);
         web = new WebHost(this, options.DevTools);
 
-        Text = "Save Garage";
+        Text = "SaveWave Editor";
         Icon = LoadIcon(null);
         BackColor = Theme.Canvas;
         AutoScaleMode = AutoScaleMode.None;            // StatusView lays itself out per DPI
@@ -61,7 +61,7 @@ internal sealed class MainForm : Form
         tray = new NotifyIcon
         {
             Icon = LoadIcon(SystemInformation.SmallIconSize),
-            Text = "Save Garage",
+            Text = "SaveWave Editor",
             ContextMenuStrip = TrayMenu(),
             Visible = true,
         };
@@ -85,14 +85,14 @@ internal sealed class MainForm : Form
             pageUp = false;
             if (!engine.AnyAlive)
                 return;                                 // the heartbeat says what happened
-            _ = ProblemAsync(new EngineProblem("Save Garage's page didn't load",
+            _ = ProblemAsync(new EngineProblem("SaveWave Editor's page didn't load",
                 "The engine runs, but its page didn't load in this window (" + error + "). Try again, or open it in your browser.",
                 engine.Tail(20)), TryAgain, browse: true);
         };
         web.QuitByPage += () => { quitByPage = true; Log.Info("Quit in the page"); };
         web.RestartByPage += () => { restartByPage = true; Log.Info("Restart now in the page: the engine restarts to install an update"); };
         web.Crashed += reason => _ = ProblemAsync(new EngineProblem("The window's display stopped",
-            "The part of Windows that draws Save Garage's page (WebView2) stopped (" + reason + "). Save Garage still runs; " +
+            "The part of Windows that draws SaveWave Editor's page (WebView2) stopped (" + reason + "). SaveWave Editor still runs; " +
             "reload the page, or open it in your browser.", ""), "Reload the page");
     }
 
@@ -116,11 +116,11 @@ internal sealed class MainForm : Form
         starting = true;
         try
         {
-            status.ShowProgress("Starting Save Garage…");
+            status.ShowProgress("Starting SaveWave Editor…");
             if (!await OnlyCopyAsync())
                 return;
             webInit ??= InitWebAsync();
-            status.ShowProgress("Starting Save Garage…");
+            status.ShowProgress("Starting SaveWave Editor…");
             try
             {
                 await engine.StartAsync(CancellationToken.None);
@@ -162,10 +162,10 @@ internal sealed class MainForm : Form
     }
 
     /// <summary>The page in the window, with a watchdog: if it hasn't shown after PageGrace, say so and offer the
-    /// browser instead of "Opening Save Garage…" for ever (Discord, 10 Dec 2026: "stuck on opening savegarage").</summary>
+    /// browser instead of "Opening SaveWave Editor…" for ever (Discord, 10 Dec 2026: "stuck on opening savegarage").</summary>
     private void OpenPage()
     {
-        status.ShowProgress("Opening Save Garage…");
+        status.ShowProgress("Opening SaveWave Editor…");
         int mine = ++opening;
         web.Open(engine.SessionUri, engine.Origin);
         _ = WatchOpeningAsync(mine);
@@ -177,7 +177,7 @@ internal sealed class MainForm : Form
         if (mine != opening || pageUp || !engineUp || browserMode || quitting || allowClose)
             return;
         Log.Info($"the page hasn't shown {PageGrace.TotalSeconds:0} s after it was opened");
-        _ = ProblemAsync(new EngineProblem("Save Garage's page is taking long to open",
+        _ = ProblemAsync(new EngineProblem("SaveWave Editor's page is taking long to open",
             $"The engine runs, but its page hasn't appeared in this window after {PageGrace.TotalSeconds:0} seconds. Open it in your " +
             "browser, or reload it here.", engine.Tail(20)), "Reload the page", browse: true);
     }
@@ -236,7 +236,7 @@ internal sealed class MainForm : Form
             if (c == "Keep waiting")
             {
                 Log.Info("Keep waiting");
-                status.ShowProgress("Still starting Save Garage…");
+                status.ShowProgress("Still starting SaveWave Editor…");
                 ask = false;
                 continue;
             }
@@ -268,7 +268,7 @@ internal sealed class MainForm : Form
 
     private static void Observe(Task t) => t.ContinueWith(x => _ = x.Exception, TaskContinuationOptions.OnlyOnFaulted);
 
-    /// <summary>From here on the page is in the default browser and this window keeps Save Garage running.</summary>
+    /// <summary>From here on the page is in the default browser and this window keeps SaveWave Editor running.</summary>
     private void ToBrowser()
     {
         if (!engineUp)
@@ -310,24 +310,24 @@ internal sealed class MainForm : Form
         }
     }
 
-    /// <summary>The zip version (Start Save Garage.bat) uses the same data folder: only one should run.</summary>
+    /// <summary>The zip version (Start SaveWave Editor.bat) uses the same data folder: only one should run.</summary>
     private async Task<bool> OnlyCopyAsync()
     {
         while (await engine.ZipVersionRunningAsync())
         {
-            Log.Info("the zip version of Save Garage runs on port 7283");
-            int pick = await AskAsync("Save Garage is already running",
-                "The version you start with \"Start Save Garage.bat\" is open, usually in your browser. Both use the same saves " +
+            Log.Info("the zip version of SaveWave Editor runs on port 7283");
+            int pick = await AskAsync("SaveWave Editor is already running",
+                "The version you start with \"Start SaveWave Editor.bat\" is open, usually in your browser. Both use the same saves " +
                 "and settings, so only one should run at a time.", null, false, "Close the other one", "Quit");
             if (pick != 0)
             {
                 CloseNow();
                 return false;
             }
-            status.ShowProgress("Closing the other Save Garage…");
+            status.ShowProgress("Closing the other SaveWave Editor…");
             if (!await engine.StopZipVersionAsync())
             {
-                int again = await AskAsync("The other Save Garage didn't close",
+                int again = await AskAsync("The other SaveWave Editor didn't close",
                     "It may be working with your PS5. When it's done, click Quit at the bottom of its page, then try again here.",
                     null, true, "Try again", "Quit");
                 if (again != 0)
@@ -413,13 +413,13 @@ internal sealed class MainForm : Form
             if (!warned && restarting is not null && DateTime.UtcNow - restarting > TimeSpan.FromMinutes(5))
             {
                 warned = true;
-                _ = ProblemAsync(new EngineProblem("Save Garage didn't come back",
+                _ = ProblemAsync(new EngineProblem("SaveWave Editor didn't come back",
                     "Its engine restarted to install an update but hasn't answered for 5 minutes.", engine.Tail()), "Start it again");
             }
             else if (!warned && restarting is null && misses == 20 && !unreachable)
             {
                 warned = true;
-                _ = ProblemAsync(new EngineProblem("Save Garage isn't answering",
+                _ = ProblemAsync(new EngineProblem("SaveWave Editor isn't answering",
                     "Its engine still runs but hasn't answered for 40 seconds. It may be busy; wait a little, or start it again.",
                     engine.Tail()), "Start it again");
             }
@@ -459,7 +459,7 @@ internal sealed class MainForm : Form
             CloseNow();                                 // Quit in the page (or in the browser tab): the app ends with it
             return;
         }
-        _ = ProblemAsync(new EngineProblem("Save Garage stopped",
+        _ = ProblemAsync(new EngineProblem("SaveWave Editor stopped",
             code is null or 0 ? "Its engine stopped." : $"Its engine stopped unexpectedly (exit code {code}).", engine.Tail()),
             "Start it again");
     }
@@ -467,7 +467,7 @@ internal sealed class MainForm : Form
     /// <summary>Show a problem and wait for the person's choice: try again (start the engine afresh, or reload), open
     /// the log folder, or quit.</summary>
     private string Details(EngineProblem p) => p.Details.Length == 0 ? "" :
-        p.Details + "\r\n\r\n(Save Garage for Windows " + Program.ShellVersion + (engine.Version is null ? "" : ", engine " + engine.Version) +
+        p.Details + "\r\n\r\n(SaveWave Editor for Windows " + Program.ShellVersion + (engine.Version is null ? "" : ", engine " + engine.Version) +
         ". The full log is in " + AppLayout.LogDir + ")";
 
     /// <summary>browse: also offer Open in your browser (the engine runs, only the window's page has trouble).</summary>
@@ -475,7 +475,7 @@ internal sealed class MainForm : Form
     {
         taskbar.Show(Handle, -1, 0);
         string details = Details(p);
-        const string reinstall = "Get Save Garage again";
+        const string reinstall = "Get SaveWave Editor again";
         var choices = !p.CanRetry ? new[] { reinstall, LogFolder, "Quit" }
                     : browse ? new[] { retry, OpenBrowser, LogFolder, "Quit" }
                     : new[] { retry, LogFolder, "Quit" };
@@ -561,11 +561,11 @@ internal sealed class MainForm : Form
     private void BrowserNotice(bool offerWebView = true)
     {
         asking?.TrySetResult(-2);
-        status.ShowMessage("Save Garage is open in your browser",
-            "This window keeps Save Garage running. When you're done, close it, or click Quit at the bottom of the page.", null, false,
-            ("Open it again", OpenInBrowser, true), ("Quit Save Garage", () => _ = QuitAsync(), false));
+        status.ShowMessage("SaveWave Editor is open in your browser",
+            "This window keeps SaveWave Editor running. When you're done, close it, or click Quit at the bottom of the page.", null, false,
+            ("Open it again", OpenInBrowser, true), ("Quit SaveWave Editor", () => _ = QuitAsync(), false));
         if (!options.Browser && offerWebView)
-            status.SetLink("To use Save Garage in this window instead, install the Microsoft Edge WebView2 Runtime",
+            status.SetLink("To use SaveWave Editor in this window instead, install the Microsoft Edge WebView2 Runtime",
                            () => WebHost.OpenExternal("https://developer.microsoft.com/microsoft-edge/webview2/"));
     }
 
@@ -606,13 +606,13 @@ internal sealed class MainForm : Form
     private ContextMenuStrip TrayMenu()
     {
         var menu = new ContextMenuStrip();
-        var open = new ToolStripMenuItem("Open Save Garage", null, (_, _) => ShowWindow()) { Font = new Font(menu.Font, FontStyle.Bold) };
+        var open = new ToolStripMenuItem("Open SaveWave Editor", null, (_, _) => ShowWindow()) { Font = new Font(menu.Font, FontStyle.Bold) };
         menu.Items.Add(open);
         menu.Items.Add(new ToolStripMenuItem("Open in your browser", null, (_, _) => OpenInBrowser()));
         menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add(new ToolStripMenuItem("Open the log folder", null, (_, _) => OpenFolder(AppLayout.LogDir)));
         menu.Items.Add(new ToolStripSeparator());
-        menu.Items.Add(new ToolStripMenuItem("Quit Save Garage", null, (_, _) => _ = QuitAsync()));
+        menu.Items.Add(new ToolStripMenuItem("Quit SaveWave Editor", null, (_, _) => _ = QuitAsync()));
         menu.Opening += (_, _) => menu.Items[1].Enabled = engineUp;
         return menu;
     }
@@ -655,20 +655,20 @@ internal sealed class MainForm : Form
                 if (snap?.TalkingToConsole == true)
                 {
                     ShowWindow();
-                    int pick = Dialogs.Choose(this, "Save Garage is working with your PS5",
-                        "It is in the middle of a transfer with your PS5. Closing now would stop it halfway, so Save Garage " +
-                        "can close by itself as soon as it's done.", "Close when it's done", "Keep Save Garage open");
+                    int pick = Dialogs.Choose(this, "SaveWave Editor is working with your PS5",
+                        "It is in the middle of a transfer with your PS5. Closing now would stop it halfway, so SaveWave Editor " +
+                        "can close by itself as soon as it's done.", "Close when it's done", "Keep SaveWave Editor open");
                     if (pick == 0)
                     {
                         closeWhenIdle = true;
-                        tray.ShowBalloonTip(6000, "Save Garage", "Save Garage closes when the transfer with your PS5 is done.", ToolTipIcon.Info);
+                        tray.ShowBalloonTip(6000, "SaveWave Editor", "SaveWave Editor closes when the transfer with your PS5 is done.", ToolTipIcon.Info);
                     }
                     return;
                 }
                 if (!browserMode && pageUp && !await web.LeavePageAsync())
                     return;                             // "Stay" on the page's unsaved-edits question
                 pageUp = false;
-                status.ShowProgress("Closing Save Garage…");
+                status.ShowProgress("Closing SaveWave Editor…");
                 heartbeat?.Cancel();
                 if (!await engine.StopAsync(TimeSpan.FromSeconds(8)))
                 {
@@ -678,7 +678,7 @@ internal sealed class MainForm : Form
                         web.Open(engine.SessionUri, engine.Origin);
                     else
                         BrowserNotice();
-                    Dialogs.Info(this, "Save Garage is working with your PS5", "A transfer with your PS5 just started. Close Save Garage when it's done.");
+                    Dialogs.Info(this, "SaveWave Editor is working with your PS5", "A transfer with your PS5 just started. Close SaveWave Editor when it's done.");
                     return;
                 }
                 engineUp = false;
@@ -728,7 +728,7 @@ internal sealed class MainForm : Form
     {
         // the bootstrap's own words, e.g. "installing 1.37.0 (this is 1.36.2)..."
         line = line.Trim();
-        return line.Length == 0 ? "Starting Save Garage…" : char.ToUpperInvariant(line[0]) + line[1..];
+        return line.Length == 0 ? "Starting SaveWave Editor…" : char.ToUpperInvariant(line[0]) + line[1..];
     }
 
     private static void OpenFolder(string folder)
@@ -746,7 +746,7 @@ internal sealed class MainForm : Form
 
     private static Icon LoadIcon(Size? size)
     {
-        using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream("SaveGarage.app.ico");
+        using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream("SaveWaveEditor.app.ico");
         if (s is null)
             return SystemIcons.Application;
         return size is Size z ? new Icon(s, z) : new Icon(s);

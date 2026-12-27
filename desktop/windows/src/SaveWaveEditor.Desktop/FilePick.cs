@@ -2,7 +2,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-namespace SaveGarage.Desktop;
+namespace SaveWaveEditor.Desktop;
 
 /// <summary>A message from the page's file chooser script (Assets/filepick.js): <c>open</c> asks for the app's Open
 /// dialog, <c>ready</c> and <c>notready</c> answer the load-time check, <c>broken</c> says a chosen file didn't read.</summary>
@@ -10,14 +10,14 @@ internal sealed record PickMessage(string Kind, int Id, bool Folder, bool Multip
 
 /// <summary>
 /// The page's file and folder choosers through the app's own Windows dialog (WebHost shows it). WebView2's built-in
-/// chooser opens nothing in some setups (Save Garage run as administrator: WebView2 doesn't support running elevated),
+/// chooser opens nothing in some setups (SaveWave Editor run as administrator: WebView2 doesn't support running elevated),
 /// so the page asks the app (filepick.js), the app shows the Open dialog and hands the choice over as file system
 /// handles. What here has no Windows API in it, so tests/ShellTests checks it on Linux.
 /// </summary>
 internal static partial class FilePick
 {
     /// <summary>What the check file holds: the page reads it back through a handle before it uses the app's dialog.</summary>
-    public const string CheckText = "Save Garage";
+    public const string CheckText = "SaveWave Editor";
 
     /// <summary>The page's message, or null when it isn't one of the chooser's.</summary>
     public static PickMessage? Parse(string? json)

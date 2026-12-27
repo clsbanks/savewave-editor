@@ -94,7 +94,7 @@ def checksum(model, preset, recipe):
 
 
 # WRONG_FACING_CAPTURES (GitHub #228): captures shot from the car's right, so the car faces the opposite way to every
-# other standout photo and to the carpics renders (which are all a 3/4 front LEFT view). Save Garage does not show these
+# other standout photo and to the carpics renders (which are all a 3/4 front LEFT view). SaveWave Editor does not show these
 # two; the Garage falls back to the correctly oriented carpics render for them (ui/app.js gaPic). The files stay on disk
 # (DKSus17's own); they are simply not offered until a left-facing recapture replaces them.
 WRONG_FACING_CAPTURES = frozenset({

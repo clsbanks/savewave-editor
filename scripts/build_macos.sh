@@ -1,6 +1,6 @@
 #!/bin/bash
-# Builds build_out/dist/SaveGarage.app (universal2, native WKWebView window via pywebview) and
-# build_out/dist/SaveGarage-macos.zip. Sign and notarize for release with scripts/finalize_macos_candidate.sh style
+# Builds build_out/dist/SaveWaveEditor.app (universal2, native WKWebView window via pywebview) and
+# build_out/dist/SaveWaveEditor-macos.zip. Sign and notarize for release with scripts/finalize_macos_candidate.sh style
 # steps (Developer ID, hardened runtime, scripts/macos_candidate.entitlements, notarize, staple).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -21,7 +21,7 @@ ARCHFLAGS="-arch arm64 -arch x86_64" .venv/bin/pip install -q --force-reinstall 
 # instead of the browser. pyobjc ships universal2 wheels, so these install as universal2 on the universal2 Python.
 .venv/bin/pip install -q "pywebview==6.2.1" "pyobjc==11.1"
 
-.venv/bin/python -m PyInstaller "$ROOT/engine/main.py" --name SaveGarage --windowed --onedir --noconfirm --clean --target-arch universal2 \
+.venv/bin/python -m PyInstaller "$ROOT/engine/main.py" --name SaveWaveEditor --windowed --onedir --noconfirm --clean --target-arch universal2 \
   --icon "$ROOT/assets/icon.icns" --osx-bundle-identifier io.github.nothgm.savegarage \
   --distpath build_out/dist --workpath build_out/work --specpath build_out \
   --paths "$ROOT/engine" \
@@ -36,7 +36,7 @@ ARCHFLAGS="-arch arm64 -arch x86_64" .venv/bin/pip install -q --force-reinstall 
   --collect-all webview --collect-all objc --collect-all AppKit --collect-all Foundation --collect-all WebKit \
   --collect-all Quartz --collect-all Security --collect-all UniformTypeIdentifiers --collect-submodules PyObjCTools
 
-APP=build_out/dist/SaveGarage.app
+APP=build_out/dist/SaveWaveEditor.app
 PLIST="$APP/Contents/Info.plist"
 # A normal app with a Dock icon and menu bar (the native window, not a background browser launcher), so it looks like
 # a program and can be quit. macOS asks before the app reaches the PS5 on the local network.
@@ -45,7 +45,7 @@ plutil -replace NSHighResolutionCapable -bool true "$PLIST"
 plutil -replace NSLocalNetworkUsageDescription -string "Finds your PS5 and moves your save over your home network." "$PLIST"
 # Ad-hoc sign for local use; release signing is Developer ID + hardened runtime + the entitlements, then notarize+staple.
 codesign --force --deep --sign - "$APP"
-echo "=== app binary arch (should be x86_64 arm64) ==="; lipo -archs "$APP/Contents/MacOS/SaveGarage"
-rm -f build_out/dist/SaveGarage-macos.zip
-ditto -c -k --keepParent "$APP" build_out/dist/SaveGarage-macos.zip
+echo "=== app binary arch (should be x86_64 arm64) ==="; lipo -archs "$APP/Contents/MacOS/SaveWaveEditor"
+rm -f build_out/dist/SaveWaveEditor-macos.zip
+ditto -c -k --keepParent "$APP" build_out/dist/SaveWaveEditor-macos.zip
 echo "Built $APP"

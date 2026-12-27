@@ -1,11 +1,11 @@
 # Code signing
 
-Save Garage is maintained by one person, NotHGM, who holds the signing and release keys and has multi factor
+SaveWave Editor is maintained by one person, NotHGM, who holds the signing and release keys and has multi factor
 authentication on the GitHub account and the release infrastructure.
 
 ## Status
 
-Save Garage has applied to the [SignPath Foundation](https://signpath.org/) free code signing programme for open
+SaveWave Editor has applied to the [SignPath Foundation](https://signpath.org/) free code signing programme for open
 source projects. Approval is pending. Until it is approved and turned on, the Windows installer and app are not
 Authenticode signed, so Windows SmartScreen may warn the first time you run them. This document describes how signing
 works once it is live, and the integrity checks that already protect every release today.
@@ -18,9 +18,9 @@ GitHub hosted runners:
 1. A maintainer starts the `Windows release` workflow (`.github/workflows/windows-release.yml`) by hand
    (`workflow_dispatch`). The workflow always builds the exact commit it was started on. It never accepts an outside
    reference, so no arbitrary code can be fed into a signed build.
-2. The workflow builds the unsigned `Save Garage.exe` and the installer, and checks that the built version matches
+2. The workflow builds the unsigned `SaveWave Editor.exe` and the installer, and checks that the built version matches
    `engine/app.py`.
-3. The first party `Save Garage.exe` is submitted to SignPath for signing under a policy that requires a maintainer to
+3. The first party `SaveWave Editor.exe` is submitted to SignPath for signing under a policy that requires a maintainer to
    approve each signing request. The installer is then repackaged around the signed exe and submitted in turn.
 4. Third party binaries are never re-signed. `WebView2Loader.dll` keeps its Microsoft signature and the bundled
    `python*.dll` files keep their Python Software Foundation signatures.
@@ -33,7 +33,7 @@ for a signed one.
 
 ## What already protects every release
 
-Signing on Windows is an extra layer on top of the integrity checks Save Garage has shipped with since version 1.30.0,
+Signing on Windows is an extra layer on top of the integrity checks SaveWave Editor has shipped with since version 1.30.0,
 which are independent of any certificate authority:
 
 - Every release carries a `SHA256SUMS.txt` that lists each file and its SHA-256.

@@ -16,7 +16,7 @@ from test_vehicles_all_discovered import veh_save
 
 
 TOROS = 0xba5334ac
-CHARRED = 0x842a9a8f               # toros_cmp_san4san_drug_house_preset1 (Save Garage's "Charred Toros")
+CHARRED = 0x842a9a8f               # toros_cmp_san4san_drug_house_preset1 (SaveWave Editor's "Charred Toros")
 TOROS_ITEM = 0x383e3797
 TOROS_SPEC = 0x1acae664            # joaat("toros_base_spec")
 

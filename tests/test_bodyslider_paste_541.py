@@ -1,6 +1,6 @@
 # Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Body sliders paste regression (bodyslider-165, GitHub #541, "Body Sliders Not Being Applied", reporter on 1.63.1,
-PS5): after editing body sliders and using a body code, the edited sliders did not reach the game and Save Garage
+PS5): after editing body sliders and using a body code, the edited sliders did not reach the game and SaveWave Editor
 reported "0 Body Sliders" being sent.
 
 Root cause: shapesync-164 (GitHub #506, commit ecdab3eb, line 11330 of ui/app.js) changed the "Use this code" diff

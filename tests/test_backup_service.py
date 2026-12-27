@@ -520,7 +520,7 @@ class AppSetting(unittest.TestCase):
             app.crypto_failover('resign', 'start', garlic.QueueBusy('still queued after 181 s'))
             app.crypto_failover('resign', 'done', None)
             text = '\n'.join(l['m'] for l in app.JOB['log'])
-            self.assertIn("GarlicSaves hasn't finished this encrypt yet (still queued after 180 s), so Save Garage's backup "
+            self.assertIn("GarlicSaves hasn't finished this encrypt yet (still queued after 180 s), so SaveWave Editor's backup "
                           "service is trying it too; the first good result is used, and only that one", text)
             self.assertIn('Waiting for GarlicSaves to encrypt it instead', text)
             self.assertIn("Save Garage's backup service: resign finished", text)

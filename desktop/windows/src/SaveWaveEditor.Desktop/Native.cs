@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace SaveGarage.Desktop;
+namespace SaveWaveEditor.Desktop;
 
 /// <summary>The few Windows calls WinForms doesn't wrap. Each one is optional: a failure only loses a nicety.</summary>
 internal static class Native

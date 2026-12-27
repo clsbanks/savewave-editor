@@ -1,7 +1,7 @@
 # Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.68.0 (velofreewait-168): a FREE (non-Priority) account whose GarlicSaves free queue is closed under load must not
 sit on the closed queue. The save-crypto fallback behind GarlicSaves is an ordered poolrouting.CryptChain (Velocity,
-then the Save Garage backup), so the free wait must cycle through its members in order and loop back to the start,
+then the SaveWave Editor backup), so the free wait must cycle through its members in order and loop back to the start,
 completing on whichever frees first, while a Priority account still stays on GarlicSaves and never touches the chain.
 
 This is the case the earlier free-wait tests (test_freewait_1594) did not cover: they used a single bare backup, so the
@@ -15,7 +15,7 @@ fakes, every wait scaled down the same way.
   * SAVEGARAGE_VELOCITY=off: the fallback is the bare backup, not a chain, so routing is exactly as before.
 
 The free-wait words name the services and the cycle (never "priority"), and the progress carries the ordered service
-names so the page's GarlicSaves -> Velocity -> Save Garage rail and the words can follow the hand-off."""
+names so the page's GarlicSaves -> Velocity -> SaveWave Editor rail and the words can follow the hand-off."""
 import math
 import sys
 import time
@@ -58,7 +58,7 @@ class FakeVelocity:
 
 class ChainFreeWait(gd.Folder):
     """The scaled-down free-wait harness (as in test_freewait_1594), but the fallback is a real poolrouting.CryptChain
-    (Velocity, then the Save Garage backup) rather than a single bare backup. It does not inherit FreeWaitRace's own
+    (Velocity, then the SaveWave Editor backup) rather than a single bare backup. It does not inherit FreeWaitRace's own
     tests; it only reuses its small helpers, copied here, so those single-backup tests are not run twice."""
 
     def setUp(self):

@@ -9,7 +9,7 @@ Cloudflare when the connection behind it dropped), never from the relay, which a
   * FailoverGarlic's free wait tries the backup again after such an answer, the gap growing, and when the queue-wait
     setting is used up ends with garlic.FrontDown, which says for how long; engine/app.py names it backup_unreachable,
     a card of its own in 14 languages, never "internal";
-  * the key relay: a 5xx from the web server is asked once more, then KeyServiceUnavailable (named as Save Garage's key
+  * the key relay: a 5xx from the web server is asked once more, then KeyServiceUnavailable (named as SaveWave Editor's key
     service), and the next key service gives the keys.
 
 A fake relay on 127.0.0.1 stands in for savegarage.dev; the race's waits are scaled down. Nothing goes to a network."""
@@ -320,8 +320,8 @@ class Card(unittest.TestCase):
         self.assertIn("backup_unreachable: {tone: 'warn', title: 'Save Garage’s backup service couldn’t be reached'", js)
         keys = ['Save Garage’s backup service couldn’t be reached',
                 'GarlicSaves couldn’t do this job, and the web server in front of Save Garage’s backup service answered '
-                'with a server error each time Save Garage tried it, so nothing was done. That is on the servers’ side: '
-                'your PS5, your network and Save Garage are fine. Your saves are safe on this computer.']
+                'with a server error each time SaveWave Editor tried it, so nothing was done. That is on the servers’ side: '
+                'your PS5, your network and SaveWave Editor are fine. Your saves are safe on this computer.']
         files = sorted((ROOT / 'ui' / 'i18n').glob('*.json'))
         self.assertEqual(len(files), 15)
         for f in files:

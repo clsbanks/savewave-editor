@@ -1,5 +1,5 @@
 /* Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE. */
-/* Save Garage: Vice City at blue hour. Night-indigo surfaces, one warm light (the magenta-to-orange sunset) that means
+/* SaveWave Editor: Vice City at blue hour. Night-indigo surfaces, one warm light (the magenta-to-orange sunset) that means
    "do this" or "this is yours", a cool colour each for Lucia and Jason, road signs for risk, and neon tubes that stay
    visible unlit glass until something is selected, raised or edited. Every value comes from tokens.css (the design
    system, loaded first); this file applies it to the app. The class names are the app's own (the page's scripts and its
@@ -50,7 +50,7 @@ button { -webkit-tap-highlight-color: transparent; }
 [data-job]:empty { display: none; }
 
 /* ================================================================ shell: a flat near-black top bar, main below it
-   1.67.0 redesign. Save Garage's own minimal navigation, offered in two treatments the owner can compare live:
+   1.67.0 redesign. SaveWave Editor's own minimal navigation, offered in two treatments the owner can compare live:
      ?nav=a  Stepline  - a two-tier bar: the brand and utilities on top, a horizontal numbered stepper under them.
      ?nav=b  Segment   - one compact command row: the brand, a centred segmented step control, an icon-forward utility
                          cluster. nav-choice.js sets data-nav on <html>; "a" is the default.
@@ -546,7 +546,7 @@ h2.h3 { font-size: calc(var(--sg-display-scale) * var(--sg-text-h3)); }
 @media (prefers-reduced-motion: reduce) { .pl-st-running .pl-pi svg { animation: none; } }
 @media (forced-colors: active) { .stages.pl-pipe li::after { background: CanvasText; } }
 
-/* the crypt service rail (pipelineanim-166): which service has the save now, GarlicSaves -> Velocity -> Save Garage, the
+/* the crypt service rail (pipelineanim-166): which service has the save now, GarlicSaves -> Velocity -> SaveWave Editor, the
    marker sliding to the active node when it hands off. Reuses the pipeline's palette (--pp-run the service working now)
    and the night surfaces, no new style system. The names are proper nouns (data-no-i18n); the line below says the rest. */
 .pl-svc { position: relative; margin: 0 0 .45rem; padding: 0 .1rem; }
@@ -1033,7 +1033,7 @@ html:has(.wdx-shell[data-wdx-full="true"]) { overflow: hidden; }
 
 /* 1.57.0 (playas): Play as another character on the Edit step's main view (app.js paCard), lit in Lucia's colour under
    "What do you want to change?", and its sheet (paBody): the characters as round initials (the game has no portraits of
-   them in Save Garage), each in a colour of its own, a radio tile per character and one main action */
+   them in SaveWave Editor), each in a colour of its own, a radio tile per character and one main action */
 .pa-card {
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--sg-space-4) var(--sg-space-5);
   margin-block-end: var(--sg-space-4); padding: var(--sg-space-4) var(--sg-space-5); border-radius: var(--sg-radius-lg);
@@ -3327,7 +3327,7 @@ details.sr h4 { margin: var(--sg-space-5) 0 var(--sg-space-2); font-size: calc(v
 .upd-actions .toggle .track { transform: scale(.8); margin-inline: -.25rem; }
 .upd-actions .toggle input { width: 2.2rem; height: 1.3rem; }
 
-/* ================================================================ credits: the projects Save Garage is built on and the people
+/* ================================================================ credits: the projects SaveWave Editor is built on and the people
    who helped (issue #36), then the images, fonts and icons */
 .credits { display: grid; gap: var(--sg-space-7); }
 /* the projects: a card each, the name linking to its repository */
@@ -6178,7 +6178,7 @@ input.gtr-qty[type="number"]:focus-visible, input.gtr-val[type="number"]:focus-v
 @media (max-width: 52rem) { .tp3d { height: clamp(28rem, 82vh, 48rem); } .tp3d-under { grid-template-columns: minmax(0, 1fr); } }
 /* ==== end m3d ==== */
 
-/* 1.58.0 (GitHub #306): a save's own name and note, kept only in Save Garage on this computer. The name sits next to the
+/* 1.58.0 (GitHub #306): a save's own name and note, kept only in SaveWave Editor on this computer. The name sits next to the
    game's mission title (a quiet pill: the player's words, not the game's); the note under it, two lines at most where
    space is short; the form on the save's card on the Edit step. */
 .sn-name { display: inline-flex; align-items: center; width: max-content; max-width: 100%; padding: .05rem .5rem; border-radius: var(--sg-radius-pill);

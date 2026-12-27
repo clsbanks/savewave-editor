@@ -3,7 +3,7 @@
 people (charlooksnpc.py) are face and hair only: nothing in the ped data says which skin goes with which face. The game
 itself does, for the person it draws: a mod menu's saved NPC line holds that person's own face, hair, body and skin
 together. Players collected these lines and shared them as an edited charlooksnpc.py (ixxix212, macaru, paidinfully;
-Discord threads 1583128788676378624 and 1582159728044277920). Every update of Save Garage put the program's own file
+Discord threads 1583128788676378624 and 1582159728044277920). Every update of SaveWave Editor put the program's own file
 back, so the looks went (kh3ros., Discord, 23 Dec 2026: "cuban dancer 0 isnt in the list anymore", "the body doesnt
 change"). They are kept here as data: no code of the shared files is used.
 
@@ -12,7 +12,7 @@ women on Lucia's body. charlooksadd.library() sorts the items by this program's 
 line: what isn't face, hair or body is left out of the look (its clothes go to NPC swap's outfit list). Left out of the
 list: looks already on offer, doubles, and lines without hands and feet (not a whole person). 28 of them have Lucia's own hands
 and feet, with a build and body shape of their own.
-Reported working by players with the shared files; not tested on a console by Save Garage: the page says so."""
+Reported working by players with the shared files; not tested on a console by SaveWave Editor: the page says so."""
 LOOKS = (
     ('cm_k13', 'Baddie (look 0)', '', '0x08b175ef516db719',
      '73de0afc 9a20772d adb206b7 5258c32f 81ba8d7b b233fc57 9b192bf8 25931df4 465e2f0d 72c83830 6675a3a8 '

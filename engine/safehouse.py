@@ -1,5 +1,5 @@
 # Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
-"""Restore Jason's Key Lento house as an owned safehouse, standing again, once the story is finished (Save Garage feature
+"""Restore Jason's Key Lento house as an owned safehouse, standing again, once the story is finished (SaveWave Editor feature
 module; GitHub #499 and #673, heavily requested on Discord). EXPERIMENTAL, not tested on a console here.
 
 WHAT THE STORY DOES
@@ -8,14 +8,14 @@ WHAT THE STORY DOES
   no shower there, and the game's real-estate systems treat it as gone.
 
 WHAT THIS RESTORES (and how it was worked out)
-  Parts 1 and 2 make the save own the house, part 3 makes the game draw it whole. The technique of 1 and 2 (confirmed from a third-party GPL tool that credits Save Garage, and from Save Garage's own decrypted
+  Parts 1 and 2 make the save own the house, part 3 makes the game draw it whole. The technique of 1 and 2 (confirmed from a third-party GPL tool that credits SaveWave Editor, and from SaveWave Editor's own decrypted
   saves on the development machine) makes the save look like a Chapter 1 save FOR THAT HOUSE. Comparing the owner's
   clean game-written Chapter 1 saves (house owned, estate on) with post-Chapter-1 / burnt saves, two things decide
   whether the house is owned:
 
   1. OWNERSHIP. A Chapter 1 save owns property 0x85e736e9 "Jason's safehouse" (garagedata.PROPERTIES) with its parking
      container 0x29a5f3a0 (slot 0xbbaa729f) and garage 0xb614395b, exactly as that row describes. This is added with
-     Save Garage's existing property-give machinery (garage.apply, properties.give with giveStory, the per-item confirm
+     SaveWave Editor's existing property-give machinery (garage.apply, properties.give with giveStory, the per-item confirm
      for a story safehouse out of order, under "experimental"): the property, its ambient-parking container and its
      garage_0N at the GUID offsets every save that has the property shows, no propertiesowned bump and no Vice City Real
      Estate ledger entry (a story safehouse is counted and sold by neither), which is what a Chapter 1 save holds. The
@@ -519,7 +519,7 @@ def apply(b, choice):
     if log:
         log.append({'what': FEATURE, 'feature': FEATURE, 'step': 'note', 'experimental': True,
                     'label': "Jason's Key Lento house restored as a safehouse. Experimental: players had it working on "
-                             'their consoles, Save Garage has not tested it on one. The roof can show holes from above, '
+                             'their consoles, SaveWave Editor has not tested it on one. The roof can show holes from above, '
                              "Dolores' enclosure is missing and Lucia can't sleep there."})
     # 4) the other story homes that were picked, in the story's order
     for home in (x for x in HOMES if x in more):

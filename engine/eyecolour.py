@@ -1,15 +1,15 @@
 # Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
-"""Change eye colour (Save Garage 1.66.0, eyecolour, EXPERIMENTAL, NOT TESTED ON A CONSOLE IN SAVE GARAGE YET).
+"""Change eye colour (SaveWave Editor 1.66.0, eyecolour, EXPERIMENTAL, NOT TESTED ON A CONSOLE IN SAVE GARAGE YET).
 
 THE APPROACH (PS5-confirmed by the community)
   Eye colour in GTA VI is baked into the eye KIT (its Drawable and Albedo asset, not a tint), so changing colour means
   swapping the eye kit a character wears to one that renders the colour you want, and giving that kit its 0xcabbe057
   render-cache entry so the game has its drawing data. Players confirmed this on a retail PS5: Lucia's worn eye kit
   854153b3 swapped to 56fa904d gave blue, and green worked too (eye slot 0xea24b45e, state 0x44e21c90). The method is
-  proven; only Save Garage's own write path still needs a console A/B (it is Experimental and flagged in the UI).
+  proven; only SaveWave Editor's own write path still needs a console A/B (it is Experimental and flagged in the UI).
 
 WHAT THIS DOES
-  For a short, curated list of eye-colour kits whose render-cache entry Save Garage can build offline from the game's own
+  For a short, curated list of eye-colour kits whose render-cache entry SaveWave Editor can build offline from the game's own
   wardrobe records (charlooks.EYE_COLOUR_KITS -> tools/gen_charlookscache.py -> charlookscache.py -> charlooks.ALL_CACHE),
   this swaps the eye kit (kit role 'eyes', state 0x44e21c90) in the character's head-set look records (the base look
   0x3db5f65a and the copies the game keeps with the face, 0x2750d0b2 / 0x13cbed55) to the chosen colour, and places that
@@ -276,7 +276,7 @@ def apply(b, edit):
     for who, (old, new, oldc, newc) in done.items():
         lab = next((c['label'] for c in EYE_COLOURS[who] if c['kit'] == new), new)
         log.append({'what': FEATURE, 'feature': FEATURE, 'step': 'eyecolour', 'character': who, 'experimental': True,
-                    'label': 'Eye colour changed (%s): %s. Experimental, not tested on a console in Save Garage yet - it '
+                    'label': 'Eye colour changed (%s): %s. Experimental, not tested on a console in SaveWave Editor yet - it '
                              'may not show in game; keep a backup.' % (P.NAME[who], lab),
                     'kit': new, 'from': old})
     return out, log

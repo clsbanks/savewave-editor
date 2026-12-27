@@ -221,7 +221,7 @@ class VelocityRoundTrip(unittest.TestCase):
         self.assertTrue(os.path.isfile(os.path.join(top, 'sce_sys', 'param.sfo')))
         self.assertTrue(os.path.isfile(os.path.join(top, 'PS5IMAGE')))        # kept for encrypt
         self.assertTrue(os.path.isfile(os.path.join(top, 'vty.json')))
-        self.assertTrue(os.path.isfile(os.path.join(top, 'chives.json')))     # copied from vty.json for Save Garage
+        self.assertTrue(os.path.isfile(os.path.join(top, 'chives.json')))     # copied from vty.json for SaveWave Editor
 
     def _workspace_zip(self):
         """A deflated workspace zip, as app.encrypt_slot builds it, with the files the spec lists."""

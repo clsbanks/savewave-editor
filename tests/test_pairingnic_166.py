@@ -1,5 +1,5 @@
 """GitHub #333 (jamjam915) and the #466 family: on Windows the PS5 pairing reaches "Pairing answered <IP>, TCP 1004"
-and then times out on PCs that have WSL (vEthernet, 172.x) or VMware/Hyper-V adapters, because the address Save Garage
+and then times out on PCs that have WSL (vEthernet, 172.x) or VMware/Hyper-V adapters, because the address SaveWave Editor
 advertises for the console's connect-back is a virtual adapter's IP on a subnet the PS5 cannot reach.
 
 The selection lives in choose_bind_ip (vendor/poc/dt_pair.py): the adapter whose own IPv4 network contains the console

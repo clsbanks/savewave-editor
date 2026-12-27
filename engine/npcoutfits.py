@@ -1,5 +1,5 @@
 # Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
-"""The clothes made for an NPC, as a choice in NPC swap (Save Garage 1.69.0, npcoutfits, EXPERIMENTAL). Asked for by the
+"""The clothes made for an NPC, as a choice in NPC swap (SaveWave Editor 1.69.0, npcoutfits, EXPERIMENTAL). Asked for by the
 owner after a player could put Mandy on but couldn't find the outfit she wears in a mission.
 
 WHAT IT IS
@@ -8,7 +8,7 @@ WHAT IT IS
   "Put back" takes them off again. EXTRA holds outfits a look doesn't have: what a character wears in one mission.
 
 WHAT IS LEFT OUT, AND SAID
-  * A garment Save Garage has no drawing data for (charlooks.CUSTOM_CACHE): the game would not show it. Most are tops
+  * A garment SaveWave Editor has no drawing data for (charlooks.CUSTOM_CACHE): the game would not show it. Most are tops
     (NPC T-shirts, shirts, polos) and shorts. Their kinds are given ('missing'), so the page can name them.
   * What isn't clothing though an outfit lists it: body hair, lashes, nails, face piercings, hair, helper meshes.
   * A second garment on a place the game keeps one of (a player's own catalogue garments only).

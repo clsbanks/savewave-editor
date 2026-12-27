@@ -1,5 +1,5 @@
-// Save Garage for Windows: the page's file and folder choosers open the app's own Windows dialog (WebHost.cs, FilePick.cs).
-// WebView2's built-in chooser opens nothing at all in some setups: Save Garage started with Run as administrator, which
+// SaveWave Editor for Windows: the page's file and folder choosers open the app's own Windows dialog (WebHost.cs, FilePick.cs).
+// WebView2's built-in chooser opens nothing at all in some setups: SaveWave Editor started with Run as administrator, which
 // the Xbox page suggests when the Xbox app's link keeps failing, is one (WebView2 doesn't support running elevated;
 // Discord thread 1581627112396165261, 1.60.1). So the app shows the Open dialog itself and hands what was chosen to the
 // page as file system handles; the page's own change handlers then run as after the built-in chooser.
@@ -63,7 +63,7 @@
       else for (const h of handles) if (h) files.push(await h.getFile());
     } catch (e) {
       post({sgPick: 'broken', why: why(e)});
-      alert('Save Garage couldn’t read what you chose (' + why(e) + '). Choose it again.');
+      alert('SaveWave Editor couldn’t read what you chose (' + why(e) + '). Choose it again.');
       return;
     }
     input = current(input);
@@ -85,7 +85,7 @@
   async function check(h) {
     try {
       const text = await (await h.getFile()).text();
-      if (text.trim() !== 'Save Garage') throw new Error('read ' + JSON.stringify(text.slice(0, 20)));
+      if (text.trim() !== 'SaveWave Editor') throw new Error('read ' + JSON.stringify(text.slice(0, 20)));
       ready = true;
       post({sgPick: 'ready'});
     } catch (e) {

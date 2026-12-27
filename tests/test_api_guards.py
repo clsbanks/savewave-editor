@@ -149,11 +149,11 @@ class FormPosts(unittest.TestCase):
     def test_the_desktop_apps_are_taken_as_before(self):
         """The Windows app posts {} as StringContent(..., UTF8, "application/json"), which .NET sends as
         "application/json; charset=utf-8"; the macOS app sends "application/json". Both carry the session token in the
-        X-SaveGarage-Token header. The Windows app also asks a zip version on port 7283 to quit, with no token."""
+        X-SaveWaveEditor-Token header. The Windows app also asks a zip version on port 7283 to quit, with no token."""
         token = 'k' * 40
         for ctype in ('application/json; charset=utf-8', 'application/json'):
             with patch.object(app, 'TOKEN', token), patch.object(app.threading, 'Thread') as thread:
-                self.assertEqual(post('/api/quit', b'{}', ctype, {'X-SaveGarage-Token': token}), (200, {'ok': True}), ctype)
+                self.assertEqual(post('/api/quit', b'{}', ctype, {'X-SaveWaveEditor-Token': token}), (200, {'ok': True}), ctype)
                 thread.assert_called_once()
             with patch.object(app, 'TOKEN', ''), patch.object(app.threading, 'Thread') as thread:
                 self.assertEqual(post('/api/quit', b'{}', ctype), (200, {'ok': True}), ctype)
@@ -173,11 +173,11 @@ class FormPosts(unittest.TestCase):
             self.assertEqual(post('/api/quit', b'{"x":"="}\r\n', 'text/plain', cookie), self.refusal('text/plain'))
             self.assertEqual(post('/api/quit', b'', 'application/x-www-form-urlencoded', cookie), self.refusal('application/x-www-form-urlencoded'))
             thread.assert_not_called()
-            self.assertEqual(post('/api/quit', b'{}', 'text/plain', {'X-SaveGarage-Token': 'wrong' * 8}), (403, {'error': 'forbidden'}))
+            self.assertEqual(post('/api/quit', b'{}', 'text/plain', {'X-SaveWaveEditor-Token': 'wrong' * 8}), (403, {'error': 'forbidden'}))
             self.assertEqual(post('/api/quit', b'{}', 'text/plain'), (403, {'error': 'forbidden'}))
             thread.assert_not_called()
             self.assertEqual(post('/api/quit', b'{}', 'application/json', cookie), (200, {'ok': True}))             # the page
-            self.assertEqual(post('/api/quit', b'{}', 'text/plain; charset=utf-8', {'X-SaveGarage-Token': token}), (200, {'ok': True}))
+            self.assertEqual(post('/api/quit', b'{}', 'text/plain; charset=utf-8', {'X-SaveWaveEditor-Token': token}), (200, {'ok': True}))
             self.assertEqual(thread.call_count, 2)
 
     def test_the_uploads_keep_their_own_check(self):
@@ -199,7 +199,7 @@ class FormPosts(unittest.TestCase):
         self.assertEqual([f for f, _ in posts], ['app.js', 'app.js'])
         self.assertIn("headers: {'Content-Type': binary ? 'application/octet-stream' : 'application/json'}", posts[0][1])
         self.assertIn("fetch('/api/drafts', {method: 'POST', headers: {'Content-Type': 'application/json'}", posts[1][1])
-        shell = (self.REPO / 'desktop' / 'windows' / 'src' / 'SaveGarage.Desktop' / 'Engine.cs').read_text('utf-8')
+        shell = (self.REPO / 'desktop' / 'windows' / 'src' / 'SaveWaveEditor.Desktop' / 'Engine.cs').read_text('utf-8')
         self.assertEqual(shell.count('HttpMethod.Post') + shell.count('.PostAsync('), 2)
         self.assertEqual(shell.count('new StringContent("{}", Encoding.UTF8, "application/json")'), 2)
 

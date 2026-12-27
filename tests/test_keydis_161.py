@@ -145,7 +145,7 @@ class Page(unittest.TestCase):
                 with self.subTest(lang=p.stem, key=k[:30]):
                     self.assertTrue(d.get(k))
                     self.assertIn('GarlicSaves', d[k])
-                    self.assertIn('Save Garage', d[k])
+                    self.assertIn('SaveWave Editor', d[k])
                     self.assertNotIn(chr(0x2014), d[k])
                     self.assertNotIn(chr(0x2013), d[k])
 

@@ -83,7 +83,7 @@ export class ModelError extends Error {
   constructor(code, detail) { super(detail || code); this.code = code; }
 }
 
-// a glTF binary Save Garage may show: throws ModelError('bad') if not. meshopt: true lets EXT_meshopt_compression
+// a glTF binary SaveWave Editor may show: throws ModelError('bad') if not. meshopt: true lets EXT_meshopt_compression
 // through, for the Save Garage assets only (the web3d export is meshopt-compressed; the decoder is bundled, above)
 export function checkGlb(buf, {meshopt = false} = {}) {
   const bad = why => { throw new ModelError('bad', why); };

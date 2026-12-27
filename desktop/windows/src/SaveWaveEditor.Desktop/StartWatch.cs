@@ -1,15 +1,15 @@
-namespace SaveGarage.Desktop;
+namespace SaveWaveEditor.Desktop;
 
 /// <summary>What one check of the engine (GET /api/state with the token) got.</summary>
 internal enum CheckResult
 {
-    Answered,           // 200 with Save Garage's state
+    Answered,           // 200 with SaveWave Editor's state
     Refused,            // nothing listens on the port (yet)
     Blocked,            // the connection was refused by this PC itself (WSAEACCES): a firewall, VPN or network tool
     ConnectTimeout,     // no connection in time
     NoAnswer,           // connected, but no answer in time
     HttpStatus,         // an answer, but not 200
-    NotEngine,          // 200, but not Save Garage's state
+    NotEngine,          // 200, but not SaveWave Editor's state
     Failed,             // anything else (the connection reset, say)
 }
 
@@ -23,7 +23,7 @@ internal readonly record struct EngineCheck(CheckResult Result, bool Connected, 
         CheckResult.ConnectTimeout => "no connection within " + Seconds(timeout),
         CheckResult.NoAnswer => "connected, but no answer within " + Seconds(timeout),
         CheckResult.HttpStatus => "HTTP " + Status + (Status == 403 ? " (refused: not this session's engine, or the token didn't match)" : ""),
-        CheckResult.NotEngine => "an answer that isn't Save Garage's state",
+        CheckResult.NotEngine => "an answer that isn't SaveWave Editor's state",
         _ => "failed: " + (Detail.Length == 0 ? "unknown error" : Detail),
     };
 
@@ -40,10 +40,10 @@ internal enum StartVerdict
 }
 
 /// <summary>
-/// The engine's start as the window sees it: what the engine printed ("Save Garage running: http://127.0.0.1:port" once
-/// its server listens; "Save Garage: ..." from the update step while it installs) and what each check of /api/state
+/// The engine's start as the window sees it: what the engine printed ("SaveWave Editor running: http://127.0.0.1:port" once
+/// its server listens; "SaveWave Editor: ..." from the update step while it installs) and what each check of /api/state
 /// got. It says when waiting longer is pointless, and why, in words for the log (desktop.log), so a start that hangs
-/// names the step it hangs at (1.56.0, Discord, 10 Dec 2026: four minutes of "Starting Save Garage…", then a timeout,
+/// names the step it hangs at (1.56.0, Discord, 10 Dec 2026: four minutes of "Starting SaveWave Editor…", then a timeout,
 /// and a log without a word from the engine). No Windows API in here: it is tested on Linux (desktop/windows/tests).
 /// </summary>
 internal sealed class StartWatch
@@ -63,8 +63,8 @@ internal sealed class StartWatch
     public static readonly TimeSpan QuickCheck = TimeSpan.FromSeconds(2);
     public static readonly TimeSpan PatientCheck = TimeSpan.FromSeconds(8);
 
-    private const string Running = "Save Garage running: ";
-    private const string Progress = "Save Garage: ";
+    private const string Running = "SaveWave Editor running: ";
+    private const string Progress = "SaveWave Editor: ";
     private static readonly TimeSpan[] LogTimes = [TimeSpan.FromSeconds(10), TimeSpan.FromSeconds(30), TimeSpan.FromSeconds(60)];
 
     private readonly object gate = new();
@@ -190,7 +190,7 @@ internal sealed class StartWatch
         CheckResult.ConnectTimeout => "no connection",
         CheckResult.NoAnswer => "no answer",
         CheckResult.HttpStatus => "HTTP error",
-        CheckResult.NotEngine => "not Save Garage",
+        CheckResult.NotEngine => "not SaveWave Editor",
         CheckResult.Answered => "answered",
         _ => "failed",
     };

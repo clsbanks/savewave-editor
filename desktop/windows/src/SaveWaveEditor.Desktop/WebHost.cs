@@ -3,7 +3,7 @@ using System.Reflection;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
-namespace SaveGarage.Desktop;
+namespace SaveWaveEditor.Desktop;
 
 /// <summary>
 /// The page in the window: a WebView2 (the Edge engine that Windows 10 and 11 carry) showing the engine's UI from
@@ -92,8 +92,8 @@ internal sealed class WebHost
         s.IsPasswordAutosaveEnabled = false;
         s.IsSwipeNavigationEnabled = false;
         s.IsZoomControlEnabled = true;
-        // "SaveGarage/<version>" tells the page it is in the Windows app (ui/boot-check.js: its card's Open in browser)
-        try { s.UserAgent = s.UserAgent + " SaveGarage/" + Program.ShellVersion; } catch (Exception) { }
+        // "SaveWaveEditor/<version>" tells the page it is in the Windows app (ui/boot-check.js: its card's Open in browser)
+        try { s.UserAgent = s.UserAgent + " SaveWaveEditor/" + Program.ShellVersion; } catch (Exception) { }
 
         core.NavigationStarting += (_, e) =>
         {
@@ -120,7 +120,7 @@ internal sealed class WebHost
             // a WebView2 Runtime without the event (before 1.0.1722): NavigationStarting above still cancels it
         }
         // show the page as soon as its HTML is in (its scripts have run), not only once every picture and font has
-        // loaded: a file that never finishes would otherwise leave "Opening Save Garage…" on screen with the page's own
+        // loaded: a file that never finishes would otherwise leave "Opening SaveWave Editor…" on screen with the page's own
         // start check (ui/boot-check.js) hidden behind it
         core.DOMContentLoaded += (_, _) =>
         {
@@ -160,7 +160,7 @@ internal sealed class WebHost
             if (e.ProcessFailedKind == CoreWebView2ProcessFailedKind.BrowserProcessExited)
                 owner.BeginInvoke(() => Crashed?.Invoke(e.Reason.ToString()));
             else if (e.ProcessFailedKind == CoreWebView2ProcessFailedKind.RenderProcessExited)
-                // the page is gone (out of memory, say): load it again. It kept its unsaved edits in Save Garage's data
+                // the page is gone (out of memory, say): load it again. It kept its unsaved edits in SaveWave Editor's data
                 // folder before every 3D load and offers them back ("You have N unsaved changes"), and a 3D load it
                 // didn't come back from makes it start the 3D views on Simple (ui/quality3d.js, issue #172)
                 owner.BeginInvoke(() => { try { core.Reload(); } catch (Exception) { } });
@@ -270,7 +270,7 @@ internal sealed class WebHost
                 switch (e.Kind)
                 {
                     case CoreWebView2ScriptDialogKind.Alert:
-                        Dialogs.Info(owner, "Save Garage", e.Message);
+                        Dialogs.Info(owner, "SaveWave Editor", e.Message);
                         break;
                     case CoreWebView2ScriptDialogKind.Confirm:
                         if (Dialogs.Confirm(owner, e.Message, "OK", "Cancel"))
@@ -321,7 +321,7 @@ internal sealed class WebHost
             // a WebView2 Runtime too old for file system handles throws here, and keeps its own chooser
             _ = environment.CreateWebFileSystemFileHandle(path, CoreWebView2FileSystemHandlePermission.ReadOnly);
             string script;
-            using (var s = Assembly.GetExecutingAssembly().GetManifestResourceStream("SaveGarage.filepick.js")
+            using (var s = Assembly.GetExecutingAssembly().GetManifestResourceStream("SaveWaveEditor.filepick.js")
                            ?? throw new InvalidOperationException("filepick.js is missing from the program"))
             using (var r = new StreamReader(s))
                 script = r.ReadToEnd();
@@ -367,7 +367,7 @@ internal sealed class WebHost
         {
             case "ready":
                 if (!choosersReady)
-                    Log.Info("file and folder choosers: Save Garage's own Windows dialog (the page reads what it hands over)");
+                    Log.Info("file and folder choosers: SaveWave Editor's own Windows dialog (the page reads what it hands over)");
                 choosersReady = true;
                 break;
             case "notready":
@@ -407,7 +407,7 @@ internal sealed class WebHost
                     return;                             // the page went elsewhere while the dialog was open
                 core.PostWebMessageAsJson(FilePick.Reply("folder", m.Id),
                     [env.CreateWebFileSystemDirectoryHandle(d.SelectedPath, CoreWebView2FileSystemHandlePermission.ReadOnly)]);
-                Log.Info("a folder was chosen in Save Garage's own dialog");
+                Log.Info("a folder was chosen in SaveWave Editor's own dialog");
             }
             else
             {
@@ -430,13 +430,13 @@ internal sealed class WebHost
                     .Select(p => (object)env.CreateWebFileSystemFileHandle(p, CoreWebView2FileSystemHandlePermission.ReadOnly))
                     .ToList();
                 core.PostWebMessageAsJson(FilePick.Reply("files", m.Id), handles);
-                Log.Info($"{handles.Count} file(s) chosen in Save Garage's own dialog");
+                Log.Info($"{handles.Count} file(s) chosen in SaveWave Editor's own dialog");
             }
         }
         catch (Exception e)
         {
             // the page tries the built-in chooser for this click instead
-            Log.Info("Save Garage's own file dialog failed: " + e.GetType().Name + ": " + e.Message);
+            Log.Info("SaveWave Editor's own file dialog failed: " + e.GetType().Name + ": " + e.Message);
             Answer(core, FilePick.Reply("builtin", m.Id));
         }
         finally

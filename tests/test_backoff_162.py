@@ -140,7 +140,7 @@ class CheckFirst(Base):
         self.assertEqual((len(Relay.looks), len(Relay.seen), self.slept), (1, 1, []))
 
     def test_beaten_to_the_free_place_the_gaps_start_again(self):
-        # the status said idle, another copy of Save Garage was quicker: the busy answer is waited out (its Retry-After,
+        # the status said idle, another copy of SaveWave Editor was quicker: the busy answer is waited out (its Retry-After,
         # at least the shortest gap), and as the next look shows a free place again the gaps don't grow
         Relay.script = [(503, b'busy', {'Retry-After': '30'})] * 2
         got, _notes = self.resign(self.crypto())
@@ -477,7 +477,7 @@ class Wording(unittest.TestCase):
                 v = d[k]
                 self.assertNotIn('—', v)
                 self.assertNotIn('–', v)
-                self.assertIn('Save Garage', v)
+                self.assertIn('SaveWave Editor', v)
                 self.assertEqual(re.findall(r'\{\d+\}', k), re.findall(r'\{\d+\}', v), (p.name, k))
         for k in self.NEW:
             self.assertNotIn('—', k)

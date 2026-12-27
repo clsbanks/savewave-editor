@@ -1,7 +1,7 @@
 """1.60.1 (GitHub #374, macOS 10.12, 1.60.0): signing in always ended with signin_not_saved. save_config refused to
 overwrite a config.json that wasn't valid JSON while start-up ignored it, so once the file was damaged the sign-in could
 never be kept. Such a file is now set aside as config.json.broken-<time> (the newest 3 kept) and a new one written from
-the settings Save Garage still has; a write that fails says why (config_write_cause) in Show details and on the card,
+the settings SaveWave Editor still has; a write that fails says why (config_write_cause) in Show details and on the card,
 never with a path. Works in a temporary data folder; nothing goes to the network."""
 import errno
 import json
@@ -29,7 +29,7 @@ class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp(prefix='sg_signinsave_'))
         self.addCleanup(shutil.rmtree, str(self.tmp), True)
-        self.data = self.tmp / 'SaveGarage'
+        self.data = self.tmp / 'SaveWaveEditor'
         self.data.mkdir()
         self.cfg = self.data / 'config.json'
         for p in (patch.object(app, 'DATA', self.data), patch.dict(app.CFG, clear=True), patch.dict(app.SIGNIN),
@@ -65,7 +65,7 @@ class SetAside(Base):
         self.assertEqual(st['signin']['status'], 'done')
         kept = json.loads(self.cfg.read_text('utf-8'))
         self.assertEqual(kept[app.SIGNED_IN]['workerKey'], 'k' * 40)
-        self.assertIs(kept['autoUpdate'], False)                    # the settings Save Garage still had
+        self.assertIs(kept['autoUpdate'], False)                    # the settings SaveWave Editor still had
         self.assertEqual(kept['serverUrl'], 'https://example.invalid')
         names = self.broken()
         self.assertEqual(len(names), 1)
@@ -114,7 +114,7 @@ class WriteFails(Base):
         self.assertEqual((s['status'], s['error'], s['cause']), ('error', 'not_saved', cause))
         for w in words:
             self.assertIn(w, s['detail'])
-        self.assertIn('the Save Garage data folder', s['detail'])
+        self.assertIn('the SaveWave Editor data folder', s['detail'])
         self.assertNotIn(str(self.tmp), s['detail'])
         self.assertNotIn(os.path.expanduser('~'), s['detail'])
         self.assertTrue(any(s['detail'] in e['m'] for e in app.JOB['log']))
@@ -143,7 +143,7 @@ class WriteFails(Base):
             with patch.object(app, 'write_private', side_effect=err):
                 self.assertCause(self.sign_in(), cause, errno.errorcode[no])
 
-    def test_path_not_found(self):               # the data folder is gone, or Save Garage runs from inside a zip
+    def test_path_not_found(self):               # the data folder is gone, or SaveWave Editor runs from inside a zip
         for no in (errno.ENOENT, errno.ENOTDIR):
             err = OSError(no, os.strerror(no), str(self.cfg))
             with patch.object(app, 'write_private', side_effect=err):
@@ -182,7 +182,7 @@ os._exit(0)
 
 @unittest.skipIf(os.name == 'nt', 'POSIX descriptors')
 class ClosedStdio(unittest.TestCase):
-    """The regression's way in: Save Garage running with stdin, stdout and stderr closed (macOS 10.12 after the Terminal
+    """The regression's way in: SaveWave Editor running with stdin, stdout and stderr closed (macOS 10.12 after the Terminal
     went, before macstdio-160) opened config.json's temporary file as descriptor 0, 1 or 2."""
     def test_write_private_never_gets_a_std_descriptor(self):
         tmp = Path(tempfile.mkdtemp(prefix='sg_stdio_'))

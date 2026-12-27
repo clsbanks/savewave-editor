@@ -2,7 +2,7 @@ using System.Net;
 using System.Net.Sockets;
 using System.Text.Json;
 
-namespace SaveGarage.Desktop;
+namespace SaveWaveEditor.Desktop;
 
 /// <summary>The parts of GET /api/state the app uses.</summary>
 internal sealed record EngineSnapshot(string Version, int JobId, string? JobKind, string? JobStatus, string? JobStage,
@@ -48,9 +48,9 @@ internal sealed record EngineSnapshot(string Version, int JobId, string? JobKind
 /// </summary>
 internal static class EngineHttp
 {
-    public const string TokenHeader = "X-SaveGarage-Token";
+    public const string TokenHeader = "X-SaveWaveEditor-Token";
 
-    private static readonly HttpRequestOptionsKey<bool> ConnectedKey = new("SaveGarage.Connected");
+    private static readonly HttpRequestOptionsKey<bool> ConnectedKey = new("SaveWaveEditor.Connected");
 
     public static HttpClient NewClient() => new(new SocketsHttpHandler
     {

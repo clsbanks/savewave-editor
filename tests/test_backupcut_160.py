@@ -168,7 +168,7 @@ class CutAnswer(Base):
 
 class BackupClient(Base):
     # 1.62.0 (backoff-162): a save goes only once /relay/status shows a free place, so these answers to a save that was
-    # sent come with a status that says idle (another copy of Save Garage was quicker to the free place)
+    # sent come with a status that says idle (another copy of SaveWave Editor was quicker to the free place)
     def test_the_reported_case_a_cut_busy_is_tried_again_in_30_s(self):
         curl = FakeCurl(self, BUSY_CUT, answer(200, b'E' * 0x10000), status='idle')
         out = self.dir / 'res'
@@ -339,7 +339,7 @@ class EndState(fw.gd.Folder):
 class Page(unittest.TestCase):
     NEW = ('GarlicSaves and the backup service are both busy',
            'GarlicSaves couldn’t do this job, and Save Garage’s backup service was busy with other saves each time Save '
-           'Garage tried it, so nothing was done. That is on their side: your PS5, your network and Save Garage are '
+           'Garage tried it, so nothing was done. That is on their side: your PS5, your network and SaveWave Editor are '
            'fine. Your saves are safe on this computer.')
 
     @unittest.skipUnless(shutil.which('node'), 'Node.js is not installed')

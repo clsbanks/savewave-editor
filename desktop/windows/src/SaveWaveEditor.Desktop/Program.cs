@@ -3,7 +3,7 @@ using System.Security.Cryptography;
 using System.Security.Principal;
 using System.Text;
 
-namespace SaveGarage.Desktop;
+namespace SaveWaveEditor.Desktop;
 
 /// <summary>Command line: --quit asks the running copy to quit (installers and uninstallers use it), --browser shows the
 /// page in the default browser instead of the window, --devtools turns on the web view's developer tools.</summary>
@@ -11,7 +11,7 @@ internal sealed record Options(bool Quit, bool Browser, bool DevTools);
 
 internal static class Program
 {
-    public const string AppId = "NotHGM.SaveGarage";
+    public const string AppId = "NotHGM.SaveWaveEditor";
 
     public static string ShellVersion => typeof(Program).Assembly.GetName().Version?.ToString(3) ?? "0.0.0";
 
@@ -38,18 +38,18 @@ internal static class Program
         Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
         Application.ThreadException += (_, e) => Fatal(e.Exception);
         AppDomain.CurrentDomain.UnhandledException += (_, e) => Fatal(e.ExceptionObject as Exception);
-        Log.Info($"Save Garage for Windows {ShellVersion} starting on {RuntimeInformation.OSDescription} ({RuntimeInformation.FrameworkDescription})" +
+        Log.Info($"SaveWave Editor for Windows {ShellVersion} starting on {RuntimeInformation.OSDescription} ({RuntimeInformation.FrameworkDescription})" +
                  (Elevated() ? ", run as administrator" : ""));
 
         using var form = new MainForm(options);
         instance.Listen(command => form.BeginInvoke(() => form.OnOtherStart(command)));
         Application.Run(form);
-        Log.Info("Save Garage for Windows closed");
+        Log.Info("SaveWave Editor for Windows closed");
         return 0;
     }
 
     /// <summary>Started with Run as administrator: WebView2 doesn't support that, and its own file chooser can open nothing
-    /// then (WebHost shows Save Garage's own instead). Said in the log.</summary>
+    /// then (WebHost shows SaveWave Editor's own instead). Said in the log.</summary>
     private static bool Elevated()
     {
         try
@@ -68,8 +68,8 @@ internal static class Program
         Log.Info("unexpected error: " + e);
         try
         {
-            MessageBox.Show("Save Garage ran into a problem it can't recover from and has to close.\n\n" + (e?.Message ?? "Unknown error") +
-                            "\n\nThe details are in the log folder: " + AppLayout.LogDir, "Save Garage", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show("SaveWave Editor ran into a problem it can't recover from and has to close.\n\n" + (e?.Message ?? "Unknown error") +
+                            "\n\nThe details are in the log folder: " + AppLayout.LogDir, "SaveWave Editor", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
         catch (Exception)
         {
@@ -97,7 +97,7 @@ internal sealed class SingleInstance : IDisposable
         // per user and session: "Local\" is the session; the user's SID keeps "run as another user" apart
         string sid = WindowsIdentity.GetCurrent().User?.Value ?? Environment.UserName;
         string id = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(sid)))[..16];
-        string name = @"Local\SaveGarage.Desktop." + id;
+        string name = @"Local\SaveWaveEditor.Desktop." + id;
         mutex = new Mutex(false, name);
         try
         {
@@ -126,27 +126,27 @@ internal sealed class SingleInstance : IDisposable
                 if (mutex.WaitOne(TimeSpan.FromSeconds(90)))
                 {
                     mutex.ReleaseMutex();
-                    return SaveGarage.Desktop.HandOver.Done;
+                    return SaveWaveEditor.Desktop.HandOver.Done;
                 }
-                return SaveGarage.Desktop.HandOver.NoAnswer;
+                return SaveWaveEditor.Desktop.HandOver.NoAnswer;
             }
             int i = WaitHandle.WaitAny([ack, mutex], TimeSpan.FromSeconds(8));
             if (i == 1)
             {
                 owned = true;
-                return SaveGarage.Desktop.HandOver.BecameFirst;
+                return SaveWaveEditor.Desktop.HandOver.BecameFirst;
             }
-            return i == 0 ? SaveGarage.Desktop.HandOver.Done : SaveGarage.Desktop.HandOver.NoAnswer;
+            return i == 0 ? SaveWaveEditor.Desktop.HandOver.Done : SaveWaveEditor.Desktop.HandOver.NoAnswer;
         }
         catch (AbandonedMutexException)
         {
             if (quitIt)
             {
                 mutex.ReleaseMutex();
-                return SaveGarage.Desktop.HandOver.Done;
+                return SaveWaveEditor.Desktop.HandOver.Done;
             }
             owned = true;
-            return SaveGarage.Desktop.HandOver.BecameFirst;
+            return SaveWaveEditor.Desktop.HandOver.BecameFirst;
         }
     }
 

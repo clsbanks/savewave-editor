@@ -153,7 +153,7 @@ console.log(JSON.stringify({
         out = self.notes()
         self.assertIn('savegarage.dev/assets3d/manifest.json · network · 3×', out['win'])
         self.assertIn('savegarage.dev/assets3d/manifest.json · HTTP 503 · 3×', out['http'])
-        self.assertIn('Save Garage couldn’t connect to savegarage.dev', out['win'])
+        self.assertIn('SaveWave Editor couldn’t connect to savegarage.dev', out['win'])
         self.assertIn('savegarage.dev answered, but something between this PC and the site changed the answer', out['cors'])
         self.assertIn('savegarage.dev answered with an error', out['http'])
         self.assertIn('didn’t load', out['odd'])
@@ -187,7 +187,7 @@ class Wiring(unittest.TestCase):
     def test_every_language(self):
         why = dict(re.findall(r"^    (\w+): '([^']+)',?$", cut(APP, '  const M3D_WHY_LOAD = {', '};'), re.M))
         self.assertEqual(set(why), {'network', 'cors', 'stalled', 'slow', 'http', 'json', 'format', 'other', 'offline'})
-        new = sorted(set(why.values())) + ['Try again', 'If savegarage.dev opens in your browser, allow Save Garage and msedgewebview2.exe (the Windows app’s web view) in your firewall or antivirus.']
+        new = sorted(set(why.values())) + ['Try again', 'If savegarage.dev opens in your browser, allow SaveWave Editor and msedgewebview2.exe (the Windows app’s web view) in your firewall or antivirus.']
         files = sorted((UI / 'i18n').glob('*.json'))
         self.assertEqual(len(files), 15)
         for s in new:

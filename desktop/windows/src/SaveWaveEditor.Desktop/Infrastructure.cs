@@ -1,7 +1,7 @@
 using System.Text;
 using System.Text.Json;
 
-namespace SaveGarage.Desktop;
+namespace SaveWaveEditor.Desktop;
 
 /// <summary>A log file in the logs folder, kept under about 1 MB (the previous part is kept as .1). Lines hold no
 /// tokens and no save data: the app's own events, and what the engine prints (versions, the address, errors).</summary>
@@ -61,9 +61,9 @@ internal sealed class AppLayout
     public string Python => System.IO.Path.Combine(AppDir, "python", "python.exe");
     public string MainPy => System.IO.Path.Combine(AppDir, "engine", "main.py");
 
-    /// <summary>%LOCALAPPDATA%\SaveGarage: the engine's saves, backups, pairings, settings and update files.</summary>
+    /// <summary>%LOCALAPPDATA%\SaveWaveEditor: the engine's saves, backups, pairings, settings and update files.</summary>
     public static string DataDir =>
-        System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SaveGarage");
+        System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SaveWaveEditor");
 
     /// <summary>The desktop app's own files, inside the engine's data folder: logs, window placement, the engine's port,
     /// the web view's profile.</summary>
@@ -83,7 +83,7 @@ internal sealed class AppLayout
     }
 
     /// <summary>An update cut short at the wrong moment can leave app\engine in the updater's backup. Put it back, as
-    /// "Start Save Garage.bat" does; the engine's bootstrap then finishes the job (puts the old version back fully).</summary>
+    /// "Start SaveWave Editor.bat" does; the engine's bootstrap then finishes the job (puts the old version back fully).</summary>
     public void RepairInterruptedUpdate()
     {
         try

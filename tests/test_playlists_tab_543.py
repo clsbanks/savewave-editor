@@ -1,11 +1,11 @@
-"""GitHub #543 (reporter on 1.63.1, Xbox Series experimental save): unlocking the Unique Playlists line in Save Garage
+"""GitHub #543 (reporter on 1.63.1, Xbox Series experimental save): unlocking the Unique Playlists line in SaveWave Editor
 does not unlock the Unique Playlists tab in the game's Collections menu, while WAiNK scans and book swaps did unlock
 theirs.
 
 The diff between the writes (tests here and collectibles2 UNIQUE PLAYLISTS): the Unique Playlists pick ('flamingoplaylists')
 sets the two shared completion rows (66d7b9dd / 69ed6abb) to 100, the same stat the WAiNK pick sets for its own line.
 So the completion row is not what unlocks a Collections tab: the game unlocks the Unique Playlists tab only once a
-poster is scanned in the game, and that per-poster record is not identified in any save here. Save Garage never guesses
+poster is scanned in the game, and that per-poster record is not identified in any save here. SaveWave Editor never guesses
 an unidentified key, so it tells the player plainly instead of silently leaving the tab locked: the write now carries a
 'playlists_tab_in_game' note whenever the Unique Playlists line is completed.
 

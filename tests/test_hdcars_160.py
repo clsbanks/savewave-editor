@@ -194,7 +194,7 @@ class StudioHdModels(unittest.TestCase):
 
 
 class Texts(unittest.TestCase):
-    NEW = ['HD models', 'Save Garage HD model', 'Save Garage model, HD parts',
+    NEW = ['HD models', 'SaveWave Editor HD model', 'SaveWave Editor model, HD parts',
            'This car’s HD files couldn’t be loaded, so it shows the normal model.']
 
     def test_new_texts_in_every_language(self):

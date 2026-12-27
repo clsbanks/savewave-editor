@@ -325,7 +325,7 @@ def raw_save(lucia_text):
 
 
 class Variants(unittest.TestCase):
-    """1.51.0 (presidentsdaughter, "Lucia's hair in this save doesn't look the way Save Garage expects"): the save shapes
+    """1.51.0 (presidentsdaughter, "Lucia's hair in this save doesn't look the way SaveWave Editor expects"): the save shapes
     the 86 saves on the development machine show, and the ones the reader must not guess at, each with its reason."""
 
     def test_a_mission_look_in_another_state(self):
@@ -417,7 +417,7 @@ class Variants(unittest.TestCase):
         c2, = H.read(out)['characters']
         self.assertEqual((c2['style'], c2['colour'], c2['styles']), ('a187dec1', 'b9691420', ['a187dec1']))
         self.assertEqual(c2['otherState'], [{'record': 'a714bf1a', 'kit': 'a187dec1', 'state': '5981c47e'}])
-        if os.path.exists(MODDED_SAVE):                    # a colour and no hairstyle Save Garage knows
+        if os.path.exists(MODDED_SAVE):                    # a colour and no hairstyle SaveWave Editor knows
             c, = H.read(open(MODDED_SAVE, 'rb').read())['characters']
             self.assertEqual((c['problem'], c['problemReason'], c['colour']), ('no_hair', 'style_unknown', '1121b4aa'))
 

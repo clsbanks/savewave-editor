@@ -34,7 +34,7 @@ MONTH = ('While the offer lasts, VIP comes with 1 month of GarlicSaves Priority,
 HOW = 'How to get your month of Priority'
 STEPS = ('Sign in on garlicsaves.com, or make a free account there.',
          'In the Discord box there, click “Link with Discord”. Use the Discord account that has VIP.',
-         'Sign in to Save Garage with that same GarlicSaves account. The Sign in step then shows Priority next to your name.')
+         'Sign in to SaveWave Editor with that same GarlicSaves account. The Sign in step then shows Priority next to your name.')
 EARLIER = 'Already have VIP? You can claim the month too, while passes are available.'
 NUDGE = WHAT + ' While the offer lasts, it comes with 1 month of GarlicSaves Priority.'
 WAIT = ('VIP is £15, paid once. While the offer lasts it comes with 1 month of GarlicSaves Priority, which skips '
@@ -229,8 +229,8 @@ class Translations(unittest.TestCase):
                     if 'VIP' in k:
                         self.assertIn('VIP', v)
                     self.assertEqual('£15' in v, '£15' in k)                              # the price as it is
-                    if 'Save Garage' in k:
-                        self.assertIn('Save Garage', v)
+                    if 'SaveWave Editor' in k:
+                        self.assertIn('SaveWave Editor', v)
                     if 'Discord' in k:
                         self.assertIn('Discord', v)
                     self.assertNotIn('—', v)

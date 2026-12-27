@@ -1,4 +1,4 @@
-"""The Save Garage CLIENT side of the volunteer PS5 pool (poolclient-156): per-install tokens (installtoken), the pool
+"""The SaveWave Editor CLIENT side of the volunteer PS5 pool (poolclient-156): per-install tokens (installtoken), the pool
 key/crypt services and their signing (relayworker.PoolWorker/PoolCrypto), consent gating and routing (poolrouting),
 and that with the pool off the behaviour is byte-for-byte today's. A fake pool coordinator stands in for
 pool.savegarage.dev on 127.0.0.1: it verifies the shared-token or per-install signature exactly as the real relay

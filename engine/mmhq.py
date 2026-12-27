@@ -1,4 +1,4 @@
-# EXPCODES' FORK: not part of Save Garage by NotHGM. Import 3D models (the optional high-quality car files in ui/mm-hq).
+# EXPCODES' FORK: not part of SaveWave Editor by NotHGM. Import 3D models (the optional high-quality car files in ui/mm-hq).
 """Import 3D models (expcodes' fork): bring a folder or a zip of high-quality car files into <ui>/mm-hq and build its index.
 
 THE FOLDER OR ZIP
@@ -543,7 +543,7 @@ def _run(folder, ui, data=None):
         got = find(folder)
         if not got['files']:                    # a zip in parts: one without a whole car still adds its files
             raise ImportError_('no_cars')
-        # a folder above the data folder, or a link into it: no file taken may be one of Save Garage's own. Looked at by
+        # a folder above the data folder, or a link into it: no file taken may be one of SaveWave Editor's own. Looked at by
         # folder, and file by file only where the file is a link, so a pack of many thousand files isn't slowed down
         srcs = [] if got['zip'] or not data else list(got['files'].values())
         if any(_inside(p, data) for p in {os.path.dirname(s) for s in srcs} | {s for s in srcs if os.path.islink(s)}):
@@ -589,7 +589,7 @@ def _run(folder, ui, data=None):
 
 
 def start(folder, ui, data=None):
-    """Start importing a folder or a zip into <ui>/mm-hq on a thread; status() follows it. data: Save Garage's data
+    """Start importing a folder or a zip into <ui>/mm-hq on a thread; status() follows it. data: SaveWave Editor's data
     folder (config.json with the sign-in, the saves, the pairings). Nothing in it is ever imported: every file here ends
     up in the web folder, where the page can read it, so a folder or zip that is the data folder or lies in it is
     refused as one that can't be read, and so is one whose files turn out to lie in it (_run)."""

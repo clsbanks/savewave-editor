@@ -2,7 +2,7 @@
 """Routing for the key and save-crypto fallbacks when more than one is in play (ps5-pool/05 step C: GarlicSaves stays
 primary, and behind it an ordered set of services can stand in).
 
-Today Save Garage has exactly one fallback for keys (garlic.OracleRelay.local) and one for the save crypto
+Today SaveWave Editor has exactly one fallback for keys (garlic.OracleRelay.local) and one for the save crypto
 (garlic.FailoverGarlic.fallback): a worker on the user's own console, or the maintainer's relay at savegarage.dev. The
 volunteer pool adds a third. Rather than build a parallel path, this module provides composite services that present the
 very same interface as a single RelayWorker/RelayCrypto/LocalWorker and, inside, try an ordered list of members, each
@@ -74,7 +74,7 @@ class _Chain:
     @property
     def SERVICES(self):
         """The ordered names of the members that may be used now (their gate is open), for wording that says which
-        services a job cycles through (GarlicSaves busy -> Velocity -> the Save Garage backup -> back to Velocity). An
+        services a job cycles through (GarlicSaves busy -> Velocity -> the SaveWave Editor backup -> back to Velocity). An
         empty list when nothing is open. Read only; it makes no routing decision."""
         out = []
         for m in self.members:

@@ -10,7 +10,7 @@ A pack of car files is someone else's input: anyone can make one and hand it on.
   importer keeps a colour only as six hex digits (a bad one is dropped, the rest of the pack imports as before), and
   the studio writes a colour from the car files into a style attribute only after the same check (mmHex), which also
   covers an index.json imported before this and the colours of files that are copied whole (a car's swatches, game.json).
-- The import took any folder. Pointed at Save Garage's data folder it put config.json, which holds the GarlicSaves
+- The import took any folder. Pointed at SaveWave Editor's data folder it put config.json, which holds the GarlicSaves
   sign-in, into ui/mm-hq, where the page can read it. Now the data folder, a folder or zip in it, and a folder whose
   files turn out to lie in it (a folder above it, a link into it) are refused as a folder that can't be read."""
 import email.message
@@ -71,7 +71,7 @@ class Import(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp(prefix='sg-mmhq-'))
         self.addCleanup(shutil.rmtree, self.tmp, True)
         self.ui = write(self.tmp / 'app' / 'ui', {'app.js': b''})
-        self.data = write(self.tmp / 'user' / 'SaveGarage', {'config.json': b'{"garlicKey": "the sign-in"}'})
+        self.data = write(self.tmp / 'user' / 'SaveWaveEditor', {'config.json': b'{"garlicKey": "the sign-in"}'})
         self.addCleanup(mmhq.JOB.update, state='idle', stage='', done=0, total=0, error='', source='', result=None)
 
     def run_import(self, src, data=True):
@@ -160,7 +160,7 @@ class DataFolder(Import):
     def test_the_data_folder_and_what_is_in_it(self):
         self.refused(self.data)
         self.refused(str(self.data) + os.sep)
-        self.refused(self.data / '..' / 'SaveGarage')
+        self.refused(self.data / '..' / 'SaveWaveEditor')
         self.refused(write(self.data / 'packs' / 'cars', car_files()))
         z = self.data / 'pack.zip'
         with zipfile.ZipFile(z, 'w') as zf:
@@ -179,9 +179,9 @@ class DataFolder(Import):
         self.refused(link / 'packs')
 
     def test_a_folder_above_it_gives_none_of_its_files(self):
-        """<folder>/data is the data folder of a Save Garage run from its own folder, and <folder>/data/cars is one of the
+        """<folder>/data is the data folder of a SaveWave Editor run from its own folder, and <folder>/data/cars is one of the
         places the importer looks in."""
-        root = self.tmp / 'SaveGarage'
+        root = self.tmp / 'SaveWaveEditor'
         self.data = write(root / 'data', {'config.json': b'{"garlicKey": "the sign-in"}'})
         write(self.data / 'cars', dict(car_files(), **{'config.json': b'{"garlicKey": "the sign-in"}'}))
         st = self.run_import(root)
@@ -189,10 +189,10 @@ class DataFolder(Import):
         self.assertEqual(self.held(), [])
 
     def test_a_folder_above_it_still_gives_its_own(self):
-        """The Downloads folder with Save Garage unpacked in it and a pack next to it: the pack's files are not the data
+        """The Downloads folder with SaveWave Editor unpacked in it and a pack next to it: the pack's files are not the data
         folder's, so this import works as it did."""
         down = self.tmp / 'Downloads'
-        self.data = write(down / 'SaveGarage' / 'data', {'config.json': b'{"garlicKey": "the sign-in"}'})
+        self.data = write(down / 'SaveWaveEditor' / 'data', {'config.json': b'{"garlicKey": "the sign-in"}'})
         write(down / 'mm-hq', car_files())
         st = self.run_import(down)
         self.assertEqual((st['state'], st['result']['cars']), ('done', 1), st)

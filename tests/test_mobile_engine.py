@@ -277,7 +277,7 @@ def make_certs(folder):
     def name(cn):
         return x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, cn)])
     ca_key = ec.generate_private_key(ec.SECP256R1())
-    ca = (x509.CertificateBuilder().subject_name(name('Save Garage test CA')).issuer_name(name('Save Garage test CA'))
+    ca = (x509.CertificateBuilder().subject_name(name('SaveWave Editor test CA')).issuer_name(name('SaveWave Editor test CA'))
           .public_key(ca_key.public_key()).serial_number(x509.random_serial_number())
           .not_valid_before(now - 30 * day).not_valid_after(now + 30 * day)
           .add_extension(x509.BasicConstraints(ca=True, path_length=None), critical=True)

@@ -1,7 +1,7 @@
 using System.Drawing.Drawing2D;
 using System.Reflection;
 
-namespace SaveGarage.Desktop;
+namespace SaveWaveEditor.Desktop;
 
 /// <summary>Native dialogs: a TaskDialog (the modern Windows one), or a plain message box where that isn't available.</summary>
 internal static class Dialogs
@@ -15,13 +15,13 @@ internal static class Dialogs
         {
             Show(owner, new TaskDialogPage
             {
-                Caption = "Save Garage", Heading = heading, Text = text, Icon = TaskDialogIcon.Information,
+                Caption = "SaveWave Editor", Heading = heading, Text = text, Icon = TaskDialogIcon.Information,
                 Buttons = { TaskDialogButton.OK },
             });
         }
         catch (Exception)
         {
-            MessageBox.Show(owner, heading + "\n\n" + text, "Save Garage", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(owner, heading + "\n\n" + text, "SaveWave Editor", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 
@@ -34,14 +34,14 @@ internal static class Dialogs
             var n = new TaskDialogButton(no);
             var page = new TaskDialogPage
             {
-                Caption = "Save Garage", Heading = heading, Text = text, Icon = TaskDialogIcon.None,
+                Caption = "SaveWave Editor", Heading = heading, Text = text, Icon = TaskDialogIcon.None,
                 Buttons = { y, n }, DefaultButton = n,
             };
             return Show(owner, page) == y;
         }
         catch (Exception)
         {
-            return MessageBox.Show(owner, (heading is null ? "" : heading + "\n\n") + text, "Save Garage",
+            return MessageBox.Show(owner, (heading is null ? "" : heading + "\n\n") + text, "SaveWave Editor",
                                    MessageBoxButtons.OKCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.OK;
         }
     }
@@ -52,7 +52,7 @@ internal static class Dialogs
         try
         {
             var buttons = choices.Select(c => new TaskDialogButton(c)).ToArray();
-            var page = new TaskDialogPage { Caption = "Save Garage", Heading = heading, Text = text, Icon = TaskDialogIcon.Warning };
+            var page = new TaskDialogPage { Caption = "SaveWave Editor", Heading = heading, Text = text, Icon = TaskDialogIcon.Warning };
             foreach (var b in buttons)
                 page.Buttons.Add(b);
             page.Buttons.Add(TaskDialogButton.Cancel);
@@ -64,7 +64,7 @@ internal static class Dialogs
         {
             // a plain message box has Yes, No and Cancel at most
             var r = MessageBox.Show(owner, heading + "\n\n" + text + "\n\nYes: " + choices[0] + (choices.Length > 1 ? "\nNo: " + choices[1] : ""),
-                                    "Save Garage", choices.Length > 1 ? MessageBoxButtons.YesNoCancel : MessageBoxButtons.OKCancel,
+                                    "SaveWave Editor", choices.Length > 1 ? MessageBoxButtons.YesNoCancel : MessageBoxButtons.OKCancel,
                                     MessageBoxIcon.Warning);
             return r is DialogResult.Yes or DialogResult.OK ? 0 : r == DialogResult.No ? 1 : -1;
         }
@@ -74,7 +74,7 @@ internal static class Dialogs
 /// <summary>
 /// What the window shows while there is no page: starting up (the icon, a line saying what happens, a moving bar),
 /// a problem (what went wrong in plain words, the engine's last lines in a box, and what to do), or, without WebView2,
-/// that Save Garage is open in the browser. Drawn in the UI's night palette, so the window looks the same throughout.
+/// that SaveWave Editor is open in the browser. Drawn in the UI's night palette, so the window looks the same throughout.
 /// </summary>
 internal sealed class StatusView : Panel
 {
@@ -96,7 +96,7 @@ internal sealed class StatusView : Panel
         Dock = DockStyle.Fill;
         BackColor = Theme.Canvas;
         DoubleBuffered = true;
-        var png = Assembly.GetExecutingAssembly().GetManifestResourceStream("SaveGarage.icon-256.png");
+        var png = Assembly.GetExecutingAssembly().GetManifestResourceStream("SaveWaveEditor.icon-256.png");
         if (png is not null)
             logo.Image = Image.FromStream(png);
         title.Font = Fonts.Named("Segoe UI Semibold", 20f);
@@ -105,14 +105,14 @@ internal sealed class StatusView : Panel
         link.Font = Fonts.Named("Segoe UI", 9.5f);
         link.LinkClicked += (_, _) => linkAction?.Invoke();
         Controls.AddRange([logo, title, message, bar, details, buttons, link]);
-        title.Text = "Save Garage";
+        title.Text = "SaveWave Editor";
     }
 
     /// <summary>Starting up: the moving bar and one line.</summary>
     public void ShowProgress(string text)
     {
         SuspendLayout();
-        title.Text = "Save Garage";
+        title.Text = "SaveWave Editor";
         title.ForeColor = Theme.Shell;
         message.Text = text;
         bar.Visible = true;

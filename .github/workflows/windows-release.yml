@@ -1,11 +1,11 @@
-# Trusted Windows build and (gated) SignPath code signing for Save Garage.
+# Trusted Windows build and (gated) SignPath code signing for SaveWave Editor.
 #
 # What this does
 #   build (ubuntu-latest, always):  cross-builds the exact commit this run is on into the unsigned
-#                                   "Save Garage.exe" and SaveGarage-<version>-windows-x64-setup.exe, checks the built
+#                                   "SaveWave Editor.exe" and SaveWaveEditor-<version>-windows-x64-setup.exe, checks the built
 #                                   version against engine/app.py, and uploads both as UNSIGNED artifacts.
 #   sign  (ubuntu-latest, gated):   only when the repo variable SIGNPATH_ENABLED == 'true'. Submits the FIRST-PARTY
-#                                   "Save Garage.exe" to SignPath, checks the third-party binaries were left untouched,
+#                                   "SaveWave Editor.exe" to SignPath, checks the third-party binaries were left untouched,
 #                                   repackages the installer around the signed exe, then submits the setup.exe. Each
 #                                   SignPath signing request id and web url is written to the job summary.
 #   verify (windows-latest, gated): only when SIGNPATH_ENABLED == 'true'. Does FULL Authenticode verification of the
@@ -29,7 +29,7 @@
 #     commit can never be built or handed to SignPath.
 #   * Least privilege: contents:read, actions:read. The SignPath API token is referenced only in the sign job.
 #   * Every third-party action is pinned to an immutable commit SHA (the tag is in the comment).
-#   * Fail closed: the real release filename SaveGarage-<version>-windows-x64-setup.exe is produced ONLY by the gated
+#   * Fail closed: the real release filename SaveWaveEditor-<version>-windows-x64-setup.exe is produced ONLY by the gated
 #     sign + verify path under release-signing. If signing is enabled but SignPath or verification fails, no signed
 #     artifact exists and the run fails, so nothing can be published.
 #
@@ -151,7 +151,7 @@ jobs:
           set -euo pipefail
           cd desktop/windows
           ./build.sh --source "$GITHUB_WORKSPACE"
-          VERSION="$(python3 -c "import json;print(json.load(open('build/Save Garage/app/build.json'))['version'])")"
+          VERSION="$(python3 -c "import json;print(json.load(open('build/SaveWave Editor/app/build.json'))['version'])")"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Verify the built version matches engine/app.py VERSION
@@ -161,13 +161,13 @@ jobs:
           BUILT="${{ steps.build.outputs.version }}"
           echo "engine/app.py VERSION=$APP_VERSION   built app=$BUILT"
           if [ "$APP_VERSION" != "$BUILT" ]; then echo "version mismatch between the engine and the built app"; exit 1; fi
-          test -f "desktop/windows/build/SaveGarage-$BUILT-windows-x64-setup.exe"
-          python3 desktop/windows/tools/peinfo.py "desktop/windows/build/Save Garage/Save Garage.exe" | head -3
+          test -f "desktop/windows/build/SaveWaveEditor-$BUILT-windows-x64-setup.exe"
+          python3 desktop/windows/tools/peinfo.py "desktop/windows/build/SaveWave Editor/SaveWave Editor.exe" | head -3
 
       - name: Record the baseline SHA-256 of every app file (to prove only the exe changes when signed)
         run: |
           set -euo pipefail
-          cd "desktop/windows/build/Save Garage"
+          cd "desktop/windows/build/SaveWave Editor"
           find . -type f -print0 | sort -z | xargs -0 sha256sum > "$GITHUB_WORKSPACE/app-baseline-sha256.txt"
           echo "baseline recorded for $(wc -l < "$GITHUB_WORKSPACE/app-baseline-sha256.txt") app files"
 
@@ -179,20 +179,20 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-      - name: Upload the unsigned app folder (holds the first-party Save Garage.exe to be signed)
+      - name: Upload the unsigned app folder (holds the first-party SaveWave Editor.exe to be signed)
         id: upload-app
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         with:
           name: windows-app-unsigned
-          path: desktop/windows/build/Save Garage/**
+          path: desktop/windows/build/SaveWave Editor/**
           if-no-files-found: error
           retention-days: 7
 
       - name: Upload the unsigned installer (clearly named UNSIGNED, never consumed as a release file)
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         with:
-          name: SaveGarage-${{ steps.build.outputs.version }}-windows-x64-setup-UNSIGNED
-          path: desktop/windows/build/SaveGarage-${{ steps.build.outputs.version }}-windows-x64-setup.exe
+          name: SaveWaveEditor-${{ steps.build.outputs.version }}-windows-x64-setup-UNSIGNED
+          path: desktop/windows/build/SaveWaveEditor-${{ steps.build.outputs.version }}-windows-x64-setup.exe
           if-no-files-found: error
           retention-days: 7
 
@@ -223,15 +223,15 @@ jobs:
           VER="${{ needs.build.outputs.version }}"
           if [ "${{ vars.SIGNPATH_POLICY_SLUG }}" = "release-signing" ]; then
             echo "prod=true" >> "$GITHUB_OUTPUT"
-            echo "setup=SaveGarage-$VER-windows-x64-setup.exe" >> "$GITHUB_OUTPUT"
+            echo "setup=SaveWaveEditor-$VER-windows-x64-setup.exe" >> "$GITHUB_OUTPUT"
             echo "app_artifact=windows-app-signed" >> "$GITHUB_OUTPUT"
-            echo "installer_artifact=SaveGarage-$VER-windows-x64-setup" >> "$GITHUB_OUTPUT"
+            echo "installer_artifact=SaveWaveEditor-$VER-windows-x64-setup" >> "$GITHUB_OUTPUT"
           else
             # test-signing (or anything that is not release-signing): unmistakable TEST-SIGNED names, never a real release file.
             echo "prod=false" >> "$GITHUB_OUTPUT"
-            echo "setup=SaveGarage-$VER-windows-x64-setup-TEST-SIGNED.exe" >> "$GITHUB_OUTPUT"
+            echo "setup=SaveWaveEditor-$VER-windows-x64-setup-TEST-SIGNED.exe" >> "$GITHUB_OUTPUT"
             echo "app_artifact=windows-app-TEST-SIGNED" >> "$GITHUB_OUTPUT"
-            echo "installer_artifact=SaveGarage-$VER-windows-x64-setup-TEST-SIGNED" >> "$GITHUB_OUTPUT"
+            echo "installer_artifact=SaveWaveEditor-$VER-windows-x64-setup-TEST-SIGNED" >> "$GITHUB_OUTPUT"
           fi
           echo "signing with policy '${{ vars.SIGNPATH_POLICY_SLUG }}' (production=$(cat "$GITHUB_OUTPUT" | grep '^prod=' | cut -d= -f2))"
 
@@ -259,8 +259,8 @@ jobs:
           echo "NSIS_DIR=$NB/nsis" >> "$GITHUB_ENV"
           echo "NSIS_RESOURCES_DIR=$NB/res" >> "$GITHUB_ENV"
 
-      - name: Submit the first-party Save Garage.exe to SignPath
-        # The windows-app artifact configuration signs ONLY Save Garage.exe inside this artifact; it leaves
+      - name: Submit the first-party SaveWave Editor.exe to SignPath
+        # The windows-app artifact configuration signs ONLY SaveWave Editor.exe inside this artifact; it leaves
         # WebView2Loader.dll and python*.dll untouched (they keep their Microsoft / PSF signatures). Verified below.
         id: sign-app
         uses: signpath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb  # v3.3
@@ -285,7 +285,7 @@ jobs:
             echo "  ${{ steps.sign-app.outputs.signing-request-web-url }}"
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Confirm only Save Garage.exe changed (third-party DLLs untouched)
+      - name: Confirm only SaveWave Editor.exe changed (third-party DLLs untouched)
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
         with:
           name: app-baseline-sha256
@@ -293,11 +293,11 @@ jobs:
       - name: Compare the signed app against the baseline
         run: |
           set -euo pipefail
-          test -f "signed-app/Save Garage.exe"
+          test -f "signed-app/SaveWave Editor.exe"
           cd signed-app
           find . -type f -print0 | sort -z | xargs -0 sha256sum > ../signed-app-sha256.txt
           cd ..
-          # Every file EXCEPT Save Garage.exe must be byte-identical to the unsigned baseline; Save Garage.exe MUST differ.
+          # Every file EXCEPT SaveWave Editor.exe must be byte-identical to the unsigned baseline; SaveWave Editor.exe MUST differ.
           python3 - "$GITHUB_WORKSPACE/baseline/app-baseline-sha256.txt" "$GITHUB_WORKSPACE/signed-app-sha256.txt" <<'PY'
           import sys
           def load(p):
@@ -309,33 +309,33 @@ jobs:
                   d[name]=h
               return d
           base=load(sys.argv[1]); signed=load(sys.argv[2])
-          exe="./Save Garage.exe"
+          exe="./SaveWave Editor.exe"
           if set(base)!=set(signed):
               print("file set changed:", set(base)^set(signed)); sys.exit(1)
           changed=[n for n in base if base[n]!=signed[n]]
           if changed!=[exe]:
               print("unexpected changes (only the exe should change):", changed); sys.exit(1)
-          print("OK: only Save Garage.exe changed; every third-party file (WebView2Loader.dll, python*.dll, app\\*) is byte-identical")
+          print("OK: only SaveWave Editor.exe changed; every third-party file (WebView2Loader.dll, python*.dll, app\\*) is byte-identical")
           PY
 
       - name: Repackage the installer around the signed exe
         run: |
           set -euo pipefail
-          test -f "signed-app/Save Garage.exe"
+          test -f "signed-app/SaveWave Editor.exe"
           # the sign job is a fresh checkout with no build/ dir yet: create it before placing the signed app folder.
           mkdir -p "desktop/windows/build"
-          cp -R "signed-app" "desktop/windows/build/Save Garage"
+          cp -R "signed-app" "desktop/windows/build/SaveWave Editor"
           cd desktop/windows
-          ./build_installer.sh "build/Save Garage"
+          ./build_installer.sh "build/SaveWave Editor"
           VERSION="${{ needs.build.outputs.version }}"
-          test -f "build/SaveGarage-$VERSION-windows-x64-setup.exe"
+          test -f "build/SaveWaveEditor-$VERSION-windows-x64-setup.exe"
 
       - name: Upload the unsigned-but-final installer for SignPath
         id: upload-installer
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         with:
           name: installer-prep
-          path: desktop/windows/build/SaveGarage-${{ needs.build.outputs.version }}-windows-x64-setup.exe
+          path: desktop/windows/build/SaveWaveEditor-${{ needs.build.outputs.version }}-windows-x64-setup.exe
           if-no-files-found: error
           retention-days: 1
 
@@ -366,15 +366,15 @@ jobs:
           set -euo pipefail
           VERSION="${{ needs.build.outputs.version }}"
           mkdir -p out-app out-installer
-          cp "signed-app/Save Garage.exe" "out-app/Save Garage.exe"
-          cp "signed-installer/SaveGarage-$VERSION-windows-x64-setup.exe" "out-installer/${{ steps.mode.outputs.setup }}"
+          cp "signed-app/SaveWave Editor.exe" "out-app/SaveWave Editor.exe"
+          cp "signed-installer/SaveWaveEditor-$VERSION-windows-x64-setup.exe" "out-installer/${{ steps.mode.outputs.setup }}"
           ls -l out-app out-installer
 
       - name: Upload the signed app exe (for the verify job)
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         with:
           name: ${{ steps.mode.outputs.app_artifact }}
-          path: out-app/Save Garage.exe
+          path: out-app/SaveWave Editor.exe
           if-no-files-found: error
           retention-days: 1
 
@@ -412,7 +412,7 @@ jobs:
           $ErrorActionPreference = "Stop"
           $version = "${{ needs.build.outputs.version }}"
           $isProd  = "${{ needs.sign.outputs.prod }}" -eq "true"
-          $exe     = "signed-app\Save Garage.exe"
+          $exe     = "signed-app\SaveWave Editor.exe"
           $setup   = "signed-installer\${{ needs.sign.outputs.setup }}"
           $pinSha1 = "${{ env.SIGNPATH_TEST_CERT_SHA1 }}"
 
@@ -455,19 +455,19 @@ jobs:
           }
 
           # Confirm the signed exe is the one embedded in the installer: extract the NSIS setup and match the inner
-          # Save Garage.exe signature + bytes to the standalone signed exe.
+          # SaveWave Editor.exe signature + bytes to the standalone signed exe.
           7z x -y -o"extracted" "$setup" > $null
-          $inner = Get-ChildItem -Path "extracted" -Recurse -Filter "Save Garage.exe" | Select-Object -First 1
-          if (-not $inner) { throw "no Save Garage.exe found inside the installer" }
+          $inner = Get-ChildItem -Path "extracted" -Recurse -Filter "SaveWave Editor.exe" | Select-Object -First 1
+          if (-not $inner) { throw "no SaveWave Editor.exe found inside the installer" }
           MustVerify $inner.FullName
           $innerThumb = Thumb $inner.FullName
           if ($innerThumb -ne $exeThumb) { throw "the exe inside the installer is signed by a different certificate than the standalone exe" }
           $a = (Get-FileHash -Algorithm SHA256 $exe).Hash
           $b = (Get-FileHash -Algorithm SHA256 $inner.FullName).Hash
           if ($a -ne $b) { throw "the exe inside the installer is not byte-identical to the signed standalone exe" }
-          Write-Host "The installer embeds the exact signed Save Garage.exe (SHA-256 $a)."
+          Write-Host "The installer embeds the exact signed SaveWave Editor.exe (SHA-256 $a)."
 
           "## Verification" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
           "- Mode: $(if ($isProd) {'production (trusted chain)'} else {'test (pinned self-signed test certificate)'})" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
-          "- Save Garage.exe and the installer carry a valid Authenticode signature from the expected certificate ($exeThumb)." | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+          "- SaveWave Editor.exe and the installer carry a valid Authenticode signature from the expected certificate ($exeThumb)." | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
           "- The signed exe is embedded byte-for-byte inside the signed installer." | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append

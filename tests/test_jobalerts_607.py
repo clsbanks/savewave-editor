@@ -23,7 +23,7 @@ def part():
 SCRIPT = r"""
 const notes = [], stored = {};
 let listener = null, permission = 'granted', asked = 0;
-globalThis.document = {title: 'Save Garage', hidden: false, addEventListener: (k, f) => { listener = f; }};
+globalThis.document = {title: 'SaveWave Editor', hidden: false, addEventListener: (k, f) => { listener = f; }};
 globalThis.window = {isSecureContext: true, focus() {}};
 globalThis.localStorage = {getItem: k => stored[k] ?? null, setItem: (k, v) => { stored[k] = v; }};
 globalThis.Notification = class { constructor(t, o) { notes.push([t, o.body]); }
@@ -84,16 +84,16 @@ class Alerts(unittest.TestCase):
         self.assertIsNotNone(self.r, 'ui/app.js has no job-alerts section')
 
     def test_the_title_says_where_the_job_is(self):
-        self.assertEqual(self.r['queue'], 'Waiting in the GarlicSaves queue · Save Garage')
-        self.assertEqual(self.r['files'], 'File 3 of 6 · Save Garage')
-        self.assertEqual(self.r['doneHidden'], 'Done · Save Garage')    # waits in the title until the page is seen
-        self.assertEqual(self.r['doneSeen'], 'Save Garage')
-        self.assertEqual(self.r['idle'], 'Save Garage')
+        self.assertEqual(self.r['queue'], 'Waiting in the GarlicSaves queue · SaveWave Editor')
+        self.assertEqual(self.r['files'], 'File 3 of 6 · SaveWave Editor')
+        self.assertEqual(self.r['doneHidden'], 'Done · SaveWave Editor')    # waits in the title until the page is seen
+        self.assertEqual(self.r['doneSeen'], 'SaveWave Editor')
+        self.assertEqual(self.r['idle'], 'SaveWave Editor')
 
     def test_notifications_only_when_turned_on_and_needed(self):
         self.assertEqual(self.r['offNotes'], 0)                        # off by default
         self.assertEqual((self.r['asked'], self.r['stored'], self.r['rendered']), (1, '1', 1))
-        self.assertEqual(self.r['notes'], [['Save Garage', 'Press the PS5 power button'], ['Save Garage', 'Didn’t work']])
+        self.assertEqual(self.r['notes'], [['SaveWave Editor', 'Press the PS5 power button'], ['SaveWave Editor', 'Didn’t work']])
 
     def test_the_switch(self):
         self.assertIn('data-act="job-alerts" data-on="0">Turn off', self.r['btnOn'])

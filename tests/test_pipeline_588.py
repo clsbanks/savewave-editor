@@ -22,7 +22,7 @@ const T = s => s, ago = n => n + ' s';
 const STAGES = {upload: ['encrypting', 'preparing', 'waiting_console', 'console_connected', 'transferring', 'uploaded']};
 const STAGE = {encrypting: 'Encrypting', preparing: 'Preparing', waiting_console: 'Waiting for Data Transfer',
   console_connected: 'PS5 connected', transferring: 'Sending your save', uploaded: 'Your save is back on the PS5'};
-const STAGE_AT = {key_queue_wait: 'waiting_console'}, STAGE_NEXT = {transferring: 'Next: Save Garage sends your save'};
+const STAGE_AT = {key_queue_wait: 'waiting_console'}, STAGE_NEXT = {transferring: 'Next: SaveWave Editor sends your save'};
 """ + "%s" + r"""
 const job = (o) => Object.assign({kind: 'upload', encrypts: true}, o);
 const states = html => [...html.matchAll(/class="pl-st pl-st-([a-z]+)/g)].map(m => m[1]);
@@ -70,7 +70,7 @@ class Steps(unittest.TestCase):
         self.assertIn('<div class="stage">Waiting in the GarlicSaves queue</div>', h)
 
     def test_the_words_of_steps_to_come_stay(self):
-        self.assertIn('Next: Save Garage sends your save', self.r['next'])
+        self.assertIn('Next: SaveWave Editor sends your save', self.r['next'])
         self.assertIn('aria-current="step"', self.r['next'])
 
 
@@ -91,15 +91,15 @@ class Services(unittest.TestCase):
 
     def test_velocity_and_save_garage_nodes(self):
         self.assertIn('<li class="pl-svc-n is-active" aria-current="step" data-no-i18n>Velocity</li>', self.r['svcVelocity'])
-        # pool lands on the Save Garage node, with GarlicSaves and Velocity handed off before it
-        self.assertIn('<li class="pl-svc-n is-active" aria-current="step" data-no-i18n>Save Garage</li>', self.r['svcPool'])
+        # pool lands on the SaveWave Editor node, with GarlicSaves and Velocity handed off before it
+        self.assertIn('<li class="pl-svc-n is-active" aria-current="step" data-no-i18n>SaveWave Editor</li>', self.r['svcPool'])
         self.assertIn('is-done" data-no-i18n>GarlicSaves</li>', self.r['svcPool'])
         self.assertIn('is-done" data-no-i18n>Velocity</li>', self.r['svcPool'])
 
     def test_own_ps5_is_its_own_chip(self):
         self.assertIn('pl-svc-own', self.r['svcWorker'])
         self.assertIn('Your PS5', self.r['svcWorker'])
-        self.assertNotIn('GarlicSaves', self.r['svcWorker'])        # not the GarlicSaves -> Save Garage ladder
+        self.assertNotIn('GarlicSaves', self.r['svcWorker'])        # not the GarlicSaves -> SaveWave Editor ladder
 
     def test_no_rail_without_a_service(self):
         self.assertEqual(self.r['svcNone'], '')

@@ -1,5 +1,5 @@
 # Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
-"""3D models (Save Garage feature module; GET /api/models3d). READ ONLY as far as saves go: nothing here reads or writes
+"""3D models (SaveWave Editor feature module; GET /api/models3d). READ ONLY as far as saves go: nothing here reads or writes
 a save, and nothing here fetches anything.
 
 ONE SOURCE: Save Garage's own 3D models, exported from the game's files (the web3d export, manifest format
@@ -48,7 +48,7 @@ DECODED = frozenset({'EXT_meshopt_compression'})   # the one decoder the page bu
 
 
 class Bad(ValueError):
-    """A model file Save Garage doesn't show."""
+    """A model file SaveWave Editor doesn't show."""
 
 
 def settings(cfg):

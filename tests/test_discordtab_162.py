@@ -277,7 +277,7 @@ class Words(unittest.TestCase):
                 self.assertTrue(v, (c, k[:40]))
                 self.assertNotIn('—', v, c)
                 self.assertNotIn('–', v, c)
-                for name in ('Save Garage', 'GarlicSaves', 'Discord'):
+                for name in ('SaveWave Editor', 'GarlicSaves', 'Discord'):
                     if name in k:
                         self.assertIn(name, v, (c, name, k[:40]))
             self.assertIn('discord', I18N[c][WORDS].split(), c)           # "discord" typed as it is still finds it
@@ -305,7 +305,7 @@ class Desktop(unittest.TestCase):
     """target=_blank, as the Join the Discord link is, goes to the system browser in both desktop apps."""
 
     def test_windows_hands_new_windows_and_other_sites_to_the_browser(self):
-        f = DESKTOP / 'windows' / 'src' / 'SaveGarage.Desktop' / 'WebHost.cs'
+        f = DESKTOP / 'windows' / 'src' / 'SaveWaveEditor.Desktop' / 'WebHost.cs'
         if not f.is_file():
             self.skipTest('no Windows app source')
         src = f.read_text(encoding='utf-8')

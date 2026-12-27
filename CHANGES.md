@@ -33,4 +33,27 @@ SaveWave Editor is a modified version of Save Garage and is not the official Sav
 - `node --check` passed for all 29 `ui/*.js` files.
 - Tests: 48 tests for frozen data, boot check, updater and update prompt passed. This is not a full test-suite pass. The full `pytest tests -q` run needs extra test packages not in `requirements.txt` (`pytest`, `numpy`, `Pillow`); 2 test files need macOS-only `pty`/`termios` modules; and the full run was stopped after about 1% in 3 minutes (too slow for this check). A wider set of 10 start and Windows helper test files gave 155 passed and 20 failed; the failures came from tests that expect POSIX paths or a different PowerShell setup than this computer. No app code was changed to make any check pass.
 
-Next stage: rebrand the app and publish the first fork build with its matching source.
+## 27 December 2026 - Stage 3: rebrand to SaveWave Editor
+
+- New name and logo: the app is now SaveWave Editor. New wordmark (`ui/art/wordmark.svg`) and app icon (`assets/icon.svg`, `ui/art/icon.svg`, favicon, PNG sizes, `.ico` and `.icns`). The upstream Save Garage name, wordmark and icon are no longer used as the fork's identity.
+- App shell: page title, meta tags, header wordmark, footer and Credits view now show SaveWave Editor. The footer and Credits view show `SaveWave Editor © 2026 CLS Enterprises`.
+- Required notices in the app: the footer and the Credits view show the exact line `Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)` with its link, the modified-version notice ("SaveWave Editor is a modified version of Save Garage and is not the official Save Garage. NotHGM does not make, check or support SaveWave Editor."), and links to the fork source, `LICENSE`, `NOTICE` and `CHANGES.md`.
+- App text: user-facing strings in `ui/` (English and the 15 translations in `ui/i18n/`) and `engine/` now say SaveWave Editor. Tests were updated to the same strings. Upstream copyright headers in source files, `LICENSE`, `NOTICE`, `README.md` upstream text and `CREDITS.md` history stay as they were.
+- Upstream services and community stay named Save Garage: the backup service, key relay, waiting line, community PS5 pool, 3D assets at savegarage.dev, Save Garage Discord, VIP, tips/support and official Save Garage releases keep their upstream names and links. The Support and VIP buttons and the Discord page point to Save Garage's own pages, not to SaveWave Editor or CLS Enterprises.
+- Build and package names: `SaveWaveEditor` for the portable app, launchers, archives, Linux build and PyInstaller exe; `SaveWave Editor` for the Windows desktop app exe, project and installer; installer publisher and company `CLS Enterprises`; installer copyright carries the credit line.
+- Updates: `engine/updater.py` now checks releases in `clsbanks/savewave-editor`. The fork has no release signing key yet: `PUBLIC_KEY` is still the upstream key and is documented as pending. Until a fork key replaces it, fork releases are refused by the updater (they fail signature checks).
+- Internal names kept for compatibility and to limit risk: `SAVEGARAGE_*` environment variables (for example `SAVEGARAGE_DATA`), `savegarage.dev` service endpoints and paths, module and data names, and upstream support/community URLs.
+- Docs: `CREDITS.md`, `ui/art/CREDITS.md`, `SOURCE.txt` and this file updated for the rebrand. `README.md` has the fork notice updated for Stage 3; the upstream README below it is unchanged.
+- Known follow-ups for the next stage: set a fork release signing key; review help and error text that still tells players to download from savegarage.dev (the fork has no release there); the hosted 3D assets, token-gated relay and community PS5 pool are upstream services and are not available to this fork.
+- Not done in this stage: no fork release or binary artifact was published.
+
+### Check after the rebrand (27 December 2026)
+
+- Python 3.15.3, Node v26.15.1, PyInstaller 6.22.3 (in a temporary virtual environment with `requirements.txt` and `pyinstaller`).
+- `scripts/build_windows.bat` completed with exit code 0 and made `build_out/dist/SaveWaveEditor/SaveWaveEditor.exe` (about 20.8 MB) with the new icon.
+- The built `SaveWaveEditor.exe` started with `--no-browser --port 7411 --host 127.0.0.1`. `GET /` returned HTTP 200 with the title `SaveWave Editor: GTA VI save editor for PS5 and Xbox`. The page HTML contained the new wordmark alt text, `SaveWave Editor © 2026 CLS Enterprises.`, the exact credit line with its link, the modified-version notice and the fork source link.
+- `GET /art/wordmark.svg` and `GET /art/icon.svg` returned HTTP 200 as `image/svg+xml`; the wordmark title is `SaveWave Editor`. The new PNG icon was opened and checked by eye (gradient tile, sun and dark waves). The page itself was not opened in a browser for a visual check.
+- `.venv/Scripts/python -m compileall -q engine` passed with exit code 0. `node --check` passed for all `ui/*.js` files. All `ui/i18n/*.json` files parse as JSON. `node --test tests/boot_check.test.mjs` gave 16 passed.
+- `pytest` on 9 test modules (frozen data, updater on Windows, boot check, update prompt, updater proxy, black page, GarlicSaves header and sign-in, proxy detection) gave 124 passed and 2 failed. The 2 failures are proxy tests in `tests/test_garlic190_signin.py` and `tests/test_signin43_156.py`: they expect uppercase/lowercase proxy variable names that this Windows Python resolves differently. They are not from the rebrand. This is not a full test-suite pass, and no full-suite run was made in this stage.
+
+Next stage: set up the fork release key and publish the first SaveWave Editor build with its matching source.

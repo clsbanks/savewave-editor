@@ -1,6 +1,6 @@
 /* 1.67.0 Send back / transfer screen. Match the approved Money look on the app's own tokens only
    (light, dark and the colour-vision palettes all keep working, so never a hardcoded colour).
-   The live job box (the CI pipeline, the GarlicSaves -> Velocity -> Save Garage service rail, the
+   The live job box (the CI pipeline, the GarlicSaves -> Velocity -> SaveWave Editor service rail, the
    File X of Y progress, the waiting/queue explanation and the step strip) is the focal surface: one
    calm elevated card, a big current status, then tidy details. One accent (coral) marks the active
    thing and nothing else. Scoped to the Send back step (.st3-body) so it cannot leak to other pages. */
@@ -67,7 +67,7 @@
 .st3-body .pl-job > .detail.eta { color: var(--sg-text-2); font-weight: var(--sg-text-weight-strong); }
 .st3-body .pl-job > .detail.eta small { font-weight: 400; color: var(--sg-text-3); margin-inline-start: var(--sg-space-2); }
 
-/* ---- the crypt-service rail (GarlicSaves -> Velocity -> Save Garage): flat, one clear active node,
+/* ---- the crypt-service rail (GarlicSaves -> Velocity -> SaveWave Editor): flat, one clear active node,
    a tidy marker that slides on hand-off. Sits at the top of a calm "what the service is doing" card. ---- */
 .st3-body .pl-job .crypto {
   margin: 0;
@@ -114,7 +114,7 @@
 .st3-body .pl-job .callout.queue-wait > strong { display: block; margin-bottom: var(--sg-space-2); color: var(--sg-text-1); }
 .st3-body .pl-job .callout .detail .m { font-variant-numeric: tabular-nums; }
 
-/* the Save Garage "it's your turn" / "you're next" moments: coral, the one place it earns attention */
+/* the SaveWave Editor "it's your turn" / "you're next" moments: coral, the one place it earns attention */
 .st3-body .pl-job .callout.line-turn,
 .st3-body .pl-job .line-next {
   --tint: color-mix(in oklab, var(--sg-accent-solid) 8%, transparent);
