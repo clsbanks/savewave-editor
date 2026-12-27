@@ -4,6 +4,11 @@ name: Portable packages
 
 on:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to build, for example v1.69.1"
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -11,17 +16,41 @@ permissions:
 jobs:
   packages:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.tag.outputs.version }}
     steps:
       - name: Check out the release tag
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
         with:
-          ref: v1.69.1
+          ref: ${{ inputs.tag }}
           persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
         with:
           python-version: "3.12"
+
+      - name: Check the release tag and read the version
+        id: tag
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+          tag = os.environ.get('TAG', '').strip()
+          text = open('engine/app.py', encoding='utf-8').read()
+          m = re.search(r"^VERSION = '([0-9]+\.[0-9]+\.[0-9]+)'", text, re.M)
+          if not re.fullmatch(r'v[0-9]+\.[0-9]+\.[0-9]+', tag):
+              sys.exit('The release tag must look like v1.2.3 (got %r).' % tag)
+          if not m:
+              sys.exit('Could not read VERSION from engine/app.py.')
+          version = m.group(1)
+          if tag != 'v' + version:
+              sys.exit('Tag %s does not match engine/app.py VERSION %s.' % (tag, version))
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
+              f.write('version=%s\n' % version)
+          print('Building SaveWave Editor %s from tag %s' % (version, tag))
+          PY
 
       - name: Build the packages
         run: |
@@ -30,26 +59,29 @@ jobs:
           bash scripts/package_release.sh
 
       - name: Check the packages and start the Linux build
+        env:
+          VERSION: ${{ steps.tag.outputs.version }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import sys, tempfile, zipfile
+          import os, sys, tempfile
           from pathlib import Path
           sys.path.insert(0, 'engine')
           import updater
+          version = os.environ['VERSION']
           release = Path('build_out/release')
           with tempfile.TemporaryDirectory() as td:
               td = Path(td)
-              z = release / 'SaveWaveEditor-1.69.1-macos.zip'
+              z = release / ('SaveWaveEditor-%s-macos.zip' % version)
               files, skipped = updater.unpack(z, td / 'mac', 'zip')
-              updater.check_package(td / 'mac' / 'SaveWaveEditor', 'macos', '1.69.1', files, skipped)
-              l = release / 'SaveWaveEditor-1.69.1-linux-x64.tar.gz'
+              updater.check_package(td / 'mac' / 'SaveWaveEditor', 'macos', version, files, skipped)
+              l = release / ('SaveWaveEditor-%s-linux-x64.tar.gz' % version)
               files, skipped = updater.unpack(l, td / 'linux', 'tar')
-              updater.check_package(td / 'linux' / 'SaveWaveEditor', 'linux', '1.69.1', files, skipped)
-          print('updater package checks passed')
+              updater.check_package(td / 'linux' / 'SaveWaveEditor', 'linux', version, files, skipped)
+          print('updater package checks passed for', version)
           PY
           mkdir -p /tmp/sw-linux
-          tar -xzf build_out/release/SaveWaveEditor-1.69.1-linux-x64.tar.gz -C /tmp/sw-linux
+          tar -xzf "build_out/release/SaveWaveEditor-${VERSION}-linux-x64.tar.gz" -C /tmp/sw-linux
           cd /tmp/sw-linux/SaveWaveEditor
           ./SaveWaveEditor --no-browser --port 7444 --host 127.0.0.1 > /tmp/sw-linux.log 2>&1 &
           pid=$!
@@ -68,7 +100,7 @@ jobs:
       - name: Upload the package files
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         with:
-          name: savewave-editor-1.69.1-packages
+          name: savewave-editor-${{ steps.tag.outputs.version }}-packages
           path: build_out/release/*
           if-no-files-found: error
           retention-days: 7
