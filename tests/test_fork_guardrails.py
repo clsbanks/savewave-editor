@@ -9,9 +9,11 @@ These checks keep the fork's licence and notice obligations in place:
 """
 import hashlib
 import re
+import sys
 import unittest
 from functools import lru_cache
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 CREDIT = 'Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)'
@@ -143,6 +145,67 @@ class NoUpstreamPaymentLinks(unittest.TestCase):
                 if token in text:
                     problems.append('%s: %s' % (path.relative_to(ROOT).as_posix(), token))
         self.assertEqual(problems, [])
+
+
+class UpstreamPathsStayDisabled(unittest.TestCase):
+    def test_upstream_services_stay_disabled_and_out_of_the_page_policy(self):
+        sys.path.insert(0, str(ROOT / 'engine'))
+        import app, assetgrant, models3d, relayworker, saveline
+
+        app_src = (ROOT / 'engine' / 'app.py').read_text('utf-8')
+        self.assertRegex(app_src, r'(?m)^WEBEDIT = False\b')          # hosted web editor stays off
+        self.assertFalse(app.WEBEDIT)
+
+        saved = dict(app.CFG)
+        try:
+            app.CFG[app.BACKUP_SETTING] = True
+            app.CFG[app.LINE_SETTING] = True
+            app.CFG[app.POOL_SETTING] = {'keys': True, 'crypt': True}
+            with patch.object(relayworker, 'load_token', return_value='ab' * 32):
+                self.assertIsNone(app._backup_service())
+                self.assertIsNone(app._relay_keys())
+            self.assertFalse(app.backup_on())
+            self.assertEqual(app.backup_state(), {'available': False, 'on': False})
+
+            self.assertFalse(app.line_on())
+            self.assertIsNone(app._line_signer())
+            self.assertIsNone(app._line_install_signer())
+            self.assertFalse(app.LINE.usable())
+            self.assertEqual(app.line_state(),
+                             {'on': False, 'available': False, 'forced': False, 'needsQueueWait': False})
+
+            self.assertFalse(app.pool_keys_allowed())
+            self.assertFalse(app.pool_crypt_allowed())
+            self.assertIsNone(app.POOL_KEYS)
+            self.assertIsNone(app.POOL_CRYPT)
+            self.assertEqual(app.pool_state(), {'available': False, 'keys': False, 'crypt': False})
+        finally:
+            app.CFG.clear()
+            app.CFG.update(saved)
+
+        self.assertIsNone(relayworker.load_token())
+        self.assertEqual(relayworker.RELAY_URL, '')
+        self.assertEqual(relayworker.POOL_BASE, '')
+        self.assertEqual(relayworker.POOL_KEYS_URL, '')
+        self.assertEqual(relayworker.POOL_CRYPT_URL, '')
+        self.assertEqual(saveline.URL, '')
+        self.assertEqual(assetgrant.URL, '')
+        self.assertTrue(assetgrant.off())
+
+        self.assertEqual(models3d.DEFAULT_ASSETS, '')
+        self.assertTrue(models3d.is_upstream('https://savegarage.dev/assets3d/'))
+        self.assertEqual(models3d.settings({})['assetsBase'], '')
+        self.assertEqual(models3d.settings({'models3d': {'assetsBase': 'https://savegarage.dev/assets3d/'}})['assetsBase'], '')
+        self.assertEqual(models3d.index({})['assets'], {'base': '', 'default': ''})
+        self.assertFalse(models3d.needs_grant({}))
+
+        html = (ROOT / 'ui' / 'index.html').read_bytes()
+        self.assertIn("'Content-Security-Policy': models3d.page_csp(data, CFG)", app_src)
+        for csp in (models3d.page_csp(html, {}),
+                    models3d.page_csp(html, {'models3d': {'assetsBase': 'https://savegarage.dev/assets3d/'}})):
+            self.assertIn("connect-src 'self' blob:", csp)
+            self.assertNotIn('savegarage.dev', csp)
+            self.assertNotIn('discord.com', csp)
 
 
 if __name__ == '__main__':
