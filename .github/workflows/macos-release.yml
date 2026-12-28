@@ -125,6 +125,7 @@ jobs:
           PROFILE="savewave-ci"
           xcrun notarytool store-credentials "$PROFILE" --key "$RUNNER_TEMP/AuthKey.p8" --key-id "$MACOS_NOTARY_KEY_ID" --issuer "$MACOS_NOTARY_ISSUER_ID" --keychain "$KEYCHAIN"
           echo "MACOS_NOTARY_KEYCHAIN_PROFILE=$PROFILE" >> "$GITHUB_ENV"
+          echo "MACOS_NOTARY_KEYCHAIN=$KEYCHAIN" >> "$GITHUB_ENV"
           rm -f "$RUNNER_TEMP/cert.p12" "$RUNNER_TEMP/AuthKey.p8"
 
       - name: Sign, notarize, staple and verify the app

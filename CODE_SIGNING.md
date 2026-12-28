@@ -78,8 +78,9 @@ and uploads the signed zip as `savewave-editor-macos-signed`. Apple cannot notar
 it needs the Developer ID signed `.app` inside the zip.
 
 For a local Mac build, set `MACOS_SIGN_IDENTITY` and `MACOS_NOTARY_KEYCHAIN_PROFILE`, then run
-`MACOS_NOTARIZE=1 scripts/build_macos.sh`. `scripts/finalize_macos_candidate.sh` also signs, packages and notarizes a
-dmg when needed.
+`MACOS_NOTARIZE=1 scripts/build_macos.sh`. If the notary profile is stored in a custom keychain, also set
+`MACOS_NOTARY_KEYCHAIN` to that keychain path. `scripts/finalize_macos_candidate.sh` also signs, packages and notarizes
+a dmg when needed.
 
 ## Release signing key
 

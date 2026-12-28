@@ -2,13 +2,14 @@
 # Signs a macOS .app bundle and optionally notarizes it.
 # Without a Developer ID identity (MACOS_SIGN_IDENTITY unset or "-"), signs ad-hoc for local and test builds.
 # With a Developer ID Application identity, uses the hardened runtime, a secure timestamp and the fork entitlements.
-# --notarize requires MACOS_NOTARY_KEYCHAIN_PROFILE and submits a temporary zip to Apple's notary service, checks it was
-# accepted, staples the ticket to the app, and verifies it with stapler and Gatekeeper.
+# --notarize requires MACOS_NOTARY_KEYCHAIN_PROFILE (and MACOS_NOTARY_KEYCHAIN when the profile is in a custom keychain)
+# and submits a temporary zip to Apple's notary service, checks it was accepted, staples the ticket to the app, and
+# verifies it with stapler and Gatekeeper.
 # --zip writes a zip of the signed (and stapled, when notarized) app.
 set -euo pipefail
 
 usage() {
-  sed -n '2,7p' "$0"
+  sed -n '2,8p' "$0"
   echo "usage: $0 <SaveWaveEditor.app> [--identity ID] [--notarize] [--zip FILE]"
 }
 
@@ -55,11 +56,31 @@ if [ "$NOTARIZE" = 1 ]; then
   fi
   PROFILE="${MACOS_NOTARY_KEYCHAIN_PROFILE:-}"
   [ -n "$PROFILE" ] || { echo "MACOS_NOTARY_KEYCHAIN_PROFILE is required for --notarize" >&2; exit 1; }
+  NOTARY_ARGS=(--keychain-profile "$PROFILE")
+  if [ -n "${MACOS_NOTARY_KEYCHAIN:-}" ]; then
+    [ -f "$MACOS_NOTARY_KEYCHAIN" ] || { echo "notary keychain not found: $MACOS_NOTARY_KEYCHAIN" >&2; exit 1; }
+    NOTARY_ARGS+=(--keychain "$MACOS_NOTARY_KEYCHAIN")
+  fi
   TMP="$(mktemp -d)"
   trap 'rm -rf "$TMP"' EXIT
   echo "== notarize with keychain profile $PROFILE"
   ditto -c -k --keepParent "$APP" "$TMP/notarize.zip"
-  xcrun notarytool submit "$TMP/notarize.zip" --keychain-profile "$PROFILE" --wait
+  NOTARY_OUT="$TMP/notary-submit.json"
+  if ! xcrun notarytool submit "$TMP/notarize.zip" "${NOTARY_ARGS[@]}" --wait --output-format json > "$NOTARY_OUT"; then
+    cat "$NOTARY_OUT" >&2 || true
+    exit 1
+  fi
+  cat "$NOTARY_OUT"
+  STATUS="$(plutil -extract status raw -o - "$NOTARY_OUT" 2>/dev/null || true)"
+  SUBMISSION_ID="$(plutil -extract id raw -o - "$NOTARY_OUT" 2>/dev/null || true)"
+  if [ "$STATUS" != Accepted ]; then
+    echo "notarization was not accepted (status: ${STATUS:-unknown})" >&2
+    if [ -n "$SUBMISSION_ID" ]; then
+      xcrun notarytool log "$SUBMISSION_ID" "${NOTARY_ARGS[@]}" || true
+    fi
+    exit 1
+  fi
+  echo "== notarization accepted (submission $SUBMISSION_ID)"
   echo "== staple and validate the notarization ticket"
   xcrun stapler staple "$APP"
   xcrun stapler validate "$APP"
