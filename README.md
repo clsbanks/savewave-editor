@@ -9,7 +9,7 @@ Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)
 - Downloads: https://github.com/clsbanks/savewave-editor/releases
 - Help, bug reports and feature requests: https://github.com/clsbanks/savewave-editor/issues/new/choose
 - Private security reports: https://github.com/clsbanks/savewave-editor/security/advisories/new
-- Licence: [LICENSE](LICENSE) · Notice: [NOTICE](NOTICE) · Changes: [CHANGES.md](CHANGES.md) · Source note: [SOURCE.txt](SOURCE.txt) · Signing: [CODE_SIGNING.md](CODE_SIGNING.md) · Credits: [CREDITS.md](CREDITS.md)
+- Licence: [LICENSE](LICENSE) · Notice: [NOTICE](NOTICE) · Changes: [CHANGES.md](CHANGES.md) · Upstream sync: [UPSTREAM.md](UPSTREAM.md) · Source note: [SOURCE.txt](SOURCE.txt) · Signing: [CODE_SIGNING.md](CODE_SIGNING.md) · Credits: [CREDITS.md](CREDITS.md)
 
 The original Save Garage project is by NotHGM at https://github.com/NotHGM/save-garage. Its own support page is https://savegarage.dev/support. Support for SaveWave Editor comes from the fork links above, not from NotHGM.
 
