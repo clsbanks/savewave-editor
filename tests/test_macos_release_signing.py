@@ -1,6 +1,7 @@
 """Static checks for the macOS release signing and notarization workflow.
 
-These guard two gaps that would stop a macOS release build:
+These guard gaps that would stop a macOS release build:
+* the workflow must require a release tag and refuse a tag that does not match engine/app.py;
 * the sign job must pass the temporary notary keychain to notarytool;
 * sign_macos.sh must fail unless Apple returns an Accepted result.
 """
@@ -18,6 +19,17 @@ class MacOSReleaseSigning(unittest.TestCase):
     def setUpClass(cls):
         cls.workflow = WORKFLOW.read_text('utf-8')
         cls.sign = SIGN.read_text('utf-8')
+
+    def test_workflow_requires_a_matching_release_tag(self):
+        self.assertRegex(self.workflow,
+                         r'(?m)^      tag:\n        description: .*\n        required: true\n        type: string$')
+        self.assertEqual(self.workflow.count('ref: ${{ inputs.tag }}'), 2)
+        self.assertIn('Could not read VERSION from engine/app.py.', self.workflow)
+        self.assertIn("if tag != 'v' + version:", self.workflow)
+        self.assertIn('Tag %s does not match engine/app.py VERSION %s.', self.workflow)
+        self.assertRegex(self.workflow,
+                         r'(?m)^      - name: Check the release tag and version before signing$')
+        self.assertIn('refusing to sign.', self.workflow)
 
     def test_workflow_exports_the_temporary_notary_keychain(self):
         self.assertRegex(self.workflow,

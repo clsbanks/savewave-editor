@@ -55,11 +55,13 @@ To sign locally or with your own certificate, run `scripts/sign_windows.ps1 -Fil
 
 ## macOS production signing and notarization (gated)
 
-`.github/workflows/macos-release.yml` is the macOS release workflow (workflow dispatch only). Its build job compiles
-the native arm64 `.app` for the `macos-latest` runner: setup-python on that runner provides arm64-only Python, so the
-workflow sets `MACOS_TARGET_ARCH="$(uname -m)"` and does not build a universal2 app. It checks the ad-hoc signature and
-uploads an ad-hoc test zip. Its `sign` job runs only when the repository variable `MACOS_SIGNING_ENABLED=true`, then
-signs with your Developer ID Application identity and notarizes with Apple.
+`.github/workflows/macos-release.yml` is the macOS release workflow (workflow dispatch only). Run it with `tag` set to
+the release tag, for example `v1.69.1`. It checks out that tag and refuses to build or sign when the tag does not match
+`engine/app.py` VERSION. Its build job compiles the native arm64 `.app` for the `macos-latest` runner: setup-python on
+that runner provides arm64-only Python, so the workflow sets `MACOS_TARGET_ARCH="$(uname -m)"` and does not build a
+universal2 app. It checks the ad-hoc signature and uploads an ad-hoc test zip. Its `sign` job runs only when the
+repository variable `MACOS_SIGNING_ENABLED=true`, then signs with your Developer ID Application identity and notarizes
+with Apple.
 
 Add these repository secrets:
 
