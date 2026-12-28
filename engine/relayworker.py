@@ -23,7 +23,7 @@ import garlic
 
 # The official relay endpoint and the per-release token. The URL may be overridden for testing; the token is read from
 # a file ship.sh places in the release (RELAY_TOKEN_ENV for tests), never committed. With no token the relay is off.
-RELAY_URL = os.environ.get('SAVEGARAGE_RELAY_URL') or 'https://savegarage.dev/relay/keys'
+RELAY_URL = os.environ.get('SAVEGARAGE_RELAY_URL') or ''   # SaveWave Editor fork: no upstream default
 RELAY_TOKEN_ENV = 'SAVEGARAGE_RELAY_TOKEN'
 TOKEN_RE = __import__('re').compile(r'[0-9a-f]{64}\Z')          # a token is 32 bytes as 64 hex chars
 TIME_WINDOW = 90                                               # seconds a signed request stays valid, server-side
@@ -31,18 +31,7 @@ NOWIN = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
 
 
 def load_token(path=None):
-    """The per-release relay token (64 hex chars), from RELAY_TOKEN_ENV or the file ship.sh writes into the release
-    (app/relay.token next to the engine), or None. Nothing in the file is run; it is read as text."""
-    env = os.environ.get(RELAY_TOKEN_ENV)
-    if env and TOKEN_RE.match(env.strip()):
-        return env.strip()
-    for p in ([Path(path)] if path else [Path(__file__).resolve().parent.parent / 'relay.token']):
-        try:
-            t = p.read_text('utf-8').strip()
-            if TOKEN_RE.match(t):
-                return t
-        except (OSError, ValueError):
-            pass
+    """SaveWave Editor fork: no upstream Save Garage relay token is read or used."""
     return None
 
 
@@ -177,7 +166,7 @@ class RelayWorker:
 # The relay keeps them in memory for the length of the request only. The user can switch it off (config.json
 # "backupService": false); engine/app.py only uses it with a GarlicSaves sign-in, through garlic.FailoverGarlic, never on
 # its own.
-CRYPT_URL = os.environ.get('SAVEGARAGE_RELAY_CRYPT_URL') or 'https://savegarage.dev/relay/crypt'
+CRYPT_URL = os.environ.get('SAVEGARAGE_RELAY_CRYPT_URL') or ''   # SaveWave Editor fork: no upstream default
 # Whether the backup service is free (1.51.0): GET /relay/status, answered without a token and without anything of a
 # save: {"crypt": "idle" | "queued" | "busy" | "down" | "off", "running", "waiting", "slots", "queue"}.
 # garlic.FailoverGarlic asks it, at most every 10 s and only once a hedge is due, so a backup try goes out only while the
@@ -764,9 +753,9 @@ def run_stoppable(cmd, stdin, timeout, stop=None, cwd=None):
 # stored or logged), so the client only ever uses it with the player's explicit consent (engine/app.py pool_* gates, and
 # ui/app.js). Transport is identical, so PoolWorker and PoolCrypto are RelayWorker and RelayCrypto pointed at the pool
 # base URL and signing with a per-install token (installtoken), with a SERVICE the UI can name as a community console.
-POOL_BASE = (os.environ.get('SAVEGARAGE_POOL_URL') or 'https://pool.savegarage.dev').rstrip('/')
-POOL_KEYS_URL = os.environ.get('SAVEGARAGE_POOL_KEYS_URL') or POOL_BASE + '/relay/keys'
-POOL_CRYPT_URL = os.environ.get('SAVEGARAGE_POOL_CRYPT_URL') or POOL_BASE + '/relay/crypt'
+POOL_BASE = (os.environ.get('SAVEGARAGE_POOL_URL') or '').rstrip('/')     # SaveWave Editor fork: no upstream default
+POOL_KEYS_URL = os.environ.get('SAVEGARAGE_POOL_KEYS_URL') or (POOL_BASE + '/relay/keys' if POOL_BASE else '')
+POOL_CRYPT_URL = os.environ.get('SAVEGARAGE_POOL_CRYPT_URL') or (POOL_BASE + '/relay/crypt' if POOL_BASE else '')
 POOL_STATUS_URL = os.environ.get('SAVEGARAGE_POOL_STATUS_URL')     # else PoolCrypto.status_url derives it from the crypt URL
 # How the UI names the pool. "A community console" is the honest, player-facing fact (03-admin.md: a volunteer console).
 POOL_SERVICE = 'a community console in the Save Garage pool'

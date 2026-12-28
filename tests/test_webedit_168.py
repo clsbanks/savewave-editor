@@ -62,6 +62,13 @@ class Guard(unittest.TestCase):
             status, answer = request('POST', '/api/pair', {})           # reaches normal handling, not the web-edit guard
             self.assertNotEqual((status, answer), (403, {'error': 'web_edit_disabled'}))
 
+    def test_fork_has_no_hosted_web_editor(self):
+        self.assertFalse(app.WEBEDIT)
+        self.assertFalse(request('GET', '/api/state')[1]['webEdit'])
+        self.assertEqual(request('GET', '/api/webedit/download'), (403, {'error': 'web_edit_disabled'}))
+        self.assertEqual(request('GET', '/api/webedit/guide'), (403, {'error': 'web_edit_disabled'}))
+        self.assertEqual(request('POST', '/api/webedit/anything', {}), (403, {'error': 'web_edit_disabled'}))
+
 
 class RoundTrip(unittest.TestCase):
     """Upload a decrypted save (open_decrypted, the body of /api/local-open), then GET it back; the edited copy wins."""

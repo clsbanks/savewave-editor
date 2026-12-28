@@ -505,13 +505,15 @@ class Page(unittest.TestCase):
         self.assertEqual(len(maps), 1)
         import base64, hashlib
         self.assertIn("'sha256-%s'" % base64.b64encode(hashlib.sha256(maps[0]).digest()).decode(), csp)
-        for part in ("default-src 'self'", "connect-src 'self'", "object-src 'none'", "frame-ancestors 'none'", "base-uri 'none'"):
+        for part in ("default-src 'self'", "connect-src 'self' blob:", "object-src 'none'", "frame-ancestors 'none'", "base-uri 'none'"):
             self.assertIn(part, csp)
         script_src = next(p for p in csp.split(';') if p.strip().startswith('script-src'))
         self.assertNotIn('unsafe-inline', script_src)
         self.assertNotIn('unsafe-eval', script_src)
-        # no address but the Save Garage 3D assets' (savegarage.dev by default) and discord.com (the invite check), connections only
-        self.assertNotIn('http', csp.replace('connect-src \'self\' blob: https://discord.com https://savegarage.dev;', '').replace('img-src \'self\' data: blob: https://savegarage.dev;', ''))
+        # no external origins in the fork's page policy (no savegarage.dev, pool.savegarage.dev or discord.com)
+        self.assertNotIn('http', csp)
+        self.assertNotIn('savegarage.dev', csp)
+        self.assertNotIn('discord.com', csp)
         # no other inline script, and no inline event handlers in the page or the code that writes it
         self.assertEqual(len(re.findall(rb'<script(?![^>]*\bsrc=)', html)), 1)
         for f in ('index.html', 'app.js', 'teleport-map.js', 'teleport-gamemap.js') + tuple('map3d/' + p.name for p in (root / 'ui' / 'map3d').glob('*.js')):

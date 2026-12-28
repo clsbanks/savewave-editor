@@ -128,23 +128,6 @@ jobs:
           echo "NSIS_DIR=$NB/nsis" >> "$GITHUB_ENV"
           echo "NSIS_RESOURCES_DIR=$NB/res" >> "$GITHUB_ENV"
 
-      - name: Stage the relay token for the build (never printed)
-        # build.sh copies $HOME/.config/savegarage-relay/token.hex into app/relay.token for a --source build (GitHub #60).
-        # With no secret set, the build simply ships no token and the relay worker stays off, which is correct for a test
-        # build. The token value is never echoed.
-        env:
-          SG_RELAY_TOKEN: ${{ secrets.SG_RELAY_TOKEN }}
-        run: |
-          set -euo pipefail
-          if [ -n "${SG_RELAY_TOKEN:-}" ]; then
-            mkdir -p "$HOME/.config/savegarage-relay"
-            umask 177
-            printf '%s' "$SG_RELAY_TOKEN" | tr -d '[:space:]' > "$HOME/.config/savegarage-relay/token.hex"
-            echo "relay token staged for build.sh"
-          else
-            echo "no SG_RELAY_TOKEN set: building without relay.token (relay worker stays off)"
-          fi
-
       - name: Build the unsigned app folder, desktop zip and installer
         id: build
         run: |

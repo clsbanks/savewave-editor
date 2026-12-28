@@ -22,7 +22,7 @@ import subprocess
 import threading
 import time
 
-URL = os.environ.get('SAVEGARAGE_ASSET_GRANT_URL') or 'https://savegarage.dev/relay/grant'
+URL = (os.environ.get('SAVEGARAGE_ASSET_GRANT_URL') or '').strip()   # no upstream URL in this fork; tests may override
 MESSAGE = b'sg-assets-grant-v1'                 # what is signed, with the time (relay/server.py GRANT_MESSAGE)
 GRANT_RE = re.compile(r'[0-9]{10}\.[A-Za-z0-9_-]{22}\Z')
 TIMEOUT = 10                                    # seconds for the whole ask
@@ -41,7 +41,7 @@ class GrantError(Exception):
 
 
 def off():
-    return (os.environ.get('SAVEGARAGE_ASSET_GRANT_URL') or '').strip().lower() == 'off'
+    return (os.environ.get('SAVEGARAGE_ASSET_GRANT_URL') or URL or '').strip().lower() in ('', 'off')
 
 
 def ask(token, version='', url=None, curl=None):
@@ -57,7 +57,8 @@ def ask(token, version='', url=None, curl=None):
     cmd = [curl, '-q', '-sS'] + garlic.revoke_args(curl) + [
            '-m', str(TIMEOUT), '--connect-timeout', str(CONNECT_TIMEOUT), '-X', 'POST',
            '-H', 'Content-Type: application/octet-stream', '-H', 'X-SG-Time: %d' % when, '-H', 'X-SG-Auth: ' + auth,
-           '-H', 'X-SG-Ver: ' + ver, '--data-binary', '@-', '-o', '-'] + list(garlic.ANSWER_ARGS) + [url or URL]
+           '-H', 'X-SG-Ver: ' + ver, '--data-binary', '@-', '-o', '-'] + list(garlic.ANSWER_ARGS) + [
+               url or os.environ.get('SAVEGARAGE_ASSET_GRANT_URL') or URL]
     try:
         r = subprocess.run(cmd, input=b'', capture_output=True, timeout=TIMEOUT + 10, creationflags=NOWIN,
                            env=garlic.curl_env())

@@ -726,24 +726,24 @@ class App(unittest.TestCase):
         import app
         cls.app = app
 
-    def test_off_by_default_and_the_setting(self):
+    def test_line_is_disabled_in_this_fork(self):
         app = self.app
         saved = dict(app.CFG)
         try:
             app.CFG.pop(app.LINE_SETTING, None)
             self.assertFalse(app.line_on())
             self.assertIs(app.G.line, app.LINE)
-            with unittest.mock.patch.object(app, 'save_config', lambda remove=(), **kw: (
-                    app.CFG.update(kw), [app.CFG.pop(k, None) for k in remove])):
-                self.assertTrue(app.set_line({'on': True})['on'])
-                self.assertTrue(app.line_on())
+            self.assertFalse(app.LINE.usable())
+            with unittest.mock.patch.object(app, 'save_config', side_effect=AssertionError('line setting must not be saved')):
+                self.assertFalse(app.set_line({'on': True})['on'])
+                self.assertFalse(app.line_on())
                 self.assertFalse(app.set_line({'on': False})['on'])
                 with self.assertRaises(ValueError):
                     app.set_line({'on': 'yes'})
             os.environ[saveline.ENV] = '1'
             try:
                 st = app.line_state()
-                self.assertTrue(st['on'] and st['forced'])
+                self.assertEqual(st, {'on': False, 'available': False, 'forced': False, 'needsQueueWait': False})
             finally:
                 del os.environ[saveline.ENV]
         finally:

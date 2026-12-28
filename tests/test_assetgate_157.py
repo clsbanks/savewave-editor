@@ -247,35 +247,38 @@ class Index(unittest.TestCase):
         app.CFG.clear()
         app.CFG.update(self.cfg)
 
-    def test_the_address_is_under_the_grant(self):
+    def test_hosted_models_and_grant_are_disabled(self):
         status, _, body = request('/api/models3d')
         a = json.loads(body)['assets']
-        g = relay_grant('k' * 64, CLOCK_NOW[0])[0]
         self.assertEqual(status, 200)
-        self.assertEqual(a['base'], 'https://savegarage.dev/assets3d/g/%s/' % g)
-        self.assertEqual(a['default'], M.DEFAULT_ASSETS)
-        self.assertEqual(a['gate']['state'], 'ok')
-        self.assertEqual(a['wardrobe'], {'lucia': 'wardrobe/lucia.json', 'jason': 'wardrobe/jason.json'})
-        self.assertTrue(M.ASSETS_BASE.match(a['base']))       # a valid assets address as it is
-        self.assertEqual(self.asker.calls, [(TOKEN, app.VERSION)])
-        # the page's policy: the same one origin
+        self.assertEqual(a['base'], '')
+        self.assertEqual(a['default'], '')
+        self.assertNotIn('gate', a)
+        self.assertNotIn('savegarage.dev', body.decode('utf-8'))
+        self.assertEqual(self.asker.calls, [])
+        # the page's policy: no upstream or Discord origins in this fork
         csp = request('/')[1]['Content-Security-Policy']
         parts = dict(p.split(' ', 1) for p in csp.split('; '))
-        self.assertEqual(parts['connect-src'], "'self' blob: https://discord.com https://savegarage.dev")
-        self.assertEqual(parts['img-src'], "'self' data: blob: https://savegarage.dev")
+        self.assertEqual(parts['connect-src'], "'self' blob:")
+        self.assertEqual(parts['img-src'], "'self' data: blob:")
+        self.assertNotIn('savegarage.dev', csp)
+        self.assertNotIn('discord.com', csp)
 
-    def test_renew_asks_again(self):
+    def test_renew_asks_nothing(self):
         request('/api/models3d')
         request('/api/models3d?renew=1')
-        self.assertEqual(len(self.asker.calls), 2)
+        self.assertEqual(self.asker.calls, [])
 
-    def test_without_a_grant_the_plain_address_and_why(self):
+    def test_without_a_token_stays_off(self):
         app.ASSET_GRANTS = G.Grants(token='', asker=self.asker)
         a = json.loads(request('/api/models3d')[2])['assets']
-        self.assertEqual((a['base'], a['gate']), (M.DEFAULT_ASSETS, {'state': 'no_token'}))
+        self.assertEqual(a['base'], '')
+        self.assertNotIn('gate', a)
         app.ASSET_GRANTS = G.Grants(token=TOKEN, asker=Asker(fail='refused'))
         a = json.loads(request('/api/models3d')[2])['assets']
-        self.assertEqual((a['base'], a['gate']), (M.DEFAULT_ASSETS, {'state': 'refused'}))
+        self.assertEqual(a['base'], '')
+        self.assertNotIn('gate', a)
+        self.assertEqual(self.asker.calls, [])
 
     def test_another_address_asks_nothing(self):
         app.CFG['models3d'] = {'assetsBase': 'http://127.0.0.1:8907/'}
@@ -287,11 +290,11 @@ class Index(unittest.TestCase):
         self.assertEqual(a['base'], '')
         self.assertEqual(self.asker.calls, [])
 
-    def test_index_takes_only_a_grant_that_looks_like_one(self):
-        for bad in ({'grant': '../../x'}, {'grant': 7}, {}, {'state': 'x' * 100}):
+    def test_index_ignores_any_grant(self):
+        for bad in ({'grant': '../../x'}, {'grant': 7}, {}, {'state': 'x' * 100},
+                    {'grant': relay_grant('k' * 64, CLOCK_NOW[0])[0], 'expires': CLOCK_NOW[0] + DAY, 'renewAt': CLOCK_NOW[0]}):
             a = M.index({}, bad)['assets']
-            self.assertEqual(a['base'], M.DEFAULT_ASSETS)
-            self.assertLessEqual(len(a['gate']['state']), 20)
+            self.assertEqual(a, {'base': '', 'default': ''})
         self.assertNotIn('gate', M.index({}, None)['assets'])
 
 

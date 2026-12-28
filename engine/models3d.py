@@ -31,7 +31,10 @@ from urllib.parse import urlsplit
 
 FEATURE = 'models3d'
 SETTING = 'models3d'                            # its entry in config.json, for testing only: {"assetsBase": str}
-DEFAULT_ASSETS = 'https://savegarage.dev/assets3d/'
+# SaveWave Editor fork: the upstream Save Garage hosted 3D models at savegarage.dev are disabled. A custom local or
+# self-hosted test address may still be set in config.json, but upstream Save Garage hosts are refused.
+DEFAULT_ASSETS = ''
+UPSTREAM_HOSTS = ('savegarage.dev',)
 ASSETS_BASE = re.compile(r'^(?:https://[a-z0-9.-]{1,253}(?::[0-9]{1,5})?|http://(?:127\.0\.0\.1|localhost):[0-9]{2,5})'
                          r'/(?:[A-Za-z0-9._~-]+/){0,8}$')
 
@@ -51,18 +54,27 @@ class Bad(ValueError):
     """A model file SaveWave Editor doesn't show."""
 
 
+def is_upstream(base):
+    """Whether an assets address points at an upstream Save Garage host, disabled in this fork."""
+    try:
+        host = (urlsplit(base).hostname or '').lower()
+    except ValueError:
+        return True
+    return any(host == h or host.endswith('.' + h) for h in UPSTREAM_HOSTS)
+
+
 def settings(cfg):
-    """{"assetsBase": the assets address}: DEFAULT_ASSETS unless config.json names another valid one; '' (off) when it
-    is "" or not a valid address."""
+    """{"assetsBase": the assets address}: '' by default (hosted models are off in this fork) unless config.json names
+    another valid, non-upstream address; '' when it is "" or not a valid address."""
     m = cfg.get(SETTING) if isinstance(cfg, dict) else None
     m = m if isinstance(m, dict) else {}
     base = m.get('assetsBase', DEFAULT_ASSETS)
-    return {'assetsBase': base if isinstance(base, str) and ASSETS_BASE.match(base) else ''}
+    return {'assetsBase': base if isinstance(base, str) and ASSETS_BASE.match(base) and not is_upstream(base) else ''}
 
 
 def clean_base(value):
     """An assets address as typed: '' (off) or an https:// address (http:// only for this computer, for testing) ending
-    in '/', with no query, fragment or user name. ValueError otherwise."""
+    in '/', with no query, fragment or user name. Upstream Save Garage hosts are refused. ValueError otherwise."""
     if value is None or value == '':
         return ''
     if not isinstance(value, str) or len(value) > 300:
@@ -72,12 +84,14 @@ def clean_base(value):
         v += '/'
     if not ASSETS_BASE.match(v):
         raise ValueError('assetsBase must be an https:// address ending in a folder, with no query')
+    if is_upstream(v):
+        raise ValueError('assetsBase must not be an upstream Save Garage host (disabled in this fork)')
     return v
 
 
 def origin_of(base):
-    """'https://host[:port]' of a valid assets address, for the page's Content-Security-Policy; '' when off."""
-    if not base or not ASSETS_BASE.match(base):
+    """'https://host[:port]' of a valid assets address, for the page's Content-Security-Policy; '' when off or upstream."""
+    if not base or not ASSETS_BASE.match(base) or is_upstream(base):
         return ''
     u = urlsplit(base)
     return '%s://%s' % (u.scheme, u.netloc)
@@ -95,8 +109,8 @@ NPC = 'npc/index.json'
 
 
 def needs_grant(cfg):
-    """Whether the page reads the models from savegarage.dev (the default address), which wants a grant (1.57.0)."""
-    return settings(cfg)['assetsBase'] == DEFAULT_ASSETS
+    """SaveWave Editor fork: upstream hosted 3D models and their grant are disabled."""
+    return False
 
 
 GRANT_RE = re.compile(r'[0-9]{10}\.[A-Za-z0-9_-]{22}\Z')
@@ -106,31 +120,16 @@ LOCAL_BASE = re.compile(r'^http://[A-Za-z0-9.-]{1,253}(?::[0-9]{2,5})?/assets3d-
 
 
 def index(cfg, grant=None, local_base=None):
-    """GET /api/models3d: where the Save Garage 3D models are ('' when off), and (when on) where each character's
-    wardrobe manifest is under that address. grant (assetgrant.Grants.get, for the default address only): with one,
-    the address is under it and 'gate' is {'state': 'ok', 'expires', 'renewAt'} (the page asks again after renewAt);
-    without, the plain address and 'gate' {'state': why}. None: no grant asked (another address, or the grant off).
-    local_base (GitHub #606, config.json "models3d": {"cache": true}): this server's /assets3d-local/ address, used in
-    place of the grant's only when there is a valid grant; 'cache' then says so."""
+    """GET /api/models3d: where the 3D models are ('' when off), and (when on) where each character's wardrobe manifest
+    is under that address. Upstream hosted models and their grant are disabled in this fork: grant and local_base are
+    ignored, and only a custom non-upstream config.json address (for testing) is returned."""
     base = settings(cfg)['assetsBase']
     assets = {'base': base, 'default': DEFAULT_ASSETS}
-    if base == DEFAULT_ASSETS and isinstance(grant, dict):
-        g = grant.get('grant')
-        if isinstance(g, str) and GRANT_RE.match(g):
-            assets['base'] = base = '%sg/%s/' % (DEFAULT_ASSETS, g)
-            assets['gate'] = {'state': 'ok', 'expires': int(grant.get('expires') or 0),
-                              'renewAt': int(grant.get('renewAt') or 0)}
-        else:
-            assets['gate'] = {'state': str(grant.get('state') or 'unavailable')[:20]}
-    if local_base and assets.get('gate', {}).get('state') == 'ok' and LOCAL_BASE.match(local_base):
-        # GitHub #606: only under a valid grant, the same files read through this server and kept on this computer
-        assets['base'] = base = local_base
-        assets['cache'] = True
     if base:
         assets['wardrobe'] = dict(WARDROBE)
         assets['npc'] = NPC
     return {'feature': FEATURE, 'assets': assets,
-            'source': 'Save Garage 3D models, exported from the game files, hosted at savegarage.dev'}
+            'source': 'Save Garage 3D models, exported from the game files. Hosted models are off in this fork.'}
 
 
 def check_glb(data, meshopt=True):
@@ -185,11 +184,12 @@ def page_csp(html, cfg):
     import hashlib
     hashes = ["'sha256-%s'" % base64.b64encode(hashlib.sha256(m.group(1)).digest()).decode()
               for m in IMPORTMAP.finditer(html)]
-    connect, img = ["'self'", 'blob:', 'https://discord.com'], ["'self'", 'data:', 'blob:']
+    # SaveWave Editor fork: no upstream Save Garage or Discord origins in the page policy.
+    connect, img = ["'self'", 'blob:'], ["'self'", 'data:', 'blob:']
     o = origin_of(settings(cfg)['assetsBase'])
     if o:
         connect.append(o)
-        img.append(o)                           # the catalogue's garment pictures, hosted with the models
+        img.append(o)                           # a custom non-upstream test address only
     return '; '.join([
         "default-src 'self'", 'script-src ' + ' '.join(["'self'"] + hashes),
         "style-src 'self' 'unsafe-inline'", 'img-src ' + ' '.join(img), "font-src 'self'",

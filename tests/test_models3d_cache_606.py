@@ -107,20 +107,16 @@ class Cache(unittest.TestCase):
 
 
 class Index(unittest.TestCase):
-    def test_only_under_a_valid_grant(self):
+    def test_upstream_cache_is_disabled_in_this_fork(self):
         local = 'http://localhost:7283/assets3d-local/'
         ok = {'grant': GRANT, 'expires': 1800172800, 'renewAt': 1800086400}
-        a = M.index({}, ok, local)['assets']
-        self.assertEqual((a['base'], a.get('cache')), (local, True))
-        self.assertEqual(a['gate']['state'], 'ok')
-        for grant in ({'state': 'no_token'}, {'state': 'refused'}, None, {'grant': '../x'}):
+        for grant in (ok, {'state': 'no_token'}, {'state': 'refused'}, None, {'grant': '../x'}):
             a = M.index({}, grant, local)['assets']
-            self.assertNotEqual(a['base'], local, grant)
-            self.assertNotIn('cache', a)
+            self.assertEqual(a, {'base': '', 'default': ''}, grant)
         a = M.index({'models3d': {'assetsBase': 'http://127.0.0.1:8907/'}}, None, local)['assets']
-        self.assertEqual(a['base'], 'http://127.0.0.1:8907/')                 # another address: as it is
+        self.assertEqual(a['base'], 'http://127.0.0.1:8907/')                 # custom local address: as it is
         for bad in ('https://evil.example/assets3d-local/', 'http://localhost/elsewhere/', 'javascript:x'):
-            self.assertEqual(M.index({}, ok, bad)['assets']['base'], 'https://savegarage.dev/assets3d/g/%s/' % GRANT)
+            self.assertEqual(M.index({}, ok, bad)['assets']['base'], '')
 
 
 class Server(unittest.TestCase):
@@ -156,44 +152,24 @@ class Server(unittest.TestCase):
     def test_off_nothing_changes(self):
         app.CFG.pop('models3d', None)
         a = json.loads(request('/api/models3d')[2])['assets']
-        self.assertEqual(a['base'], 'https://savegarage.dev/assets3d/g/%s/' % GRANT)
-        self.assertNotIn('cache', a)
+        self.assertEqual(a, {'base': '', 'default': ''})
         self.assertEqual(request('/assets3d-local/manifest.json')[0], 404)
         self.assertEqual(self.fetched, [])
 
-    def test_on_the_page_reads_this_server(self):
+    def test_no_upstream_fetch_even_with_cache_on_and_a_grant(self):
         app.CFG['models3d'] = {'cache': True}
         a = json.loads(request('/api/models3d', host='localhost:7283')[2])['assets']
-        self.assertEqual(a['base'], 'http://localhost:%d/assets3d-local/' % app.PORT)
-        self.assertTrue(a['cache'])
-        status, headers, body = request('/assets3d-local/chars/jason.glb')
-        self.assertEqual((status, headers['Content-Type'], body), (200, 'model/gltf-binary', b'glTF-model'))
-        self.assertEqual(self.fetched, ['https://savegarage.dev/assets3d/g/%s/chars/jason.glb' % GRANT])
-        self.assertEqual(request('/assets3d-local/chars/jason.glb')[0], 200)
-        self.assertEqual(len(self.fetched), 1)                             # from disk the second time
-        self.assertTrue((app.DATA / 'assets3d-cache' / 'chars' / 'jason.glb').is_file())
-        self.assertEqual(request('/assets3d-local/..%2F..%2Fconfig.json')[0], 404)
-
-    def test_without_a_grant_nothing_is_served(self):
-        app.CFG['models3d'] = {'cache': True}
-        request('/assets3d-local/chars/jason.glb')                        # kept while there was a grant
-        self.fetched.clear()
-
-        def refused(token, version):
-            raise G.GrantError('refused')
-        app.ASSET_GRANTS = G.Grants(version=app.VERSION, token=TOKEN, asker=refused, clock=lambda: NOW)
-        a = json.loads(request('/api/models3d')[2])['assets']
-        self.assertEqual((a['base'], a['gate']), (M.DEFAULT_ASSETS, {'state': 'refused'}))
-        self.assertNotIn('cache', a)
-        self.assertEqual(request('/assets3d-local/chars/jason.glb')[0], 404)   # not even the copy on disk
-        app.ASSET_GRANTS = G.Grants(token='', asker=refused)
+        self.assertEqual(a, {'base': '', 'default': ''})
         self.assertEqual(request('/assets3d-local/chars/jason.glb')[0], 404)
+        self.assertEqual(request('/assets3d-local/..%2F..%2Fconfig.json')[0], 404)
         self.assertEqual(self.fetched, [])
+        self.assertFalse((app.DATA / 'assets3d-cache' / 'chars' / 'jason.glb').exists())
 
-    def test_another_assets_address_is_never_cached(self):
+    def test_custom_local_address_is_never_cached(self):
         app.CFG['models3d'] = {'cache': True, 'assetsBase': 'http://127.0.0.1:8907/'}
         self.assertEqual(json.loads(request('/api/models3d')[2])['assets']['base'], 'http://127.0.0.1:8907/')
         self.assertEqual(request('/assets3d-local/manifest.json')[0], 404)
+        self.assertEqual(self.fetched, [])
 
 
 if __name__ == '__main__':

@@ -62,7 +62,9 @@ elif os.name == 'nt':
 else:
     GT_DIR = Path(os.environ.get('XDG_CONFIG_HOME') or Path.home() / '.config') / 'garlic-transfer'
 VERSION = '1.69.1'
-# the 3D models' grant (engine/assetgrant.py, 1.57.0): asked of savegarage.dev's relay when the page first wants them
+# SaveWave Editor is a fork of Save Garage. Upstream Save Garage services and hosted paths (savegarage.dev and
+# pool.savegarage.dev: backup relay, waiting line, pool, hosted web editor and hosted 3D models) are disabled.
+# the 3D models' grant (engine/assetgrant.py, 1.57.0): never asked in this fork (models3d.needs_grant is False).
 ASSET_GRANTS = assetgrant.Grants(version=VERSION)
 # The ports the PS5's Data Transfer is offered when it pairs and when a save is sent back: TCP 1004 (control), TCP 1005
 # (data) and UDP 1006 (its search), unless SAVEGARAGE_DT_PORT, SAVEGARAGE_DT_DATA_PORT and SAVEGARAGE_DT_DISCOVERY_PORT
@@ -131,7 +133,7 @@ CLOSED_PAGE = ('<!doctype html><meta charset="utf-8"><meta name="color-scheme" c
 # existing /api/local-open (open_decrypted, localEdit), the edit path is /api/patch, and the edited decrypted save goes
 # back out through the new GET /api/webedit/download. Multi-user isolation is a DEPLOY concern (one ephemeral instance
 # per session; see the build-plan note), not done here: this is the single-instance proof. Default (unset) is unchanged.
-WEBEDIT = os.environ.get('SAVEGARAGE_WEBEDIT') == '1'
+WEBEDIT = False                 # SaveWave Editor fork: no hosted web editor (SAVEGARAGE_WEBEDIT is ignored)
 # In web-edit mode the engine is an upload, edit, download editor for an already-decrypted save, for a hosted public
 # deployment. The gate is an ALLOWLIST (webedit-168b): only the upload, the save-reading and edit endpoints, and the
 # edited-save download are reachable; EVERYTHING else under /api/ is refused with web_edit_disabled. That refuses, by
@@ -410,8 +412,8 @@ def _own_worker():
     w = CFG.get('worker') if isinstance(CFG, dict) else None
     if isinstance(w, dict) and w.get('host'):
         try:
-            import localworker, relayworker
-            keys = _codec_keys() if relayworker.load_token() else None      # the codec only in official builds
+            import localworker
+            keys = _codec_keys()        # the user's own worker may do the save crypto when the key file is here
             return (localworker.LocalWorker(w['host'], w.get('keyPort', localworker.KEY_PORT),
                                             w.get('jobPort', localworker.JOB_PORT), keys=keys), localworker.use_of(w))
         except Exception:
@@ -420,14 +422,8 @@ def _own_worker():
 
 
 def _relay_keys():
-    """Save Garage's own key relay at savegarage.dev when this is an official build (it carries a signing token; a
-    source build or fork has none and gets None). Keys only: nothing of a save ever goes to it."""
-    try:
-        import relayworker
-        r = relayworker.RelayWorker(version=VERSION)
-        return r if r.available() else None
-    except Exception:
-        return None
+    """SaveWave Editor fork: the upstream Save Garage key relay at savegarage.dev is disabled."""
+    return None
 
 
 def _failover_backend(own=None, use=None):
@@ -447,26 +443,13 @@ def _failover_backend(own=None, use=None):
 
 
 def _backup_service(use=None):
-    """Save Garage's backup service for the save crypto (relayworker.RelayCrypto, savegarage.dev's relay running the job
-    on the maintainer's worker console): only in an official build (it carries the relay token), and only when the user
-    has no worker of their own in config.json, or asks theirs first ("use": "first"; the backup is then GarlicSaves'
-    fallback behind it). It needs a GarlicSaves sign-in and only runs while backup_on(). None otherwise."""
-    w = CFG.get('worker') if isinstance(CFG, dict) else None
-    if isinstance(w, dict) and w.get('host'):
-        import localworker
-        if (use or localworker.use_of(w)) != 'first':
-            return None
-    try:
-        import relayworker
-        b = relayworker.RelayCrypto(version=VERSION)
-        return b if b.available() else None
-    except Exception:
-        return None
+    """SaveWave Editor fork: the upstream Save Garage backup service at savegarage.dev is disabled."""
+    return None
 
 
 def backup_on():
-    """Whether the user lets the backup service step in (config.json "backupService", on unless set to false)."""
-    return CFG.get(BACKUP_SETTING, True) is not False
+    """SaveWave Editor fork: the upstream Save Garage backup service is disabled and always off."""
+    return False
 
 
 BACKUP_SETTING = 'backupService'                            # its entry in config.json: false switches the backup off
@@ -494,55 +477,31 @@ def _pool_cfg():
 
 
 def pool_keys_allowed():
-    """Whether the player opted the pool in for transfer keys (ppr_derive): the lighter consent, because a key request
-    is the 32-byte handshake only and carries no save, account ID or sign-in. Off by default."""
-    return _pool_cfg().get('keys') is True
+    """SaveWave Editor fork: the upstream Save Garage volunteer pool is disabled."""
+    return False
 
 
 def pool_crypt_allowed():
-    """Whether the player opted the pool in for the save crypto (decrypt, encrypt, resign): the explicit consent,
-    because the save and its PSN account ID are decrypted/encrypted on a volunteer's console, held in memory only. Off
-    by default, and never implied by the keys consent or the backup switch."""
-    return _pool_cfg().get('crypt') is True
+    """SaveWave Editor fork: the upstream Save Garage volunteer pool is disabled."""
+    return False
 
 
 def _token_provider():
-    """The per-install token provider (installtoken): the shared release token (relay.token) is its bootstrap
-    credential, and a per-install token, once enrolled, signs pool and relay requests instead (migration keeps old
-    builds and today's relay working). None when installtoken can't be loaded."""
-    try:
-        import relayworker, installtoken
-        return installtoken.TokenProvider(relayworker.load_token(), DATA)
-    except Exception:
-        return None
+    """SaveWave Editor fork: the upstream release-token provider is disabled."""
+    return None
 
 
 TOKEN_PROVIDER = _token_provider()
 
 
 def _pool_keys_service():
-    """PoolWorker for transfer keys through the pool, in an official build (it signs with the per-install token, or the
-    shared token until enrolled). None for a source build or fork (no token)."""
-    if TOKEN_PROVIDER is None or not TOKEN_PROVIDER.available():
-        return None
-    try:
-        import relayworker
-        p = relayworker.PoolWorker(version=VERSION, signer=TOKEN_PROVIDER.signer())
-        return p if p.available() else None
-    except Exception:
-        return None
+    """SaveWave Editor fork: the upstream Save Garage pool key service is disabled."""
+    return None
 
 
 def _pool_crypt_service():
-    """PoolCrypto for the save crypto through the pool, in an official build. None otherwise."""
-    if TOKEN_PROVIDER is None or not TOKEN_PROVIDER.available():
-        return None
-    try:
-        import relayworker
-        p = relayworker.PoolCrypto(version=VERSION, signer=TOKEN_PROVIDER.signer())
-        return p if p.available() else None
-    except Exception:
-        return None
+    """SaveWave Editor fork: the upstream Save Garage pool crypt service is disabled."""
+    return None
 
 
 POOL_KEYS = _pool_keys_service()
@@ -926,17 +885,13 @@ _use_backends(build_backends())
 
 
 def backup_state():
-    """state.backupService for the page (docs/API.md): whether this build has Save Garage's backup service (an official
-    build without a worker of the user's own, or with one asked first) and whether the user lets it step in."""
-    return {'available': BACKUP is not None, 'on': backup_on()}
+    """state.backupService for the page: the upstream backup service is not available in this fork."""
+    return {'available': False, 'on': False}
 
 
 def pool_state():
-    """state.pool for the page: whether this build can use the volunteer pool at all (an official build, so there is a
-    token to sign with) and the two separate consents, both off by default. keys routes transfer keys through a
-    community console (no save); crypt routes the save crypto through one (the save and its PSN account ID)."""
-    return {'available': (POOL_KEYS is not None or POOL_CRYPT is not None),
-            'keys': pool_keys_allowed(), 'crypt': pool_crypt_allowed()}
+    """state.pool for the page: the upstream volunteer pool is not available in this fork."""
+    return {'available': False, 'keys': False, 'crypt': False}
 
 
 def backend_reachable():
@@ -1201,23 +1156,18 @@ LINE_SETTING = 'saveLine'
 
 
 def line_on():
-    forced = saveline.env_setting()
-    return forced if forced is not None else CFG.get(LINE_SETTING) is True
+    """SaveWave Editor fork: the upstream Save Garage waiting line is disabled."""
+    return False
 
 
 def _line_signer():
-    """The shared release-token signer (every official build has it), or None for a source build or fork."""
-    if TOKEN_PROVIDER is None or not TOKEN_PROVIDER.available():
-        return None
-    import installtoken
-    return installtoken.Signer(TOKEN_PROVIDER.shared)
+    """SaveWave Editor fork: no upstream line signer is available."""
+    return None
 
 
 def _line_install_signer():
-    """The per-install signer, once this install has one; used only when the line says it verifies them."""
-    if TOKEN_PROVIDER is None or not TOKEN_PROVIDER.enrolled():
-        return None
-    return TOKEN_PROVIDER.signer()
+    """SaveWave Editor fork: no upstream per-install line signer is available."""
+    return None
 
 
 def _garlic_fine():
@@ -1248,10 +1198,8 @@ TURN = {'p': None, 'since': None}   # the transfer turn this job holds (line_res
 
 
 def line_state():
-    """state.saveLine for the page: {'on', 'available' (an official build), 'forced' (SAVEGARAGE_QUEUE set),
-    'needsQueueWait' (on, but waiting in GarlicSaves' queue is off, so nothing waits)}."""
-    return {'on': line_on(), 'available': _line_signer() is not None, 'forced': saveline.env_setting() is not None,
-            'needsQueueWait': line_on() and not G.holds()}
+    """state.saveLine for the page: the upstream Save Garage waiting line is disabled in this fork."""
+    return {'on': False, 'available': False, 'forced': False, 'needsQueueWait': False}
 
 
 def reach_out_after():
@@ -1280,14 +1228,10 @@ def set_reach_out(body):
 
 
 def set_line(body):
-    """POST /api/line/settings: {"on": true | false}."""
+    """POST /api/line/settings: the upstream line is disabled in this fork, so the setting is ignored."""
     on = body.get('on')
     if not isinstance(on, bool):
         raise ValueError('on must be true or false')
-    if on:
-        save_config(**{LINE_SETTING: True})
-    else:
-        save_config(remove=(LINE_SETTING,))     # off is the default: nothing to keep
     return line_state()
 
 
@@ -10874,6 +10818,8 @@ class H(BaseHTTPRequestHandler):
             if TOKEN and not path.startswith('/api/') and self._local_only(token=False):
                 return self._send(403, raw=CLOSED_PAGE, ctype='text/html; charset=utf-8')
             return self._send(403, {'error': 'forbidden'})
+        if not WEBEDIT and path.startswith('/api/webedit/'):
+            return self._send(403, {'error': 'web_edit_disabled'})
         if WEBEDIT and path == '/api/webedit/download':      # webedit-168: the edited decrypted save goes back out
             with LOCK:
                 if not STATE.get('localEdit') or not STATE.get('slots'):
@@ -11343,6 +11289,8 @@ class H(BaseHTTPRequestHandler):
     def _do_post(self):
         if not self._local_only():
             return self._send(403, {'error': 'forbidden'})
+        if not WEBEDIT and urlsplit(self.path).path.startswith('/api/webedit/'):
+            return self._send(403, {'error': 'web_edit_disabled'})
         if WEBEDIT and webedit_refused(urlsplit(self.path).path):      # webedit-168b: allowlist (deny-first), no console/network/crypto/host/filesystem
             return self._send(403, {'error': 'web_edit_disabled'})
         try:
@@ -11604,37 +11552,22 @@ class H(BaseHTTPRequestHandler):
                 return self._send(200, set_fresh_revision(body))
             if path == '/api/line/settings':           # the Save Garage line: {"on": true | false} (off by default)
                 return self._send(200, set_line(body))
-            if path == '/api/line/skip':               # "Don't wait": leave the line, something else does the job
-                LINE.skip.set()
+            if path == '/api/line/skip':               # the upstream line is disabled in this fork
                 return self._send(200, {'ok': True})
-            if path == '/api/backup/settings':         # {"on": false} keeps Save Garage's backup service from stepping in
+            if path == '/api/backup/settings':         # the upstream backup service is disabled in this fork
                 on = body.get('on')
                 if not isinstance(on, bool):
                     raise ValueError('on must be true or false')
-                if on:
-                    save_config(remove=(BACKUP_SETTING,))      # on is the default: nothing to keep
-                else:
-                    save_config(**{BACKUP_SETTING: False})
                 return self._send(200, backup_state())
             if path == '/api/worker/settings':         # the user's own jailbroken PS5 (GarlicTransfer helper), 1.56.0
                 return self._send(200, set_worker(body))
             if path == '/api/worker/test':             # Test connection: its two ports, nothing asked of either
                 return self._send(200, worker_test(body))
-            if path == '/api/pool/settings':           # {"keys": bool, "crypt": bool}: the two pool consents, off by default
+            if path == '/api/pool/settings':           # the upstream pool is disabled in this fork
                 keys, crypt = body.get('keys'), body.get('crypt')
                 for v in (keys, crypt):
                     if v is not None and not isinstance(v, bool):
                         raise ValueError('keys and crypt must be true or false')
-                cur = dict(_pool_cfg())
-                if keys is not None:
-                    cur['keys'] = keys
-                if crypt is not None:
-                    cur['crypt'] = crypt
-                cur = {k: v for k, v in cur.items() if v is True}   # off is the default: keep only what is on
-                if cur:
-                    save_config(**{POOL_SETTING: cur})
-                else:
-                    save_config(remove=(POOL_SETTING,))
                 return self._send(200, pool_state())
             if path == '/api/update/check':            # check GitHub for a new version now
                 UPDATER.check_now()

@@ -226,12 +226,12 @@ class Settings(AppCase):
         self.assertIsNone(r.first)
         post(app, '/api/worker/settings', {'on': True, 'host': '192.168.1.50'})
         self.assertIs(r.first, app.OWN)
-        self.assertIsInstance(r.local, relayworker.RelayWorker)   # the relay behind GarlicSaves ("first")
+        self.assertIsNone(r.local)                               # upstream relay disabled in this fork ("first")
         post(app, '/api/worker/settings', {'on': True, 'host': '192.168.1.50', 'use': 'busy'})
         self.assertIs(r.local, app.OWN)                          # the worker in the relay's place ("busy")
         post(app, '/api/worker/settings', {'on': False})
         self.assertIsNone(r.first)
-        self.assertIsInstance(r.local, relayworker.RelayWorker)
+        self.assertIsNone(r.local)                               # no upstream relay behind GarlicSaves
 
 
 class Order(AppCase):
@@ -239,19 +239,16 @@ class Order(AppCase):
     With "busy" the worker takes the relay's place, as before 1.56.0; with none, nothing changes."""
 
     @patch.object(app, 'VELOCITY_CRYPT', None)       # the byte-for-byte #200 shape: Velocity folds a chain in (below)
-    def test_no_worker_builds_what_it_did_before(self):
+    def test_no_worker_uses_garlicsaves_alone_in_this_fork(self):
         self.official()
         b = app.build_backends()
         self.assertIsNone(b['own'])
-        self.assertIsInstance(b['local'], relayworker.RelayWorker)
-        self.assertIsInstance(b['backup'], relayworker.RelayCrypto)
+        self.assertIsNone(b['local'])
+        self.assertIsNone(b['backup'])
         self.assertIsNone(b['crypto'])
-        w = b['W']
-        self.assertTrue(isinstance(w, garlic.FailoverGarlic) and w.primary is app.G and w.fallback is b['backup'])
-        self.assertIsNone(w.first)
-        self.assertIs(w.allowed, app.backup_on)
-        self.assertIs(w.notify, app.crypto_failover)
-        with patch.object(relayworker, 'load_token', return_value=None):      # a source build: GarlicSaves alone
+        self.assertIs(b['W'], app.G)
+        self.assertEqual(app.backup_state(), {'available': False, 'on': False})
+        with patch.object(relayworker, 'load_token', return_value=None):      # no token either: same
             b = app.build_backends()
         self.assertEqual((b['local'], b['backup'], b['W']), (None, None, app.G))
 
@@ -260,15 +257,14 @@ class Order(AppCase):
         self.use({'mode': 'local', 'host': '192.168.1.50', 'use': 'first'})
         self.assertIs(app.W.primary, app.OWN)
         side = app.W.fallback
-        # behind GarlicSaves: the Velocity failover (velocityfail-165) then the maintainer backup, folded into one
-        # poolrouting.CryptChain, so the backup is the chain's last member (not the bare fallback it was before Velocity)
+        # behind GarlicSaves: the Velocity failover only; the upstream relay and backup are disabled in this fork
         self.assertTrue(isinstance(side, garlic.FailoverGarlic) and side.primary is app.G)
         self.assertIsInstance(side.fallback, poolrouting.CryptChain)
-        self.assertIs(side.fallback.members[-1].service, app.BACKUP)
-        self.assertIsInstance(app.BACKUP, relayworker.RelayCrypto)
-        self.assertIsInstance(app.LOCAL_WORKER, relayworker.RelayWorker)
+        self.assertIsNone(app.BACKUP)
+        self.assertIsNone(app.LOCAL_WORKER)
+        self.assertNotIn(app.BACKUP, [m.service for m in side.fallback.members])
         self.assertTrue(app.own_first_now())
-        self.assertEqual(app.backup_state(), {'available': True, 'on': True})
+        self.assertEqual(app.backup_state(), {'available': False, 'on': False})
 
     def test_only_when_garlicsaves_is_busy(self):
         self.official()
@@ -566,7 +562,8 @@ class KeyService(AppCase):
             self.assertEqual(app.key_service_check(), {'ready': False, 'why': 'busy', 'seconds': None, 'worker': False})
             self.assertEqual(app.key_service_state()['why'], 'busy')     # its answer is remembered for a while
         with patch.object(app, 'backup_on', return_value=True), patch.object(app.G, 'key', 'k' * 32):
-            self.assertTrue(app.key_service_check()['ready'])          # the relay behind GarlicSaves gives keys
+            self.assertEqual(app.key_service_check(), {'ready': False, 'why': 'busy', 'seconds': None, 'worker': False})
+            # the upstream relay is disabled in this fork, even if backup_on is patched
         with patch.object(app.G, 'key', None):
             self.assertEqual(app.key_service_check(), {'ready': False, 'why': 'worker', 'seconds': None, 'worker': False})
 

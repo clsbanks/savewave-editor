@@ -137,7 +137,7 @@ class PriorityGuard(unittest.TestCase):
         velo = Recorder(VSVC)
         backup = Recorder("Save Garage's backup service")
         chain = poolrouting.CryptChain(
-            [poolrouting.Member(velo, app.velocity_allowed), poolrouting.Member(backup, app.backup_on)],
+            [poolrouting.Member(velo, app.velocity_allowed), poolrouting.Member(backup, lambda: True)],
             default_service='x')
         with patch.object(app, 'account_priority', lambda: True):
             chain.encrypt('ws.zip', '0123456789abcdef', 'out')

@@ -87,14 +87,16 @@ def request(method, path, body=None):
 class Addresses(unittest.TestCase):
     def test_assets_address(self):
         self.assertEqual(M.clean_base(''), '')
-        self.assertEqual(M.clean_base('https://savegarage.dev/web3d'), 'https://savegarage.dev/web3d/')
         self.assertEqual(M.clean_base('http://127.0.0.1:8907/web3d/'), 'http://127.0.0.1:8907/web3d/')
-        for bad in ('http://savegarage.dev/web3d/', 'https://u:p@savegarage.dev/', 'https://savegarage.dev/?x=1',
-                    'https://savegarage.dev/#a', 'javascript:alert(1)', 'https://savegarage.dev/a b/', 'ftp://x/', 7):
+        self.assertEqual(M.clean_base('https://example.org/web3d'), 'https://example.org/web3d/')
+        for bad in ('https://savegarage.dev/web3d/', 'http://savegarage.dev/web3d/', 'https://pool.savegarage.dev/web3d/',
+                    'https://u:p@example.org/', 'https://example.org/?x=1', 'https://example.org/#a',
+                    'javascript:alert(1)', 'https://example.org/a b/', 'ftp://x/', 7):
             with self.assertRaises(ValueError):
                 M.clean_base(bad)
         self.assertEqual(M.settings({'models3d': {'assetsBase': 'http://evil/'}})['assetsBase'], '')
-        self.assertEqual(M.settings({})['assetsBase'], 'https://savegarage.dev/assets3d/')
+        self.assertEqual(M.settings({})['assetsBase'], '')
+        self.assertEqual(M.settings({'models3d': {'assetsBase': 'https://savegarage.dev/assets3d/'}})['assetsBase'], '')
         self.assertEqual(M.settings({'models3d': {'assetsBase': ''}})['assetsBase'], '')
 
 
@@ -164,9 +166,8 @@ class Endpoints(unittest.TestCase):
         status, headers, body = request('GET', '/api/models3d')
         j = json.loads(body)
         self.assertEqual(status, 200)
-        self.assertEqual(j['assets'], {'base': M.DEFAULT_ASSETS, 'default': 'https://savegarage.dev/assets3d/',
-                                       'wardrobe': {'lucia': 'wardrobe/lucia.json', 'jason': 'wardrobe/jason.json'},
-                                       'npc': 'npc/index.json'})                 # 1.61.0: the NPC models' index
+        self.assertEqual(j['assets'], {'base': '', 'default': ''})             # hosted models are off in this fork
+        self.assertEqual(M.DEFAULT_ASSETS, '')
         self.assertNotIn('six', j)
         app.CFG['models3d'] = {'assetsBase': 'http://127.0.0.1:8907/'}      # config.json only, for testing
         self.assertEqual(json.loads(request('GET', '/api/models3d')[2])['assets']['base'], 'http://127.0.0.1:8907/')
@@ -192,17 +193,23 @@ class Endpoints(unittest.TestCase):
         digest = base64.b64encode(hashlib.sha256(m.group(1)).digest()).decode()
         parts = dict(p.split(' ', 1) for p in csp.split('; '))
         self.assertEqual(parts['script-src'], "'self' 'sha256-%s'" % digest)
-        self.assertEqual(parts['connect-src'], "'self' blob: https://discord.com https://savegarage.dev")   # the default assets
-        self.assertEqual(parts['img-src'], "'self' data: blob: https://savegarage.dev")  # their garment pictures
+        self.assertEqual(parts['connect-src'], "'self' blob:")         # no upstream or Discord origins in this fork
+        self.assertEqual(parts['img-src'], "'self' data: blob:")
+        self.assertNotIn('savegarage.dev', csp)
+        self.assertNotIn('discord.com', csp)
         self.assertEqual(parts['form-action'], "'none'")       # no form is submitted (test_no_form_is_submitted)
         self.assertNotIn('six.mics.dev', csp)
         app.CFG['models3d'] = {'assetsBase': ''}
         csp = request('GET', '/')[1]['Content-Security-Policy']
-        self.assertEqual(dict(p.split(' ', 1) for p in csp.split('; '))['connect-src'], "'self' blob: https://discord.com")
+        self.assertEqual(dict(p.split(' ', 1) for p in csp.split('; '))['connect-src'], "'self' blob:")
         self.assertNotIn('unsafe-eval', csp)
         app.CFG['models3d'] = {'assetsBase': 'https://savegarage.dev/web3d/'}
         csp = request('GET', '/')[1]['Content-Security-Policy']
-        self.assertEqual(dict(p.split(' ', 1) for p in csp.split('; '))['connect-src'], "'self' blob: https://discord.com https://savegarage.dev")
+        self.assertEqual(dict(p.split(' ', 1) for p in csp.split('; '))['connect-src'], "'self' blob:")
+        self.assertNotIn('savegarage.dev', csp)
+        app.CFG['models3d'] = {'assetsBase': 'http://127.0.0.1:8907/'}
+        csp = request('GET', '/')[1]['Content-Security-Policy']
+        self.assertEqual(dict(p.split(' ', 1) for p in csp.split('; '))['connect-src'], "'self' blob: http://127.0.0.1:8907")
         self.assertEqual(request('GET', '/app.js')[1].get('Content-Security-Policy'), None)
 
     def test_no_form_is_submitted(self):

@@ -27,9 +27,7 @@ copy_app() {   # copy the app source into $1, without caches
   for f in "${APP_FILES[@]}"; do cp -R "$ROOT/$f" "$1/"; done
   find "$1" -name __pycache__ -prune -exec rm -rf {} +
   rm -rf "$1/ui/mm-hq"   # high-quality car files imported on this PC (engine/mmhq.py): never in a package
-  # official builds carry the key-relay token so the savegarage.dev failover accepts them; a source build or fork has no
-  # token file and ships none, so engine/relayworker.py stays off for it. The token itself is never in the source tree.
-  [ -f "$HOME/.config/savegarage-relay/token.hex" ] && cp "$HOME/.config/savegarage-relay/token.hex" "$1/relay.token" || true
+  # SaveWave Editor fork: no upstream Save Garage relay token is copied into a package.
 }
 
 zip_dir() {    # zip_dir <parent> <folder> <archive>; keeps the executable bit of launchers and binaries
@@ -70,8 +68,6 @@ if rest:
         with open(rt, 'rb') as f:
             b['runtime'] = hashlib.sha256(f.read()).hexdigest()
     b['files'] = os.environ['APP_LIST'].split()
-    if os.path.isfile(os.path.join(os.path.dirname(path) or '.', 'relay.token')) and 'relay.token' not in b['files']:
-        b['files'].append('relay.token')
     b['top'] = top
 else:
     b['files'] = sorted(set(os.listdir(os.path.dirname(path) or '.')) | {'build.json'})
@@ -234,9 +230,6 @@ The PS5 protocol uses ports 1004 to 1006, which Linux keeps for root. Allow them
   sudo sysctl -w net.ipv4.ip_unprivileged_port_start=1004
 and set it back afterwards with ...=1024. Saves and backups are kept in ~/.local/share/SaveWaveEditor.
 TXT
-# the relay token, as copy_app does for Windows and macOS. A PyInstaller build's engine modules sit in _internal/, so
-# relayworker.load_token() looks one folder up from there: next to the SaveWaveEditor executable. build_json lists it.
-[ -f "$HOME/.config/savegarage-relay/token.hex" ] && cp "$HOME/.config/savegarage-relay/token.hex" build_out/dist/SaveWaveEditor/relay.token || true
 build_json build_out/dist/SaveWaveEditor/build.json linux
 tar -C build_out/dist -czf "$OUT/SaveWaveEditor-$VERSION-linux-x64.tar.gz" SaveWaveEditor
 

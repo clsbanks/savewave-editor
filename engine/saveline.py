@@ -34,7 +34,7 @@ from pathlib import Path
 
 import garlic
 
-URL = (os.environ.get('SAVEGARAGE_QUEUE_URL') or 'https://savegarage.dev/queue/v1').rstrip('/')
+URL = (os.environ.get('SAVEGARAGE_QUEUE_URL') or '').rstrip('/')   # SaveWave Editor fork: no upstream default
 ENV = 'SAVEGARAGE_QUEUE'
 CANON = b'sg-queue-v1\n'
 LANES = ('transfer', 'quick', 'normal', 'low')

@@ -458,29 +458,28 @@ class AppSetting(unittest.TestCase):
             p.stop()
         self.tmp.cleanup()
 
-    def test_only_an_official_build_without_a_worker_of_its_own_gets_it(self):
+    def test_backup_relay_is_disabled_in_this_fork(self):
         app = self.app
         with patch.dict(os.environ, {relayworker.RELAY_TOKEN_ENV: ''}), \
                 patch.object(relayworker, 'load_token', return_value=None):
-            self.assertIsNone(app._backup_service())                             # a source build or a fork: no token
+            self.assertIsNone(app._backup_service())
         with patch.object(relayworker, 'load_token', return_value=TOKEN):
-            b = app._backup_service()
-            self.assertIsInstance(b, relayworker.RelayCrypto)
+            self.assertIsNone(app._backup_service())                              # a token does not enable it in this fork
+            self.assertIsNone(app._relay_keys())
             app.CFG['worker'] = {'mode': 'local', 'host': '192.0.2.9'}
-            self.assertIsNone(app._backup_service())                             # the user's own worker comes first
+            self.assertIsNone(app._backup_service())
+        self.assertEqual(app.backup_state(), {'available': False, 'on': False})
 
-    def test_on_by_default_and_the_switch_is_saved(self):
+    def test_setting_is_ignored_and_backup_stays_off(self):
         app = self.app
-        self.assertTrue(app.backup_on())
-        status, body = post(app, '/api/backup/settings', {'on': False})
-        self.assertEqual(status, 200)
-        self.assertEqual(body['on'], False)
         self.assertFalse(app.backup_on())
-        self.assertIs(json.loads((self.data / 'config.json').read_text('utf-8'))['backupService'], False)
         status, body = post(app, '/api/backup/settings', {'on': True})
-        self.assertEqual((status, body['on']), (200, True))
-        self.assertNotIn('backupService', json.loads((self.data / 'config.json').read_text('utf-8')))
-        self.assertTrue(app.backup_on())
+        self.assertEqual((status, body), (200, {'available': False, 'on': False}))
+        self.assertFalse(app.backup_on())
+        self.assertFalse((self.data / 'config.json').exists())
+        status, body = post(app, '/api/backup/settings', {'on': False})
+        self.assertEqual((status, body), (200, {'available': False, 'on': False}))
+        self.assertFalse((self.data / 'config.json').exists())
         status, body = post(app, '/api/backup/settings', {'on': 'yes'})
         self.assertEqual((status, body.get('error')), (400, 'bad_request'))
 

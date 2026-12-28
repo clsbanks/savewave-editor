@@ -70,13 +70,7 @@ else
 fi
 mkdir -p "$OUT"
 python3 tools/assemble.py --shell build/shell --out "$OUT/SaveWave Editor" "${ARGS[@]}"
-# Official builds carry the key-relay token (savegarage.dev failover), like scripts/package_release.sh does for the
-# web zip (GitHub issue #60: the installer was missing it). A --zip build inherits it from the zip; a --source build
-# has none in the source tree, so copy it from the build host here. No token file -> none shipped, relayworker stays off.
-if [ ! -f "$OUT/SaveWave Editor/app/relay.token" ] && [ -f "$HOME/.config/savegarage-relay/token.hex" ]; then
-  cp "$HOME/.config/savegarage-relay/token.hex" "$OUT/SaveWave Editor/app/relay.token"
-  echo "== added relay.token to the app (savegarage.dev relay failover)"
-fi
+# SaveWave Editor fork: no upstream Save Garage relay token is copied into a build.
 
 VERSION=$(python3 -c "import json, sys; print(json.load(open(sys.argv[1]))['version'])" "$OUT/SaveWave Editor/app/build.json")
 OUTZIP="$OUT/SaveWaveEditor-$VERSION-windows-x64-desktop.zip"

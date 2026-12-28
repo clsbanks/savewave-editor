@@ -310,12 +310,15 @@ class Consent(unittest.TestCase):
         self.assertEqual(chain.decrypt('img', '/out'), 'pool.bin')
         self.assertEqual(pool.calls, 1)
 
-    def test_keys_consent_does_not_open_crypt(self):
-        # the two consents are independent: keys on, crypt off -> keys route to the pool, saves do not
+    def test_pool_is_disabled_in_this_fork(self):
         import app
-        with unittest.mock.patch.dict(app.CFG, {app.POOL_SETTING: {'keys': True}}, clear=False):
-            self.assertTrue(app.pool_keys_allowed())
+        with unittest.mock.patch.dict(app.CFG, {app.POOL_SETTING: {'keys': True, 'crypt': True}}, clear=False):
+            self.assertFalse(app.pool_keys_allowed())
             self.assertFalse(app.pool_crypt_allowed())
+            self.assertEqual(app.pool_state(), {'available': False, 'keys': False, 'crypt': False})
+        self.assertIsNone(app.POOL_KEYS)
+        self.assertIsNone(app.POOL_CRYPT)
+        self.assertIsNone(app.TOKEN_PROVIDER)
 
     def test_both_consents_off_by_default(self):
         import app
@@ -349,10 +352,10 @@ class DeleteStepGate(unittest.TestCase):
             c.__enter__()
         self.addCleanup(lambda: [c.__exit__(None, None, None) for c in reversed(self.ctx)])
 
-    def test_pool_keys_consent_alone_does_not_make_the_gate_ready(self):
+    def test_pool_is_disabled_and_does_not_make_the_gate_ready(self):
         app = self.app
-        self.assertTrue(app.pool_keys_allowed())            # consent is on
-        self.assertFalse(app.key_fallback_ready())          # yet the pool is not a ready key fallback on consent alone
+        self.assertFalse(app.pool_keys_allowed())           # the upstream pool is disabled in this fork
+        self.assertFalse(app.key_fallback_ready())          # and the pool is not a ready key fallback
         # GarlicSaves unreachable and nothing else can serve: the gate must NOT say ready, it reports unreachable
         with unittest.mock.patch.object(app.G, 'reachable', return_value=False):
             self.assertEqual(app.key_service_check(), {'ready': False, 'why': 'unreachable', 'seconds': None})
@@ -367,12 +370,11 @@ class DeleteStepGate(unittest.TestCase):
         self.health.keys(30.0, in_time=False)               # GarlicSaves' last key request: "no worker free"
         self.assertEqual(app.key_service_check()['why'], 'busy')
 
-    def test_the_maintainer_relay_still_makes_the_gate_ready(self):
-        # unchanged #200 behaviour: a non-own maintainer key relay with the backup switch on is a ready key fallback
+    def test_maintainer_relay_is_disabled(self):
         app = self.app
-        with unittest.mock.patch.object(app, 'LOCAL_WORKER', object()), \
-                unittest.mock.patch.object(app, 'key_backup_allowed', return_value=True):
-            self.assertTrue(app.key_fallback_ready())
+        relay = type('UpstreamRelay', (), {'SERVICE': 'the Save Garage relay'})()
+        with unittest.mock.patch.object(app, 'LOCAL_WORKER', relay):
+            self.assertFalse(app.key_fallback_ready())      # the upstream key relay is disabled in this fork
 
 
 class Routing(unittest.TestCase):
