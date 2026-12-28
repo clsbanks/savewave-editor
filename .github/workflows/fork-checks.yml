@@ -1,0 +1,102 @@
+# Runs UI syntax checks, the tests changed or directly affected by fork work,
+# and the fork guardrails on pushes and pull requests.
+name: Fork checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ui-syntax:
+    name: UI syntax
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4.4.0
+        with:
+          node-version: "24"
+
+      - name: Check UI JavaScript syntax
+        run: |
+          set -euo pipefail
+          count=0
+          while IFS= read -r -d '' file; do
+            node --check "$file"
+            count=$((count + 1))
+          done < <(find ui -type f \( -name '*.js' -o -name '*.mjs' \) -print0 | sort -z)
+          echo "Checked $count UI script files."
+
+  affected-tests:
+    name: Affected tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4.4.0
+        with:
+          node-version: "24"
+
+      - name: Run the fork-affected tests
+        run: |
+          set -euo pipefail
+          cd tests
+          python3 -m unittest -v \
+            test_assetgate_157 \
+            test_assetgate_reask_158 \
+            test_backup_service.AppSetting \
+            test_backupfront_161 \
+            test_customroles_164 \
+            test_desktop_assets_156 \
+            test_discordtab_162 \
+            test_garage_police_section.ThePolicy \
+            test_garlicacct_159 \
+            test_inhelp_156 \
+            test_keydis_161 \
+            test_models3d \
+            test_models3d_cache_606 \
+            test_own_ps5_156 \
+            test_poolclient \
+            test_problem_cards \
+            test_rd3_steps \
+            test_relayworker \
+            test_saveline.App \
+            test_supportvip_160 \
+            test_teleport \
+            test_velocityfail_165 \
+            test_webedit_168
+
+  fork-guardrails:
+    name: Fork guardrails
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Run fork guardrails
+        run: |
+          set -euo pipefail
+          python3 tests/test_fork_guardrails.py -v

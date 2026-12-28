@@ -3846,7 +3846,7 @@ div.help { display: grid; gap: var(--sg-space-6); align-items: start; }   /* the
    outside it close it), the tip choices, the quiet card on the Done screen and the footer link. Nothing here glows: the
    heart is flamingo text colour, the choices are secondary pills, and the only sunset fill is the question's one primary. */
 #support-pill .icon, .support-link .icon { color: var(--sg-text-accent); }
-/* VIP (1.60.0), beside the heart: a link to savegarage.dev/vip styled as a pill (and in the footer, as the Support link) */
+/* VIP (1.60.0), beside the heart: the old VIP pill (and in the footer, as the Support link) */
 a.mast-pill { text-decoration: none; }
 #download-pill .icon { color: var(--sg-sun-gold); }   /* the VIP role is gold */
 .foot .legal .support-link { display: inline-flex; align-items: center; gap: .3rem; margin-inline-start: .6rem; color: inherit; font-size: inherit; text-underline-offset: 2px; }
