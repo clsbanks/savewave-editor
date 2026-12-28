@@ -15,6 +15,7 @@ from it", the backup service was busy four times in a row and the job failed aft
 GarlicSaves is faked in Garlic._curl's place, its stats and the backup service by stand-ins; every wait is scaled down."""
 import json
 import math
+import os
 import re
 import subprocess
 import sys
@@ -76,7 +77,10 @@ class FreeQueue:
                 return self.answer, h, b'{"error": "free queue closed"}'
             return 201, H, json.dumps({'job_id': 'job1', 'status': 'queued'}).encode()
         if url.endswith('/result'):
-            with zipfile.ZipFile(args[args.index('-o') + 1], 'w') as z:
+            out = args[args.index('-o') + 1]
+            if cwd and not os.path.isabs(out):
+                out = os.path.join(cwd, out)
+            with zipfile.ZipFile(out, 'w') as z:
                 z.writestr('image', IMAGE)
             return 200, {}, b''
         return 200, H, json.dumps({'status': 'done'}).encode()

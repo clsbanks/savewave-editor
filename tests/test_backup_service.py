@@ -354,6 +354,9 @@ class EarlyTryAndABusyRelay(Base):
         self.heard = []
         self.w = garlic.FailoverGarlic(self.g, self.crypto(), allowed=lambda: True,
                                        notify=lambda op, phase, e: self.heard.append((op, phase)))
+        p = patch.object(relayworker.RelayCrypto, 'status_info', return_value=None)     # fake has no status endpoint
+        p.start()
+        self.addCleanup(p.stop)
         for name in ('EARLY_HOLD', 'HEDGE_AFTER', 'SEND_HEDGE', 'EARLY_AFTER', 'RUN_HEDGE', 'PRIMARY_DELAY', 'STATUS_EVERY'):
             setattr(self.w, name, getattr(garlic.FailoverGarlic, name) / K)
         self.w.TICK = 0.002
@@ -400,7 +403,7 @@ class EarlyTryAndABusyRelay(Base):
     def test_a_busy_relay_in_the_backup_first_window_sends_the_job_to_garlicsaves(self):
         self.g.set_queue_busy(True)
         FakeCrypt.script = [(503, b'busy', {'Retry-After': '5'})]
-        self.done_at = 30
+        self.done_at = 120                 # let the real localhost POST finish before GarlicSaves is done
         self.assertEqual(self.encrypt(), b'G' * 0x1000)
         self.assertEqual(len(FakeCrypt.seen), 1)
         self.g._submit.assert_called_once()
