@@ -3,12 +3,12 @@
 <plist version="1.0">
 <dict>
   <!-- CPython/ctypes and the pyobjc objc bridge use libffi trampolines, which hang under the hardened runtime on
-       x86_64 without this (proven on this project's earlier Swift build, board gta-main-16). arm64 does not need it,
-       but one entitlements file covers both slices of the universal2 app. -->
+       x86_64 without this (proven on this project's earlier Swift build, board gta-main-16). arm64 does not need it.
+       CI builds a native arm64 app; local universal2 builds carry both slices, and this one file covers them. -->
   <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
   <true/>
   <!-- The app bundles many .so (cryptography, psutil, pyobjc, pywebview backends); deep-signing covers them, but this
-       keeps library loading working across the universal2 slices under the hardened runtime. -->
+       keeps library loading working under the hardened runtime, including both slices of a local universal2 build. -->
   <key>com.apple.security.cs.disable-library-validation</key>
   <true/>
 </dict>

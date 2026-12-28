@@ -1,7 +1,9 @@
 #!/bin/bash
 # Builds build_out/dist/SaveWaveEditor.app (native WKWebView window via pywebview) and
 # build_out/dist/SaveWaveEditor-macos.zip on a Mac.
-# MACOS_TARGET_ARCH defaults to universal2 (Intel and Apple Silicon). To build for this Mac only, set it to `uname -m`.
+# MACOS_TARGET_ARCH defaults to universal2 (Intel and Apple Silicon) for local builds with a universal2 Python.
+# The GitHub CI workflows set it to `uname -m` because setup-python on macos-latest provides arm64-only Python, so CI
+# builds a native arm64 app, not universal2. To build for this Mac only, set it to `uname -m`.
 # Signing: set MACOS_SIGN_IDENTITY to your Developer ID Application identity and MACOS_NOTARY_KEYCHAIN_PROFILE to notarize
 # (MACOS_NOTARIZE=1); otherwise the app is ad-hoc signed for local and test builds. See CODE_SIGNING.md.
 set -euo pipefail
@@ -13,9 +15,10 @@ TARGET_ARCH="${MACOS_TARGET_ARCH:-universal2}"
 [ -x .venv/bin/python ] || "$PY" -m venv .venv
 .venv/bin/pip install -q -r requirements.txt pyinstaller
 
-# Universal2 (Intel and Apple Silicon): PyInstaller only makes a universal2 app when every bundled binary extension is
-# universal2. cryptography ships a universal2 wheel, but cffi and psutil ship per-arch wheels, so rebuild just those
-# two from source as universal2 (ARCHFLAGS makes clang emit both slices). The venv uses the system's universal2 Python.
+# Universal2 (Intel and Apple Silicon), for local builds with a universal2 Python (not the CI path): PyInstaller only
+# makes a universal2 app when every bundled binary extension is universal2. cryptography ships a universal2 wheel, but
+# cffi and psutil ship per-arch wheels, so rebuild just those two from source as universal2 (ARCHFLAGS makes clang emit
+# both slices). The venv uses the system's universal2 Python.
 if [ "$TARGET_ARCH" = universal2 ]; then
   CFFI_V=$(.venv/bin/pip show cffi 2>/dev/null | awk '/^Version/{print $2}')
   PSUTIL_V=$(.venv/bin/pip show psutil 2>/dev/null | awk '/^Version/{print $2}')
@@ -24,7 +27,7 @@ if [ "$TARGET_ARCH" = universal2 ]; then
 fi
 
 # The native window (engine/macwindow.py): pywebview on a WKWebView, so the packaged app opens in its own window
-# instead of the browser. pyobjc ships universal2 wheels, so these install as universal2 on the universal2 Python.
+# instead of the browser. pyobjc ships universal2 wheels, so they work for both universal2 and native arm64 builds.
 .venv/bin/pip install -q "pywebview==6.2.1" "pyobjc==11.1"
 
 .venv/bin/python -m PyInstaller "$ROOT/engine/main.py" --name SaveWaveEditor --windowed --onedir --noconfirm --clean \

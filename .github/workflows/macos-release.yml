@@ -1,7 +1,8 @@
 # Builds the macOS app and, when production signing is enabled, signs and notarizes it.
 #
-# build (macos-latest, always): builds the universal app, ad-hoc signs it for local/test use, verifies the ad-hoc
-#   signature, runs the signed update flow test, and uploads the ad-hoc app zip. This is NOT a release artifact.
+# build (macos-latest, always): builds the native arm64 app (macos-latest uses arm64-only Python, so this is not
+#   universal2), ad-hoc signs it for local/test use, verifies the ad-hoc signature, runs the signed update flow test,
+#   and uploads the ad-hoc app zip. This is NOT a release artifact.
 # sign  (macos-latest, gated): only when the repo variable MACOS_SIGNING_ENABLED == 'true'. Imports the Developer ID
 #   Application certificate and App Store Connect notary API key from repository secrets, signs with hardened runtime
 #   and timestamp, submits to Apple's notary service, staples and verifies the ticket, and uploads the final zip.
@@ -53,6 +54,7 @@ jobs:
       - name: Build and ad-hoc sign the app
         run: |
           set -euo pipefail
+          # macos-latest provides arm64-only Python, so build the native runner app (not universal2).
           export MACOS_TARGET_ARCH="$(uname -m)"
           bash scripts/build_macos.sh
           APP=build_out/dist/SaveWaveEditor.app

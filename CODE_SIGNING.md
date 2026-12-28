@@ -20,8 +20,9 @@ What is verified by the manual **Signing verification** workflow (`.github/workf
 - Windows: builds `SaveWave Editor.exe`, signs it with a temporary code-signing certificate through
   `scripts/sign_windows.ps1`, checks the Authenticode signature with `signtool verify /pa` and
   `Get-AuthenticodeSignature`, then runs the update flow test.
-- macOS: builds `SaveWaveEditor.app`, signs it ad-hoc through `scripts/sign_macos.sh`, checks `codesign --verify --deep
-  --strict`, checks the fork bundle identifier, then runs the update flow test.
+- macOS: builds the native arm64 `SaveWaveEditor.app` for the `macos-latest` runner (its setup-python provides
+  arm64-only Python, so this is not universal2), signs it ad-hoc through `scripts/sign_macos.sh`, checks `codesign
+  --verify --deep --strict`, checks the fork bundle identifier, then runs the update flow test.
 
 These checks use temporary or ad-hoc test certificates only. A test signature is not a trusted production signature.
 
@@ -55,9 +56,10 @@ To sign locally or with your own certificate, run `scripts/sign_windows.ps1 -Fil
 ## macOS production signing and notarization (gated)
 
 `.github/workflows/macos-release.yml` is the macOS release workflow (workflow dispatch only). Its build job compiles
-the universal `.app`, checks the ad-hoc signature, and uploads an ad-hoc test zip. Its `sign` job runs only when the
-repository variable `MACOS_SIGNING_ENABLED=true`, then signs with your Developer ID Application identity and notarizes
-with Apple.
+the native arm64 `.app` for the `macos-latest` runner: setup-python on that runner provides arm64-only Python, so the
+workflow sets `MACOS_TARGET_ARCH="$(uname -m)"` and does not build a universal2 app. It checks the ad-hoc signature and
+uploads an ad-hoc test zip. Its `sign` job runs only when the repository variable `MACOS_SIGNING_ENABLED=true`, then
+signs with your Developer ID Application identity and notarizes with Apple.
 
 Add these repository secrets:
 

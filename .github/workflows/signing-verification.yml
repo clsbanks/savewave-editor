@@ -84,6 +84,7 @@ jobs:
       - name: Build, ad-hoc sign and verify the macOS app
         run: |
           set -euo pipefail
+          # macos-latest provides arm64-only Python, so build the native runner app (not universal2).
           export MACOS_TARGET_ARCH="$(uname -m)"
           bash scripts/build_macos.sh
           APP=build_out/dist/SaveWaveEditor.app
