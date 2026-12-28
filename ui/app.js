@@ -32100,7 +32100,7 @@
   }
 
   // ---- a send-back's status after its keys and after a refusal (1.57.0, GitHub #295 and #290, lilhooka on a Mac with
-  // 1.56.0). The page kept saying "GarlicSaves' key service is slow or busy" while Show details said SaveWave Editor's backup
+  // 1.56.0). The page kept saying "GarlicSaves' key service is slow or busy" while Show details said Save Garage's backup
   // key service had answered in 1.2 s, and the PS5 then stopped at File 0 of 8 because a GTA VI save was still on it
   // (CE-120064-3); its card had gone again when the PS5 connected once more, so the player and support read it all as a
   // GarlicSaves outage. job.keyBusy marks any key line that isn't GarlicSaves' own answer in time (app.key_line), the

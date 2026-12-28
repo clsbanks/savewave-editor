@@ -1197,7 +1197,7 @@ class Derivation:
             if self.by_first:
                 return 'Key service: your PS5 answered in %.1f s (asked first)' % secs
             if self.local_name == 'the Save Garage relay':
-                return 'Key service: SaveWave Editor\'s backup key service answered in %.1f s (GarlicSaves was busy or unreachable)' % secs
+                return 'Key service: Save Garage\'s backup key service answered in %.1f s (GarlicSaves was busy or unreachable)' % secs
             if self.local_name and 'pool' in self.local_name:     # a volunteer console in the Save Garage pool
                 return 'Key service: a community console in the Save Garage pool answered in %.1f s (GarlicSaves was busy or unreachable)' % secs
             return 'Key service: your PS5 answered in %.1f s (GarlicSaves was busy)' % secs
