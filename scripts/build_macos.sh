@@ -52,8 +52,8 @@ plutil -replace NSHighResolutionCapable -bool true "$PLIST"
 plutil -replace NSLocalNetworkUsageDescription -string "Finds your PS5 and moves your save over your home network." "$PLIST"
 echo "=== app binary arch ==="; lipo -archs "$APP/Contents/MacOS/SaveWaveEditor"
 if [ "${MACOS_NOTARIZE:-0}" = 1 ]; then
-  scripts/sign_macos.sh "$APP" --notarize --zip build_out/dist/SaveWaveEditor-macos.zip
+  bash scripts/sign_macos.sh "$APP" --notarize --zip build_out/dist/SaveWaveEditor-macos.zip
 else
-  scripts/sign_macos.sh "$APP" --zip build_out/dist/SaveWaveEditor-macos.zip
+  bash scripts/sign_macos.sh "$APP" --zip build_out/dist/SaveWaveEditor-macos.zip
 fi
 echo "Built $APP"

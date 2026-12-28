@@ -135,7 +135,7 @@ jobs:
           ditto -xk unsigned/SaveWaveEditor-macos.zip build_out/dist
           APP=build_out/dist/SaveWaveEditor.app
           ZIP="build_out/dist/SaveWaveEditor-${{ needs.build.outputs.version }}-macos.zip"
-          scripts/sign_macos.sh "$APP" --identity "$MACOS_SIGN_IDENTITY" --notarize --zip "$ZIP"
+          bash scripts/sign_macos.sh "$APP" --identity "$MACOS_SIGN_IDENTITY" --notarize --zip "$ZIP"
           codesign --verify --deep --strict --verbose=2 "$APP"
           xcrun stapler validate "$APP"
           spctl --assess --type execute --verbose=4 "$APP"

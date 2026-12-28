@@ -19,7 +19,7 @@ VERSION=$(python3 -c "import json, sys; print(json.load(open(sys.argv[1]))['vers
 DMG="$OUT/dist/SaveWaveEditor-$VERSION-macos.dmg"
 
 echo "== Developer ID sign (hardened runtime, timestamp, entitlements) =="
-scripts/sign_macos.sh "$APP" --identity "$IDENT"
+bash scripts/sign_macos.sh "$APP" --identity "$IDENT"
 
 echo "== build dmg =="
 rm -f "$DMG"
