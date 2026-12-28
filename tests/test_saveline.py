@@ -471,11 +471,11 @@ class Research(unittest.TestCase):
         deletes = []
         gs = FakeGarlicSaves(checks=['queued'] * 100000)
 
-        def curl(args, timeout=320, key=True, data=None, stall=None, floor=1, stop=None):
+        def curl(args, timeout=320, key=True, data=None, stall=None, cwd=None, floor=1, stop=None):
             if args[:2] == ['-X', 'DELETE']:
                 deletes.append(args[2])
                 return 404, {}, b''
-            return gs(args, timeout, key, data, stall)
+            return gs(args, timeout=timeout, key=key, data=data, stall=stall, cwd=cwd)
         old = garlic.Garlic.cancel_supported
         garlic.Garlic.cancel_supported = True
         try:
@@ -498,11 +498,11 @@ class Research(unittest.TestCase):
         deletes = []
         gs = FakeGarlicSaves(checks=['queued'] * 30)
 
-        def curl(args, timeout=320, key=True, data=None, stall=None, floor=1, stop=None):
+        def curl(args, timeout=320, key=True, data=None, stall=None, cwd=None, floor=1, stop=None):
             if args[:2] == ['-X', 'DELETE']:
                 deletes.append(args[2])
                 return 204, {}, b''
-            return gs(args, timeout, key, data, stall)
+            return gs(args, timeout=timeout, key=key, data=data, stall=stall, cwd=cwd)
         old = garlic.Garlic.cancel_supported
         garlic.Garlic.cancel_supported = True
         try:
@@ -618,7 +618,7 @@ class FakeGarlicSaves:
         self.lock = threading.Lock()
         self.order = []
 
-    def __call__(self, args, timeout=320, key=True, data=None, stall=None, floor=1, stop=None):
+    def __call__(self, args, timeout=320, key=True, data=None, stall=None, cwd=None, floor=1, stop=None):
         url = next(a for a in reversed(args) if a.startswith('http'))
         h = {'content-type': 'application/json'}
         with self.lock:
@@ -631,7 +631,10 @@ class FakeGarlicSaves:
                 self.made += 1
                 return 201, h, json.dumps({'job_id': 'job%d' % self.made, 'status': 'queued'}).encode()
             if url.endswith('/result'):
-                with zipfile.ZipFile(args[args.index('-o') + 1], 'w') as z:
+                out = args[args.index('-o') + 1]
+                if cwd and not os.path.isabs(out):
+                    out = os.path.join(cwd, out)
+                with zipfile.ZipFile(out, 'w') as z:
                     z.writestr('image', IMAGE)
                 return 200, {}, b''
             plan = self.checks.pop(0) if self.checks else 'done'

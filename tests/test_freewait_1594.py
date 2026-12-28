@@ -286,7 +286,7 @@ class Wording(unittest.TestCase):
 
     def test_the_free_wait_lines(self):
         text = self.log_of(
-            ('decrypt', 'wait', garlic.FreeWait("GarlicSaves' free queue is closed (308 waiting) and SaveWave Editor's backup "
+            ('decrypt', 'wait', garlic.FreeWait("GarlicSaves' free queue is closed (308 waiting) and Save Garage's backup "
                                                 "service is busy too, so this decrypt keeps waiting")),
             ('decrypt', 'busy', relayworker.BackupUnavailable(503, 'busy')),
             ('decrypt', 'start', garlic.FreeWait("still waiting for GarlicSaves' free queue to reopen, 308 waiting in it")),
@@ -354,7 +354,7 @@ class Page(unittest.TestCase):
         src = (ROOT / 'ui' / 'app.js').read_text('utf-8')
         self.assertIn("c.wait && (c.wait.why === 'closed' || c.wait.why === 'limited')", src)
         self.assertIn('waitClosed:', src)
-        self.assertIn("Waiting for GarlicSaves’ free queue to reopen (closed now, ${n} waiting); SaveWave Editor’s backup "
+        self.assertIn("Waiting for GarlicSaves’ free queue to reopen (closed now, ${n} waiting); Save Garage’s backup "
                       "service is busy too, trying both", src)
 
     def test_every_new_text_in_14_languages_without_dashes_or_priority(self):

@@ -477,7 +477,7 @@ class Wording(unittest.TestCase):
                 v = d[k]
                 self.assertNotIn('—', v)
                 self.assertNotIn('–', v)
-                self.assertIn('SaveWave Editor', v)
+                self.assertIn('Save Garage' if k == self.NEW[0] else 'SaveWave Editor', v)
                 self.assertEqual(re.findall(r'\{\d+\}', k), re.findall(r'\{\d+\}', v), (p.name, k))
         for k in self.NEW:
             self.assertNotIn('—', k)
