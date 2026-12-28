@@ -28,3 +28,4 @@ jobs:
           python3 tests/test_prepare_release.py -v
           python3 tests/test_publish_release.py -v
           python3 tests/test_macos_release_signing.py -v
+          python3 tests/test_macos_release_signing_runtime.py -v
