@@ -3,8 +3,8 @@ message: "If you use SaveWave Editor or its findings about GTA VI saves in your 
 title: "SaveWave Editor"
 type: software
 authors:
-  - name: "NotHGM"
-    website: "https://github.com/NotHGM"
+  - name: "CLS Enterprises"
+    website: "https://github.com/clsbanks/savewave-editor"
 abstract: >-
   SaveWave Editor is a free, open-source editor for GTA VI story-mode saves on PS5. It needs no jailbreak: the save moves
   between the PS5 and a computer through the console's own Data Transfer feature, and is decrypted and re-encrypted
@@ -14,8 +14,8 @@ abstract: >-
 version: 1.69.1
 date-released: 2026-12-25
 license: GPL-3.0-only
-repository-code: "https://github.com/NotHGM/save-garage"
-url: "https://savegarage.dev"
+repository-code: "https://github.com/clsbanks/savewave-editor"
+url: "https://github.com/clsbanks/savewave-editor/releases"
 keywords:
   - "GTA VI"
   - "GTA 6"

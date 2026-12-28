@@ -2,7 +2,12 @@
 
 ## Reporting a problem
 
-Please don't open a public issue for a security problem. Report it privately, by email to george@hgmartist.net.
+Please don't open a public issue for a security problem. Report it privately to CLS Enterprises through GitHub's
+private vulnerability reporting for this repository:
+https://github.com/clsbanks/savewave-editor/security/advisories/new
+
+For other questions about the fork, use the repository at https://github.com/clsbanks/savewave-editor. Report
+security problems in SaveWave Editor to CLS Enterprises, not to the original Save Garage author.
 
 Say what you found, which version, and how to reproduce it. You'll get an answer, and a fix goes into the next release
 with credit if you want it.
