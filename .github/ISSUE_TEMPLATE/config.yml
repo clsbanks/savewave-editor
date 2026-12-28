@@ -1,11 +1,17 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Step-by-step guide and troubleshooting
-    url: https://savegarage.dev/guide#troubleshooting
-    about: Every step with pictures, and a fix for each error message the app shows. Most problems are answered here.
-  - name: Questions and answers
-    url: https://savegarage.dev/faq
-    about: What SaveWave Editor can and can't do, safety, backups and the PS5.
+  - name: Download SaveWave Editor
+    url: https://github.com/clsbanks/savewave-editor/releases
+    about: Get the latest SaveWave Editor packages and signed checksums. Download only from this fork's Releases page.
+  - name: Help and support the SaveWave Editor way
+    url: https://github.com/clsbanks/savewave-editor#help-and-support
+    about: Read the in-app Help page, then open an issue for help, bug reports or feature requests. Do not send SaveWave Editor problems to NotHGM or the Save Garage project.
+  - name: SaveWave Editor issue tracker
+    url: https://github.com/clsbanks/savewave-editor/issues
+    about: Search existing issues and open a bug report or feature request for SaveWave Editor.
   - name: Report a security or privacy problem privately
-    url: https://savegarage.dev/safety#report
-    about: Please don't post security problems publicly. The page has the email address to use.
+    url: https://github.com/clsbanks/savewave-editor/security/advisories/new
+    about: Please don't post security problems publicly. Use GitHub private vulnerability reporting for SaveWave Editor.
+  - name: Original Save Garage by NotHGM
+    url: https://github.com/NotHGM/save-garage
+    about: SaveWave Editor is a modified fork based on Save Garage. This is the original project's page; SaveWave Editor is not supported by NotHGM.

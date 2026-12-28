@@ -1,2 +1,6 @@
-# The "Sponsor" button on GitHub: tips go through savegarage.dev/support (Stripe). Tips unlock nothing.
-custom: ["https://savegarage.dev/support"]
+# SaveWave Editor has no sponsorship or tip page. The "Sponsor" button points to the fork's
+# downloads and issue tracker. SaveWave Editor is maintained by CLS Enterprises.
+# Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)
+custom:
+  - https://github.com/clsbanks/savewave-editor/releases
+  - https://github.com/clsbanks/savewave-editor/issues/new/choose

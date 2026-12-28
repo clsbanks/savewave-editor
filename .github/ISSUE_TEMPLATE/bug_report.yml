@@ -5,7 +5,15 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to report this. Please check the [troubleshooting guide](https://savegarage.dev/guide#troubleshooting) first: it covers every error message the app shows.
+        Thanks for taking the time to report this. Please read the in-app **Help** page first, then check the [SaveWave Editor help and support page](https://github.com/clsbanks/savewave-editor#help-and-support) and [existing issues](https://github.com/clsbanks/savewave-editor/issues).
+
+        Download SaveWave Editor only from the [fork Releases page](https://github.com/clsbanks/savewave-editor/releases).
+
+        SaveWave Editor is a modified version of Save Garage. It is not the official Save Garage.
+
+        Based on Save Garage by NotHGM (https://github.com/NotHGM/save-garage)
+
+        NotHGM does not make, check or support SaveWave Editor. Do not send SaveWave Editor problems to the Save Garage project.
 
         **Never attach a save file or a backup.** A GTA VI save contains your PlayStation account ID. If a save is needed, we'll ask for it privately.
 
