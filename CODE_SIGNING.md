@@ -4,9 +4,82 @@ SaveWave Editor is a modified fork of Save Garage by NotHGM, maintained by CLS E
 
 ## Status
 
-SaveWave Editor builds are not Authenticode signed, so Windows SmartScreen may warn the first time you run the
-installer or app. The upstream Save Garage SignPath workflow in `.github/workflows/windows-release.yml` is kept from
-upstream and is not used by this fork.
+The signing code and test verification are in place. Production trusted signatures are NOT enabled yet: this
+repository has no SignPath project/token for Windows and no Apple Developer ID certificate or notary credentials for
+macOS. Until those credentials are added, published Windows builds are not Authenticode signed (SmartScreen may warn)
+and published macOS packages are not Developer ID signed or notarized (Gatekeeper may warn).
+
+What is verified on every push and pull request:
+
+- `tests/test_platform_update_flow.py` runs on `windows-latest` and `macos-latest`: it stages a release with a real
+  Ed25519-signed `SHA256SUMS.txt`, refuses a bad checksum, and installs the update over a portable Windows or macOS
+  layout with the real `updater.stage()` and `bootstrap.AppPlan` swap/commit path.
+
+What is verified by the manual **Signing verification** workflow (`.github/workflows/signing-verification.yml`):
+
+- Windows: builds `SaveWave Editor.exe`, signs it with a temporary code-signing certificate through
+  `scripts/sign_windows.ps1`, checks the Authenticode signature with `signtool verify /pa` and
+  `Get-AuthenticodeSignature`, then runs the update flow test.
+- macOS: builds `SaveWaveEditor.app`, signs it ad-hoc through `scripts/sign_macos.sh`, checks `codesign --verify --deep
+  --strict`, checks the fork bundle identifier, then runs the update flow test.
+
+These checks use temporary or ad-hoc test certificates only. A test signature is not a trusted production signature.
+
+The portable release zips from `scripts/package_release.sh` hold a `.bat` launcher plus embeddable Python (Windows) or a
+`.command` launcher plus source (macOS). They have no first-party `.exe` or `.app` bundle that Authenticode or Apple
+notarization can sign. They stay protected by the Ed25519 release signature described above. The signed desktop
+packages come from `windows-release.yml` (exe and installer) and `macos-release.yml` (`.app` zip).
+
+## Windows production signing (SignPath, gated)
+
+`.github/workflows/windows-release.yml` is the trusted build and SignPath signing workflow (workflow dispatch only). It
+stays off until the repository has a SignPath account with the SaveWave Editor project and GitHub App installed. Set
+these repository variables:
+
+- `SIGNPATH_ENABLED=true`
+- `SIGNPATH_ORGANIZATION_ID`
+- `SIGNPATH_PROJECT_SLUG`
+- `SIGNPATH_POLICY_SLUG` (`test-signing` first, then `release-signing` when the production certificate is issued)
+
+Set this repository secret:
+
+- `SIGNPATH_API_TOKEN`
+
+The `sign` job submits `SaveWave Editor.exe` and the installer to SignPath. The `verify` job checks both with
+`signtool verify /pa`, pins the signer certificate, and checks that the installer embeds the exact signed exe.
+`release-signing` refuses a test-signed artifact.
+
+To sign locally or with your own certificate, run `scripts/sign_windows.ps1 -Files <file> -PfxPath <p12> -PfxPassword
+<password>` on Windows. It signs with SHA-256, adds an RFC 3161 timestamp, and verifies each signature.
+
+## macOS production signing and notarization (gated)
+
+`.github/workflows/macos-release.yml` is the macOS release workflow (workflow dispatch only). Its build job compiles
+the universal `.app`, checks the ad-hoc signature, and uploads an ad-hoc test zip. Its `sign` job runs only when the
+repository variable `MACOS_SIGNING_ENABLED=true`, then signs with your Developer ID Application identity and notarizes
+with Apple.
+
+Add these repository secrets:
+
+- `MACOS_CERTIFICATE_P12`: base64 of the Developer ID Application `.p12` (with its private key and intermediate if needed)
+- `MACOS_CERTIFICATE_PASSWORD`: the `.p12` password
+- `MACOS_KEYCHAIN_PASSWORD`: any password for the temporary runner keychain
+- `MACOS_NOTARY_KEY_BASE64`: base64 of the App Store Connect API key (`.p8`)
+- `MACOS_NOTARY_KEY_ID`: the API key ID
+- `MACOS_NOTARY_ISSUER_ID`: the API key issuer ID
+
+Add this repository variable:
+
+- `MACOS_SIGNING_ENABLED=true`
+
+The sign job uses `scripts/sign_macos.sh` with `--notarize`: it signs with the hardened runtime and
+`scripts/macos_candidate.entitlements`, submits to `xcrun notarytool`, staples and validates the ticket, checks `spctl`,
+and uploads the signed zip as `savewave-editor-macos-signed`. Apple cannot notarize a bare zip or an ad-hoc signature;
+it needs the Developer ID signed `.app` inside the zip.
+
+For a local Mac build, set `MACOS_SIGN_IDENTITY` and `MACOS_NOTARY_KEYCHAIN_PROFILE`, then run
+`MACOS_NOTARIZE=1 scripts/build_macos.sh`. `scripts/finalize_macos_candidate.sh` also signs, packages and notarizes a
+dmg when needed.
 
 ## Release signing key
 

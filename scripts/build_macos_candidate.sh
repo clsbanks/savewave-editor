@@ -1,15 +1,18 @@
 #!/bin/bash
-# CANDIDATE native-window macOS build (ad-hoc signed, for local verification only; NOT for release).
-# Builds build_out/candidate/dist/SaveWaveEditor.app as universal2 with the pywebview native window, then an ad-hoc dmg.
+# CANDIDATE native-window macOS build (ad-hoc signed unless MACOS_SIGN_IDENTITY is set; for local verification only).
+# Builds build_out/candidate/dist/SaveWaveEditor.app as universal2 with the pywebview native window.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$PWD"
 OUT="build_out/candidate"
+[ "$(uname -s)" = Darwin ] || { echo "build_macos_candidate.sh must run on macOS" >&2; exit 1; }
 rm -rf "$OUT"
 mkdir -p "$OUT"
+[ -x .venv/bin/python ] || python3 -m venv .venv
+.venv/bin/pip install -q -r requirements.txt pyinstaller "pywebview==6.2.1" "pyobjc==11.1"
 
 .venv/bin/python -m PyInstaller "$ROOT/engine/main.py" --name SaveWaveEditor --windowed --onedir --noconfirm --clean --target-arch universal2 \
-  --icon "$ROOT/assets/icon.icns" --osx-bundle-identifier io.github.nothgm.savegarage \
+  --icon "$ROOT/assets/icon.icns" --osx-bundle-identifier com.clsenterprises.savewaveeditor \
   --distpath "$OUT/dist" --workpath "$OUT/work" --specpath "$OUT" \
   --paths "$ROOT/engine" \
   --add-data "$ROOT/vendor:vendor" --add-data "$ROOT/ui:ui" --add-data "$ROOT/engine/workers:engine/workers" --add-data "$ROOT/engine/bodysliders.json:." --add-data "$ROOT/engine/npcclothes.json:." \
@@ -29,7 +32,7 @@ PLIST="$APP/Contents/Info.plist"
 plutil -replace LSUIElement -bool false "$PLIST"
 plutil -replace NSLocalNetworkUsageDescription -string "Finds your PS5 and moves your save over your home network." "$PLIST"
 plutil -replace NSHighResolutionCapable -bool true "$PLIST"
-codesign --force --deep --sign - "$APP"
+scripts/sign_macos.sh "$APP"
 echo "=== app binary arch ==="
 lipo -archs "$APP/Contents/MacOS/SaveWaveEditor"
 echo "Built $APP"

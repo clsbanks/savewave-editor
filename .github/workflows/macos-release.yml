@@ -1,0 +1,151 @@
+# Builds the macOS app and, when production signing is enabled, signs and notarizes it.
+#
+# build (macos-latest, always): builds the universal app, ad-hoc signs it for local/test use, verifies the ad-hoc
+#   signature, runs the signed update flow test, and uploads the ad-hoc app zip. This is NOT a release artifact.
+# sign  (macos-latest, gated): only when the repo variable MACOS_SIGNING_ENABLED == 'true'. Imports the Developer ID
+#   Application certificate and App Store Connect notary API key from repository secrets, signs with hardened runtime
+#   and timestamp, submits to Apple's notary service, staples and verifies the ticket, and uploads the final zip.
+#
+# Required repository secrets for signing:
+#   MACOS_CERTIFICATE_P12         base64 of the Developer ID Application .p12
+#   MACOS_CERTIFICATE_PASSWORD    password of that .p12
+#   MACOS_KEYCHAIN_PASSWORD       password for the temporary runner keychain
+#   MACOS_NOTARY_KEY_BASE64       base64 of the App Store Connect API key (.p8)
+#   MACOS_NOTARY_KEY_ID           API key ID
+#   MACOS_NOTARY_ISSUER_ID        API key issuer ID
+# Required repository variable:
+#   MACOS_SIGNING_ENABLED=true
+# Workflow-dispatch only, builds the checked-out commit.
+name: macOS release (build + signing)
+
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: "Optional note for the run log. NOT used as a build ref: the run always builds its own commit."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and ad-hoc verify the macOS app
+    runs-on: macos-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Check out the exact commit this run is dispatched on
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Build and ad-hoc sign the app
+        run: |
+          set -euo pipefail
+          export MACOS_TARGET_ARCH="$(uname -m)"
+          bash scripts/build_macos.sh
+          APP=build_out/dist/SaveWaveEditor.app
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          grep -q 'Identifier=com.clsenterprises.savewaveeditor' <(codesign -dv --verbose=2 "$APP" 2>&1)
+          test -f build_out/dist/SaveWaveEditor-macos.zip
+
+      - name: Record the app version
+        id: version
+        run: |
+          set -euo pipefail
+          VERSION="$(python3 -c "import re; print(re.search(r\"VERSION = '([^']+)'\", open('engine/app.py').read()).group(1))")"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "macOS app version: $VERSION"
+
+      - name: Run the macOS update flow test
+        run: python3 tests/test_platform_update_flow.py -v
+
+      - name: Upload the ad-hoc signed app zip (test artifact, not a release)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: savewave-editor-macos-adhoc
+          path: build_out/dist/SaveWaveEditor-macos.zip
+          if-no-files-found: error
+
+  sign:
+    name: Sign, notarize and verify the macOS app (gated)
+    needs: build
+    if: vars.MACOS_SIGNING_ENABLED == 'true'
+    runs-on: macos-latest
+    steps:
+      - name: Check out the repository (for the signing script and entitlements)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Download the ad-hoc app zip
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        with:
+          name: savewave-editor-macos-adhoc
+          path: unsigned
+
+      - name: Import Developer ID certificate and notary API key
+        env:
+          MACOS_CERTIFICATE_P12: ${{ secrets.MACOS_CERTIFICATE_P12 }}
+          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+          MACOS_KEYCHAIN_PASSWORD: ${{ secrets.MACOS_KEYCHAIN_PASSWORD }}
+          MACOS_NOTARY_KEY_BASE64: ${{ secrets.MACOS_NOTARY_KEY_BASE64 }}
+          MACOS_NOTARY_KEY_ID: ${{ secrets.MACOS_NOTARY_KEY_ID }}
+          MACOS_NOTARY_ISSUER_ID: ${{ secrets.MACOS_NOTARY_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          for name in MACOS_CERTIFICATE_P12 MACOS_CERTIFICATE_PASSWORD MACOS_KEYCHAIN_PASSWORD MACOS_NOTARY_KEY_BASE64 MACOS_NOTARY_KEY_ID MACOS_NOTARY_ISSUER_ID; do
+            eval "value=\${$name:-}"
+            [ -n "$value" ] || { echo "missing repository secret: $name" >&2; exit 1; }
+          done
+          KEYCHAIN="$RUNNER_TEMP/savewave-signing.keychain-db"
+          security create-keychain -p "$MACOS_KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$MACOS_KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          printf '%s' "$MACOS_CERTIFICATE_P12" | base64 -D > "$RUNNER_TEMP/cert.p12"
+          security import "$RUNNER_TEMP/cert.p12" -P "$MACOS_CERTIFICATE_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN"
+          security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$MACOS_KEYCHAIN_PASSWORD" "$KEYCHAIN" >/dev/null
+          IDENTITY="$(security find-identity -v -p codesigning "$KEYCHAIN" | sed -n 's/.*"\(Developer ID Application:.*\)"/\1/p' | head -1)"
+          [ -n "$IDENTITY" ] || { echo "no Developer ID Application identity found in the imported .p12" >&2; exit 1; }
+          echo "MACOS_SIGN_IDENTITY=$IDENTITY" >> "$GITHUB_ENV"
+          printf '%s' "$MACOS_NOTARY_KEY_BASE64" | base64 -D > "$RUNNER_TEMP/AuthKey.p8"
+          chmod 600 "$RUNNER_TEMP/AuthKey.p8"
+          PROFILE="savewave-ci"
+          xcrun notarytool store-credentials "$PROFILE" --key "$RUNNER_TEMP/AuthKey.p8" --key-id "$MACOS_NOTARY_KEY_ID" --issuer "$MACOS_NOTARY_ISSUER_ID" --keychain "$KEYCHAIN"
+          echo "MACOS_NOTARY_KEYCHAIN_PROFILE=$PROFILE" >> "$GITHUB_ENV"
+          rm -f "$RUNNER_TEMP/cert.p12" "$RUNNER_TEMP/AuthKey.p8"
+
+      - name: Sign, notarize, staple and verify the app
+        run: |
+          set -euo pipefail
+          rm -rf build_out/dist
+          mkdir -p build_out/dist
+          ditto -xk unsigned/SaveWaveEditor-macos.zip build_out/dist
+          APP=build_out/dist/SaveWaveEditor.app
+          ZIP="build_out/dist/SaveWaveEditor-${{ needs.build.outputs.version }}-macos.zip"
+          scripts/sign_macos.sh "$APP" --identity "$MACOS_SIGN_IDENTITY" --notarize --zip "$ZIP"
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          xcrun stapler validate "$APP"
+          spctl --assess --type execute --verbose=4 "$APP"
+          shasum -a 256 "$ZIP" | tee "$RUNNER_TEMP/sha256.txt"
+          echo "signed macOS zip: $ZIP" >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/sha256.txt" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the Developer ID signed and notarized app zip
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: savewave-editor-macos-signed
+          path: build_out/dist/SaveWaveEditor-*-macos.zip
+          if-no-files-found: error
