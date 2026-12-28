@@ -161,7 +161,7 @@
         : 'Your original save and a backup stay on this computer. The PS5 only takes your edited save once its old one is gone, so you delete it right before you send, not earlier. If sending fails, your save is still here and you can send it again.'}</p>
       ${over ? '' : `<p><strong>Don’t delete your only copy of this save unless you are sure you can send the edited one back.</strong></p>
       <p>The free transfer through GarlicSaves can be busy and slow right now, so sending back may not be straight away. Keep a backup of your current save first, for example to PS Plus cloud, as well as the original SaveWave Editor keeps on this computer.</p>
-      <p>To avoid waiting on GarlicSaves’ free queue, turn on “Use the Save Garage pool for transfer keys” under Advanced options on the Sign in step. It sends only the pairing handshake to community volunteers’ PS5s, not your save.</p>`}
+      <p>If the wait on GarlicSaves’ free queue is long, try again later. SaveWave Editor keeps your original save safe on this computer until the send works.</p>`}
       ${onThisComputer() ? `<div class="row">${folderButton('open')}</div>` : ''}
       <label class="check"><input type="checkbox" data-act="send-safe" ${S.sendSafe ? 'checked' : ''}><span>${over ? 'I understand. My original and a backup stay on this computer.'
         : 'I understand. I delete the save on my PS5 only at the step below, right before I send.'}</span></label></div>`;
@@ -229,7 +229,7 @@
     // up on slow keys (state.job.queue says how long it has waited)
     key_queue_wait: 'Waiting in the GarlicSaves queue', pair_key_retry: 'Select SaveWave Editor Pairing on the PS5 again',
     // the Save Garage line (state.job.line): a download or send-back waiting for its turn before the PS5 step
-    line_wait: 'Waiting in the Save Garage line',
+    line_wait: 'Waiting in the upstream Save Garage line',
     // 1.60.0 (sendkeys-160): a send-back waiting, before its PS5 step, until GarlicSaves can give the keys at once
     key_gate: 'Waiting for GarlicSaves before we start the PS5 step',
     choose_account: 'Choose the PS5 account', downloading: 'Downloading your save', decrypting: 'Decrypting your save', ready: 'Your save is ready to edit',
@@ -296,10 +296,10 @@
     key_disabled: 'GarlicSaves refused your sign-in for key requests. It may have been turned off, or it may have expired. Sign in again, then try once more.',
     garlic_rate_limited: RATE_LIMITED,
     // keydis-161: GarlicSaves may refuse the account for a while (signing in again didn't help); the backup service steps in
-    garlic_key_disabled: 'GarlicSaves refused your sign-in for decrypting and encrypting saves. It may have been turned off, or it may have expired. Sign in again, then try once more. If signing in again doesn’t help, keep Save Garage’s backup service on (Sign in step, Advanced options) and try again. GarlicSaves may be refusing your account right now.',
+    garlic_key_disabled: 'GarlicSaves refused your sign-in for decrypting and encrypting saves. It may have been turned off, or it may have expired. Sign in again, then try once more. If signing in again doesn’t help, wait a few minutes and try again. GarlicSaves may be refusing your account right now.',
     // 1.61.0: the web server in front of Save Garage's backup service kept answering with its own error (nginx's 500,
     // Cloudflare's 520 to 527) until SaveWave Editor stopped trying (garlic.FrontDown)
-    backup_unreachable: 'Save Garage’s backup service couldn’t be reached: the web server in front of it kept answering with a server error. That is on its side: your PS5, your network and SaveWave Editor are fine, and your saves are safe on this computer. Wait a few minutes, then try again.',
+    backup_unreachable: 'SaveWave Editor couldn’t reach the save service: the server kept answering with an error. Your PS5, your network and SaveWave Editor are fine, and your saves are safe on this computer. Wait a few minutes, then try again. If it keeps happening, report it on the fork’s GitHub issue tracker.',
     // GarlicSaves (or Cloudflare in front of it) answered a decrypt, encrypt or re-sign with an HTTP 5xx
     garlic_unavailable: 'GarlicSaves is down or restarting right now: it answered with a server error. That is on its side: your PS5, your network and SaveWave Editor are fine, and your saves are safe on this computer. Wait a few minutes, then try again.',
     not_signed_in: 'Sign in to GarlicSaves first. SaveWave Editor needs your sign-in to pair, download, save edits and send saves back.',
@@ -313,7 +313,7 @@
     // GarlicSaves kept sending back a damaged copy of every story save in the download (issue #11)
     decrypt_bad: 'None of the saves in this download could be read, even after asking GarlicSaves to decrypt them again. The saves on your PS5 are fine. Wait a few minutes, then download again.',
     // GarlicSaves' copy and the backup service's were both damaged (1.52.0)
-    decrypt_bad_backup: 'None of the saves in this download could be read, even after asking GarlicSaves and Save Garage’s backup service to decrypt them. The saves on your PS5 are fine. In the game, make a manual save, close the game fully, then download again.',
+    decrypt_bad_backup: 'None of the saves in this download could be read, even after asking GarlicSaves to decrypt them again. The saves on your PS5 are fine. In the game, make a manual save, close the game fully, then download again.',
     // every story save in the download is a good copy of a slot the game hasn't saved in yet, such as a new Autosave (1.53.0, #157)
     story_slots_empty: 'The story saves in this download are empty: GTA VI hasn’t saved anything in them yet. Nothing is wrong with your PS5 or SaveWave Editor. In the game, make a manual save, close the game fully, then download again. If you play on another PS5 account, choose that account when you download.',
     decrypt_failed: 'GarlicSaves couldn’t decrypt any of the saves in this download. The saves on your PS5 are fine. Wait a few minutes, then download again.',
@@ -619,7 +619,7 @@
     enc_two_copies: 'That zip holds two copies of the same save. Zip only one save folder.',
     enc_no_upload: 'That file isn’t on this computer any more. Choose it again.',
     enc_decrypt_bad: 'GarlicSaves couldn’t give back a readable copy of this save, even after asking again. The save on your PS5 is fine. Wait a few minutes, then try again.',
-    enc_decrypt_bad_backup: 'No readable copy of this save came back, even after asking GarlicSaves and Save Garage’s backup service. The save on your PS5 is fine. Wait a few minutes, then try again.',
+    enc_decrypt_bad_backup: 'No readable copy of this save came back, even after asking GarlicSaves to decrypt it again. The save on your PS5 is fine. Wait a few minutes, then try again.',
     enc_decrypt_failed: 'GarlicSaves couldn’t decrypt this save. The save on your PS5 is fine. Wait a few minutes, then try again.',
     enc_save_empty: 'This save is empty: GTA VI hasn’t saved anything in it yet. Choose another save, or make a manual save in the game first.',
     enc_no_keystone: 'The decrypted copy has no keystone file. A PS5 deletes a save that comes back without it, so SaveWave Editor won’t use this copy. Try again later.',
@@ -639,7 +639,7 @@
     // 1.57.0: a data region the worker takes but can't finish (engine/encsave.py cow_unaligned), on a geometry
     // normalize_allocation doesn't know well enough to make the size it can; checked as the edits are saved
     enc_cow_size: 'This save’s image has a size the encrypt service can’t rebuild, so SaveWave Editor didn’t send it. Your edit isn’t the cause, your original save is kept as it was, and nothing on your PS5 changed. In the game, make a new manual save in an empty slot, download it, and make your edits on that one. If it happens again, report it with what Show details lists.',
-    enc_cow_failed: 'The encrypt worker couldn’t finish the PS5 save image (its last step failed on the worker’s own console), so nothing was made. Your edit isn’t the cause, your original save is kept as it was, and nothing on your PS5 changed. Try again in a few minutes. SaveWave Editor hands this job to its backup service, or to your own PS5 helper, when that is on in Settings: turn it on if it is off, then try again. If it keeps failing, keep using your original save and report it with what Show details lists.',
+    enc_cow_failed: 'The encrypt worker couldn’t finish the PS5 save image (its last step failed on the worker’s own console), so nothing was made. Your edit isn’t the cause, your original save is kept as it was, and nothing on your PS5 changed. Try again in a few minutes. SaveWave Editor can use your own PS5 helper when it is on in Settings: turn it on if it is off, then try again. If it keeps failing, keep using your original save and report it with what Show details lists.',
     enc_bad_result: 'The encrypted save that came back isn’t a whole PS5 save image, so it wasn’t kept. Try again.',
     enc_not_open: 'No encrypted save is open. Open one first.',
     enc_no_export: 'There’s no encrypted file to download yet. Encrypt the save first.',
@@ -844,7 +844,7 @@
   const PB_WAIT_TRY = ['Wait a few minutes.', 'Try again.'];
   const PB_KEPT_STEP = 'GarlicSaves may still finish this job. Press Try again: SaveWave Editor checks that job first instead of sending a new one.';
   const PB_QUEUE_CAP = ['Try again later, when GarlicSaves is less busy.', 'Or let SaveWave Editor wait longer: Sign in step, Advanced options.'];
-  const PB_SUPPORT = 'If it happens again, choose Copy details below and send them to us on Discord or GitHub.';
+  const PB_SUPPORT = 'If it happens again, choose Copy details below and report it on the fork’s GitHub issue tracker.';
   const PB_SEND = 'Choose Copy details below and send them to us on Discord or GitHub.';
   const PB_NETWORK = 'Connect the PS5 and this computer to the same home network. Not a guest Wi-Fi.';
   // 1.60.0 (GitHub #333, Windows only): "Let SaveWave Editor reach out to the PS5" (Experimental, off by default; engine
@@ -983,23 +983,22 @@
       why: 'GarlicSaves did the job, but downloading its result failed: the connection dropped or stalled, or GarlicSaves answered with a server error. Your saves are safe on this computer.',
       steps: ['Press Try again to fetch it (no new job needed).'], fix: {retry: true}},
     key_disabled: {title: 'Your GarlicSaves sign-in stopped working', why: 'GarlicSaves turned down your sign-in. It may have expired, or it may have been turned off.',
-      steps: ['Sign in to GarlicSaves again.', 'Try once more.', 'If signing in again doesn’t help, keep Save Garage’s backup service on (Sign in step, Advanced options) and try again. GarlicSaves may be refusing your account right now.'],
+      steps: ['Sign in to GarlicSaves again.', 'Try once more.', 'If signing in again doesn’t help, wait a few minutes and try again. GarlicSaves may be refusing your account right now.'],
       fix: {act: 'signin', label: 'Sign in again', back: true}},
-    // Save Garage's backup service (relayworker.RelayCrypto): 401 is the request's time, outside the relay's window, so this
-    // computer's clock; 403 is the build's token (a build from source, or a release older than the previous one)
-    backup_clock: {tone: 'warn', title: 'Check your computer’s date and time', why: 'Your computer’s date and time look wrong, so the backup service refused the request.',
+    // Upstream Save Garage backup service errors: SaveWave Editor does not use that service, so point to the fork tracker
+    backup_clock: {tone: 'warn', title: 'Check your computer’s date and time', why: 'Your computer’s date and time look wrong, so the save service refused the request.',
       steps: [['Set the date and time to automatic.', 'Windows: Settings, Time and language. Mac: System Settings, General, Date and time.'], 'Try again.'], fix: {retry: true}},
-    backup_refused: {title: 'The backup service didn’t take this copy', why: 'Save Garage’s backup service only takes requests from the latest official releases, and this copy isn’t one.',
-      steps: ['Update SaveWave Editor to the latest release.', 'Or turn the backup service off (Sign in step, Advanced options), then try again.']},
+    backup_refused: {title: 'The upstream backup service didn’t take this copy', why: 'Save Garage’s upstream backup service only takes requests from the latest official Save Garage releases. SaveWave Editor is a fork and does not use it.',
+      steps: ['Report this on the fork’s GitHub issue tracker with Copy details.']},
     // 1.60.0 (GitHub #359): GarlicSaves couldn't do the job and the backup service was busy each time it was tried
     // (relayworker.RelayCrypto._error, "Save Garage's backup service is busy (HTTP 503)"), found by pbCode in the details
     backup_busy: {tone: 'warn', title: 'GarlicSaves and the backup service are both busy',
-      why: 'GarlicSaves couldn’t do this job, and Save Garage’s backup service was busy with other saves each time SaveWave Editor tried it, so nothing was done. That is on their side: your PS5, your network and SaveWave Editor are fine. Your saves are safe on this computer.',
+      why: 'GarlicSaves couldn’t do this job, and the backup service was busy with other saves each time SaveWave Editor tried it, so nothing was done. That service is not part of SaveWave Editor. Your PS5, your network and SaveWave Editor are fine, and your saves are safe on this computer.',
       steps: PB_WAIT_TRY, fix: {retry: true}},
     // 1.61.0: the backup service's web server (nginx, Cloudflare) kept answering with its own error, 500 or 520 to 527,
     // each time SaveWave Editor tried it, until the tries or the queue-wait setting ran out (engine code backup_unreachable)
-    backup_unreachable: {tone: 'warn', title: 'Save Garage’s backup service couldn’t be reached',
-      why: 'GarlicSaves couldn’t do this job, and the web server in front of Save Garage’s backup service answered with a server error each time SaveWave Editor tried it, so nothing was done. That is on the servers’ side: your PS5, your network and SaveWave Editor are fine. Your saves are safe on this computer.',
+    backup_unreachable: {tone: 'warn', title: 'The backup service couldn’t be reached',
+      why: 'GarlicSaves couldn’t do this job, and the web server in front of the backup service answered with a server error each time SaveWave Editor tried it, so nothing was done. That service is not part of SaveWave Editor. Your PS5, your network and SaveWave Editor are fine, and your saves are safe on this computer.',
       steps: PB_WAIT_TRY, fix: {retry: true}},
     not_signed_in: {tone: 'warn', title: 'Sign in to GarlicSaves first', why: ERR.not_signed_in, steps: ['Sign in to GarlicSaves.', 'Come back here and try again.'],
       fix: {act: 'signin', label: 'Sign in to GarlicSaves', back: true}},
@@ -1034,8 +1033,7 @@
     ps5_hw_mismatch: {title: 'Your PS5 turned down this computer', why: 'The PS5 says the request was made for another kind of PS5.',
       steps: ['On the Pair step, choose Forget pairing, then pair again.', 'Download again.', PB_SUPPORT], fix: {go: {view: 'pair'}, label: 'Go to Pair'}},
     ps5_list_denied: {title: 'Your PS5 didn’t let SaveWave Editor see your saves', why: 'The PS5 refused to list its saves. It has been seen on system software 14.40, right after connecting.',
-      steps: ['On the PS5, go to the home screen as the user who has the GTA VI save.', 'On the Pair step, choose Forget pairing, then pair again.',
-        ['Download again.', 'If Save Garage’s backup service is on (Sign in step, Advanced options), try once with it off.'], PB_SUPPORT], fix: {go: {view: 'pair'}, label: 'Go to Pair'}},
+      steps: ['On the PS5, go to the home screen as the user who has the GTA VI save.', 'On the Pair step, choose Forget pairing, then pair again.', 'Download again.', PB_SUPPORT], fix: {go: {view: 'pair'}, label: 'Go to Pair'}},
     // downloading
     // the PS5's answer 0x12 (SCE_DATA_TRANSFER_ERROR_PROTOCOL_AUTH_TIMEOUT, vendor/poc/dt_backend.py POWER_RESULTS): its own
     // wait for the power button ran out after the prompt (swetoon, 14.40, 1.55.0: heard a beep, the page didn't move on)
@@ -2459,11 +2457,11 @@
       ol.innerHTML = html; ol.dataset.html = html; ol.style.setProperty('--count', steps.length);
       for (const li of ol.children) sunWatch.observe(li);
     }
-    // 1.67.0: when the flow moves forward a step, give the Support and VIP pills one subtle hop (reduced-motion safe)
+    // 1.67.0: when the flow moves forward a step, give the Support pill one subtle hop (reduced-motion safe)
     if (idx >= 0) {
       const prevStep = ol.dataset.step === undefined ? null : +ol.dataset.step;
       if (prevStep !== null && idx > prevStep) {
-        for (const sel of ['#support-pill', '#vip-pill']) {
+        for (const sel of ['#support-pill']) {
           const el = $(sel);
           if (el) { el.classList.remove('nudge-hop'); void el.offsetWidth; el.classList.add('nudge-hop'); }
         }
@@ -4208,8 +4206,8 @@
   function backupToggle(st) {
     const b = st.backupService;
     if (!b?.available) return '';
-    return `<div class="opt"><label class="toggle small"><input type="checkbox" role="switch" data-act="backup-service" aria-describedby="backup-service-help" ${b.on ? 'checked' : ''}><span class="track" aria-hidden="true"></span> Use Save Garage’s backup service if GarlicSaves is down or slow</label>
-        <p class="note" id="backup-service-help">When GarlicSaves can’t decrypt, encrypt or re-sign a save, or is slow to start it, Save Garage’s own service at savegarage.dev does it too, and the first good result is used. The save and its PSN account ID go there over HTTPS, are processed in memory and aren’t stored. When GarlicSaves’ key service can’t be reached or is slow, it also gives the transfer keys for pairing, downloading and sending back, which sends no save.</p></div>`;
+    return `<div class="opt"><label class="toggle small"><input type="checkbox" role="switch" data-act="backup-service" aria-describedby="backup-service-help" ${b.on ? 'checked' : ''}><span class="track" aria-hidden="true"></span> Use the upstream Save Garage backup service if GarlicSaves is down or slow</label>
+        <p class="note" id="backup-service-help">Save Garage’s upstream backup service is not part of SaveWave Editor and is not available in this fork. SaveWave Editor uses GarlicSaves and your own PS5 helper when you turn it on in Settings.</p></div>`;
   }
 
   // GitHub #253, waiting in GarlicSaves' queue (state.queueWait): on by default, no limit (nolimit-161; 30 minutes before
@@ -4233,9 +4231,8 @@
   function lineToggle(st) {
     const l = st.saveLine;
     if (!l?.available) return '';
-    return `<div class="opt"><label class="toggle small"><input type="checkbox" role="switch" data-act="save-line" aria-describedby="save-line-help" ${l.on ? 'checked' : ''} ${l.forced ? 'disabled' : ''}><span class="track" aria-hidden="true"></span> Wait in the Save Garage line when GarlicSaves is busy</label>${riskTag('experimental')}
-        <p class="note" id="save-line-help">While GarlicSaves is fine there is no wait at all. When it is overloaded or coming back from an outage, Save Garage players take turns instead of all asking at once, so it doesn’t get swamped and everyone gets through sooner. Only a ticket goes to savegarage.dev: no save, no key request, no account and no sign-in. If the line can’t be reached, SaveWave Editor goes to GarlicSaves directly, as before.</p>
-        <p class="note">Players on older versions of Save Garage don’t wait in the line, so it works better the more players update.</p>
+    return `<div class="opt"><label class="toggle small"><input type="checkbox" role="switch" data-act="save-line" aria-describedby="save-line-help" ${l.on ? 'checked' : ''} ${l.forced ? 'disabled' : ''}><span class="track" aria-hidden="true"></span> Wait in the upstream Save Garage line when GarlicSaves is busy</label>${riskTag('experimental')}
+        <p class="note" id="save-line-help">The upstream Save Garage line is not part of SaveWave Editor and is not available in this fork. Use the GarlicSaves queue setting above to wait for GarlicSaves.</p>
         ${l.needsQueueWait ? '<p class="note">This works together with waiting in the GarlicSaves queue, so that needs to be on too.</p>' : ''}</div>`;
   }
 
@@ -6791,23 +6788,22 @@
   }
   // why the 3D models aren't there, in a sentence or two (by kind), and the address that failed
   const M3D_WHY_LOAD = {
-    network: 'SaveWave Editor couldn’t connect to savegarage.dev, where the 3D models and pictures are. A firewall, antivirus web protection, a proxy or a DNS filter on this PC or network may be blocking it.',
-    cors: 'savegarage.dev answered, but something between this PC and the site changed the answer, so the page can’t read it. This is usually antivirus web protection that checks secure connections, a proxy or a network filter.',
-    stalled: 'The download of the 3D models list from savegarage.dev stopped part way. The connection may be slow or unsteady.',
-    slow: 'The 3D models list from savegarage.dev took too long to download. The connection may be very slow.',
-    http: 'savegarage.dev answered with an error, so the 3D models list didn’t load.',
-    json: 'What came back from savegarage.dev isn’t the 3D models list. A network filter or a sign-in page (on public Wi-Fi, say) may have answered in its place.',
-    format: 'What came back from savegarage.dev isn’t the 3D models list. A network filter or a sign-in page (on public Wi-Fi, say) may have answered in its place.',
-    other: 'The 3D models list from savegarage.dev didn’t load.',
-    offline: 'This PC seems to be offline, so the 3D models list from savegarage.dev didn’t load.'};
-  // 1.57.0: savegarage.dev refused the list (403) and the engine has no grant for it (assets.gate.state,
-  // engine/assetgrant.py STATES), or had one that was refused: why, in the player's words
+    network: 'SaveWave Editor couldn’t connect to the 3D model host. A firewall, antivirus web protection, a proxy or a DNS filter on this PC or network may be blocking it.',
+    cors: 'The 3D model host answered, but something between this PC and it changed the answer, so the page can’t read it. This is usually antivirus web protection that checks secure connections, a proxy or a network filter.',
+    stalled: 'The download of the 3D models list from the 3D model host stopped part way. The connection may be slow or unsteady.',
+    slow: 'The 3D models list from the 3D model host took too long to download. The connection may be very slow.',
+    http: 'The 3D model host answered with an error, so the 3D models list didn’t load.',
+    json: 'What came back from the 3D model host isn’t the 3D models list. A network filter or a sign-in page (on public Wi-Fi, say) may have answered in its place.',
+    format: 'What came back from the 3D model host isn’t the 3D models list. A network filter or a sign-in page (on public Wi-Fi, say) may have answered in its place.',
+    other: 'The 3D models list from the 3D model host didn’t load.',
+    offline: 'This PC seems to be offline, so the 3D models list from the 3D model host didn’t load.'};
+  // The upstream Save Garage 3D model host only serves official Save Garage releases, so this fork cannot use it.
   const M3D_WHY_GATE = {
-    no_token: 'Save Garage’s 3D models are for official Save Garage releases, and this copy isn’t one (it was built from the source code or changed), so the 3D views are off. SaveWave Editor is a modified version and cannot use them.',
-    refused: 'This version of SaveWave Editor is too old for the 3D models on savegarage.dev, so the 3D views are off. Update SaveWave Editor to use them.',
-    clock: 'SaveWave Editor couldn’t get access to the 3D models from savegarage.dev because this computer’s date or time is wrong. Set the clock right, then try again.',
-    ok: 'savegarage.dev didn’t accept this copy’s access to the 3D models (it may have run out). Try again.',
-    other: 'SaveWave Editor couldn’t get access to the 3D models from savegarage.dev, so the 3D views are off for now. Check your internet connection, then try again.'};
+    no_token: 'SaveWave Editor is a modified fork of Save Garage and cannot use Save Garage’s hosted 3D models. The 3D views are off in this fork.',
+    refused: 'SaveWave Editor cannot use Save Garage’s hosted 3D models. The 3D views are off in this fork.',
+    clock: 'SaveWave Editor cannot use Save Garage’s hosted 3D models because this computer’s date or time is wrong. Set the clock right, then try again.',
+    ok: 'The upstream 3D model host didn’t accept this copy’s access (it may have run out). Try again.',
+    other: 'SaveWave Editor cannot use Save Garage’s hosted 3D models, so the 3D views are off for now.'};
   // the note where a 3D view or picture would be: what failed, a hint for the Windows app, and Try again
   function m3dFailNote(cls = 'w3e-fine') {
     const E = S.models3d?.error;
@@ -6818,8 +6814,8 @@
     const gated = G && !E.offline && ((E.kind === 'http' && [401, 403].includes(E.status)) || (G !== 'ok' && E.kind === 'cors'));
     const why = gated ? (M3D_WHY_GATE[G] || M3D_WHY_GATE.other) : (M3D_WHY_LOAD[E.offline ? 'offline' : E.kind] || M3D_WHY_LOAD.other);
     const app = /^windows\//.test(S.state?.shell || '') && ['network', 'cors', 'stalled'].includes(E.kind)
-      ? `<span class="${cls}">${esc(T('If savegarage.dev opens in your browser, allow SaveWave Editor and msedgewebview2.exe (the Windows app’s web view) in your firewall or antivirus.'))}</span>` : '';
-    const detail = [E.where || 'savegarage.dev', E.status ? `HTTP ${E.status}` : E.kind, `${E.tries}×`].join(' · ');
+      ? `<span class="${cls}">${esc(T('If the 3D model host opens in your browser, allow SaveWave Editor and msedgewebview2.exe (the Windows app’s web view) in your firewall or antivirus.'))}</span>` : '';
+    const detail = [E.where || '3D model host', E.status ? `HTTP ${E.status}` : E.kind, `${E.tries}×`].join(' · ');
     return `<span class="${cls}">${esc(T(why))}</span>${app}<span class="${cls}" data-no-i18n>${esc(detail)}</span>`
       + `<button type="button" class="btn small" data-act="m3d-retry">${ic('refresh')}<span>Try again</span></button>`;
   }
@@ -7036,7 +7032,7 @@
     return !Q3.lowEnd() && !Q3.why() && Q3.current() !== 'simple';
   }
   function stHdSet(on) { try { localStorage.setItem(ST_HD_KEY, on ? '1' : '0'); } catch { /* private mode: this page only */ } }
-  const stHdSwitch = () => `<label class="st-switch" title="${esc(T('Save Garage’s own high-detail car files, from savegarage.dev, for the car on screen. Off: the lighter files. Imported 3D models still come first.'))}"><input type="checkbox" data-st-hd ${stHdOn() ? 'checked' : ''}><span>${esc(T('HD models'))}</span></label>`;
+  const stHdSwitch = () => `<label class="st-switch" title="${esc(T('Save Garage’s own high-detail car files, from the upstream model host, for the car on screen. Off: the lighter files. Imported 3D models still come first.'))}"><input type="checkbox" data-st-hd ${stHdOn() ? 'checked' : ''}><span>${esc(T('HD models'))}</span></label>`;
   const M3D_WHY = {crash: 'The 3D view didn’t finish loading last time, so SaveWave Editor switched it to Simple. You can pick another 3D quality here.',
     lost: 'The 3D view ran out of memory, so SaveWave Editor switched it to Simple. You can pick another 3D quality here.'};
   // the note beside a view while Simple is SaveWave Editor's choice rather than the player's (gone with the next pick)
@@ -24694,7 +24690,7 @@
   const stViewTab = () => `<button type="button" class="st-rail-b${ST.cat === 'view' ? ' is-on' : ''}" data-act="st-cat" data-cat="view" aria-pressed="${ST.cat === 'view'}">
         <span class="st-rail-ic">${ic('sliders')}</span><span class="st-rail-t">${esc(T('3D viewer'))}</span></button>`;
   const stViewPanel = () => `<div class="st-list"><h4 class="st-gh">${esc(T('3D viewer settings'))}</h4><div class="st-card st-card-3d st-view-card">${m3dQualitySel()}${m3dBackdropSel()}${stLookSel()}${stHdSwitch()}
-    <p class="st-note">${esc(T('HD models: Save Garage’s own high-detail car files, made from the game’s files and loaded from savegarage.dev for the car on screen. Nothing to download first. Off on phones and slow connections unless you switch it on. Cars brought in with Import 3D models still use those files.'))}</p>${stHdNote()}</div></div>`;
+    <p class="st-note">${esc(T('HD models: Save Garage’s own high-detail car files, made from the game’s files and loaded from the upstream model host for the car on screen. Not available in this fork when hosted models are off. Cars brought in with Import 3D models still use those files.'))}</p>${stHdNote()}</div></div>`;
   // 1.60.0: why the car on screen isn't in HD although HD models is on
   function stHdNote() {
     const car = typeof geCar === 'function' ? geCar() : null;
@@ -25515,7 +25511,7 @@
   // Garage opens, not the heavy 3D view). Without it a pick does nothing, so say which of the three reasons it is rather
   // than a bare "Load the 3D view": the catalogue failed (offline or a blocked connection, with Try again), it is still
   // loading, or it loaded but this car has no 3D model of its own to build on.
-  const MM_NO_CATALOGUE = 'Merge Cars fits parts from Save Garage’s 3D parts catalogue, and that catalogue hasn’t loaded. Until it does, picking a part here does nothing, because the parts come from it. An offline connection, or a firewall, antivirus or network filter blocking savegarage.dev, is the usual reason.';
+  const MM_NO_CATALOGUE = 'Merge Cars fits parts from Save Garage’s 3D parts catalogue, and that catalogue hasn’t loaded. Until it does, picking a part here does nothing, because the parts come from it. An offline connection, or a firewall, antivirus or network filter blocking the 3D model host, is the usual reason.';
   const MM_CATALOGUE_LOADING = 'Loading the 3D parts catalogue. Merge Cars needs it before you can pick parts.';
   const MM_CAR_NO_3D = 'This car has no 3D model yet, so there are no parts to merge onto it here.';
   function mmNoParts(src) {
@@ -30411,20 +30407,11 @@
       .catch(() => { S.keyCheck = {ready: true, done: true, at: Date.now()}; })      // the send-back's own check still stands
       .finally(() => { S.mainKey = ''; renderMain(); });
   }
-  // at the free-queue wait: the honest way past it, and a value-first support line. The Save Garage pool for transfer
-  // keys genuinely avoids GarlicSaves' free queue (only the 32-byte pairing handshake goes to a community volunteer's
-  // PS5, never the save, the account or the sign-in); it is offered here as well as under Advanced on the Sign in step.
-  // The support line never claims that a tip speeds the queue or the decryption. VIP comes with a month of GarlicSaves
-  // Priority since 1.69.1 (GarlicSaves gives it, for a limited number of buyers), so the note says "while the offer lasts".
+  // at the free-queue wait: a support line that points to the fork, not the upstream Save Garage project.
   function waitSupport(st) {
-    const p = st?.pool;
-    const skip = p?.available && !p.keys ? `<div class="wait-skip"><strong>Skip the free queue</strong>
-      <p>You don’t have to wait on GarlicSaves. The Save Garage pool sends only the pairing handshake to a community volunteer’s PS5, never your save, your account or your sign-in.</p>
-      <label class="toggle small"><input type="checkbox" role="switch" data-act="pool-keys" ${p.keys ? 'checked' : ''}><span class="track" aria-hidden="true"></span> Use the Save Garage pool for transfer keys</label></div>` : '';
-    return `<div class="wait-extra">${skip}<div class="wait-support"><p>Save Garage is free and made by a very small team. If it helps you, a tip or VIP keeps it going.</p>
-      <div class="row"><button class="btn small quiet" type="button" data-act="support" aria-haspopup="dialog">${ic('heart')}Support the project</button>
-        <a class="btn small quiet" href="${VIP_URL}" ${LINK_OUT} data-act="vip">${ic('gem')}Get VIP</a></div>
-      <p class="wait-support-note">VIP is £15, paid once. While the offer lasts it comes with 1 month of GarlicSaves Priority, which skips GarlicSaves’ free queue.</p></div></div>`;
+    return `<div class="wait-extra"><div class="wait-support"><p>Waiting on GarlicSaves’ free queue can take time. If you need help with SaveWave Editor, use the fork’s GitHub issue tracker.</p>
+      <div class="row"><a class="btn small quiet" href="${SUPPORT_URL}" ${LINK_OUT}>${ic('help', 1)}Report a problem</a>
+        <button class="btn small quiet" type="button" data-act="support" aria-haspopup="dialog">${ic('heart')}Support</button></div></div></div>`;
   }
   function keyBusyCard(k, during) {
     const wait = k.seconds ? `<p data-key-wait>SaveWave Editor asks GarlicSaves again in ${ago(k.seconds)}.</p>` : '';
@@ -30679,9 +30666,9 @@
         <div class="note" data-no-i18n>
           <p><strong>SaveWave Editor</strong> is a modified version of Save Garage and is not the official Save Garage. NotHGM does not make, check or support SaveWave Editor.</p>
           <p>Based on Save Garage by NotHGM (<a href="https://github.com/NotHGM/save-garage" target="_blank" rel="noopener noreferrer">https://github.com/NotHGM/save-garage</a>).</p>
-          <p>SaveWave Editor source code and changes: <a href="https://github.com/clsbanks/savewave-editor" target="_blank" rel="noopener noreferrer">https://github.com/clsbanks/savewave-editor</a> · Licence: <a href="https://github.com/clsbanks/savewave-editor/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GNU GPL v3</a> · <a href="https://github.com/clsbanks/savewave-editor/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE</a> · <a href="https://github.com/clsbanks/savewave-editor/blob/main/CHANGES.md" target="_blank" rel="noopener noreferrer">CHANGES.md</a></p>
+          <p>SaveWave Editor source code and changes: <a href="https://github.com/clsbanks/savewave-editor" target="_blank" rel="noopener noreferrer">https://github.com/clsbanks/savewave-editor</a> · <a href="https://github.com/clsbanks/savewave-editor/releases" target="_blank" rel="noopener noreferrer">Downloads</a> · <a href="https://github.com/clsbanks/savewave-editor/issues/new/choose" target="_blank" rel="noopener noreferrer">Help and issues</a> · Licence: <a href="https://github.com/clsbanks/savewave-editor/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GNU GPL v3</a> · <a href="https://github.com/clsbanks/savewave-editor/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE</a> · <a href="https://github.com/clsbanks/savewave-editor/blob/main/CHANGES.md" target="_blank" rel="noopener noreferrer">CHANGES.md</a></p>
         </div>
-        <p class="note">The Save Garage community is run by NotHGM for the original app: <a href="${esc(dcInvite())}" data-sg-discord target="_blank" rel="noopener noreferrer">${esc('Join the Save Garage Discord')}</a></p></section>
+        <p class="note">The Save Garage community is run by NotHGM for the original app: <a href="${esc(dcInvite())}" data-sg-discord target="_blank" rel="noopener noreferrer">${esc('Join the Save Garage Discord')}</a>. The original Save Garage support page is at <a href="https://savegarage.dev/support" target="_blank" rel="noopener noreferrer">savegarage.dev/support</a> (for NotHGM’s original project, not SaveWave Editor).</p></section>
       <div class="credits">
         <section aria-labelledby="cr-code"><h2 id="cr-code">Built on</h2>
           <ul class="made">${made}</ul></section>
@@ -30702,7 +30689,7 @@
           <p>Some mission descriptions are short summaries written for SaveWave Editor from GTABase.com’s mission guides, in English. The others are the game’s own text.</p>
           <ul class="src-links" data-no-i18n><li>${outLink(MS_CREDIT, 'gtabase.com/gta-6/missions')}</li></ul></section>
         <section aria-labelledby="cr-3d"><h2 id="cr-3d">3D models</h2>
-          <p>The 3D views use Save Garage’s own 3D models, exported from the game’s files and hosted at savegarage.dev, not bundled with the app. The viewer uses three.js, MIT licence, and meshoptimizer by Arseny Kapoulkine, MIT licence. The Teleport map’s city models come from GTA VI Explorer (six.mics.dev) by Mic Scripts, a fan website about the game’s files.</p>
+          <p>The 3D views use Save Garage’s own 3D models, exported from the game’s files. The upstream Save Garage project hosts them for official Save Garage releases only, so SaveWave Editor, a modified fork, cannot use them and the 3D views are off. The viewer uses three.js, MIT licence, and meshoptimizer by Arseny Kapoulkine, MIT licence. The Teleport map’s city models come from GTA VI Explorer (six.mics.dev) by Mic Scripts, a fan website about the game’s files.</p>
           <ul class="src-links" data-no-i18n><li>${outLink('https://six.mics.dev', 'six.mics.dev')}</li><li>${outLink('vendor/three/LICENSE', 'three.js LICENSE')}</li><li>${outLink('vendor/meshoptimizer/LICENSE.md', 'meshoptimizer LICENSE')}</li></ul></section>
         <section aria-labelledby="cr-type"><h2 id="cr-type">Fonts and icons</h2>
           <p>Archivo and Onest, SIL Open Font License 1.1. Icons from Lucide, ISC licence, and the GitHub mark from Simple Icons, CC0. The SaveWave Editor wordmark and app icon were drawn for SaveWave Editor. The gun and ammo icons were drawn for Save Garage.</p>
@@ -30730,7 +30717,8 @@
           <div class="dc-place-b"><h3>${h}</h3><p class="dc-chan" data-no-i18n>${esc(chan)}</p><p>${p}</p></div></li>`).join('');
     return `${sideBack(S.state)}
       <section class="title-card dc-head" aria-labelledby="dc-h"><span class="chip">${ic('discord')}Community</span><h1 id="dc-h">Join the Save Garage Discord</h1>
-        <p>The Save Garage community: get help, share outfits, cars and saves, ask for features, and see updates and the live status channel.</p>
+        <p>The Save Garage community for the original app: get help with Save Garage, share outfits, cars and saves, ask for features, and see updates and the live status channel.</p>
+        <p class="note">For SaveWave Editor help and bug reports, use the <a href="https://github.com/clsbanks/savewave-editor/issues/new/choose" target="_blank" rel="noopener noreferrer">fork issue tracker</a>. Do not send SaveWave Editor problems to Save Garage.</p>
         <div class="row dc-join"><a class="btn primary" href="${esc(dcInvite())}" data-sg-discord target="_blank" rel="noopener noreferrer">${ic('discord')}<span>Join the Discord</span>${ic('external', 1)}</a>
           <span class="note">Opens in your browser.</span></div></section>
       <div class="stack dc-body">
@@ -30828,10 +30816,9 @@
       ['refused', quote('GarlicSaves sign-in refused'),
         para('It may have been turned off, or it may have expired. Click Sign in again and approve SaveWave Editor on GarlicSaves once more, then try again.')],
       ['offline', quote('Decryption service offline'), para('Check your internet connection, then try again. GarlicSaves may also be down for a while.')],
-      ['vip-priority', 'Does paying make a transfer faster? Save Garage VIP and GarlicSaves Priority',
-        para('VIP on the Save Garage Discord: the VIP role with its own icon, GIFs in chat and an exclusive VIP chat. £15, paid once. While the offer lasts, it comes with 1 month of GarlicSaves Priority.',
-          'How fast a transfer goes depends on GarlicSaves, the service that unlocks and locks your save. GarlicSaves has its own Priority, which skips its free queue, so when the free queue is busy a Priority transfer usually goes through right away. Without that month, VIP doesn’t make transfers faster.')
-        + `<p>How to get your month of Priority</p>${vipSteps()}` + para('Already have VIP? You can claim the month too, while passes are available.')]]],
+      ['vip-priority', 'Does SaveWave Editor have VIP or paid options?',
+        para('No. SaveWave Editor is free software with no VIP, tips, custom roles or paid queue.',
+          'Save Garage VIP and GarlicSaves Priority belong to other services and are not part of this fork. Report a problem on the fork’s GitHub issue tracker instead.')]]],
     ['download', 'Downloading', 'download', 0, [
       ['power', 'The power button step times out, does nothing or ends the download',
         para('Download again. When this page asks, press the power button on the PS5 itself (not the PS button on the controller) for about one second, then let go. It beeps after you let go. Holding it longer turns the PS5 off. You have about 5 minutes.',
@@ -30945,20 +30932,20 @@
     // 1.37.0: tips, through the Support dialog (its links open the website; Help itself links out only to the guide)
     ['privacy', 'Privacy', 'lock', 0, [
       ['models3d', '3D: where do the models come from?',
-        () => para('The 3D views (View in 3D, the Outfit editor and Saved outfits, the Garage’s 3D editor) use Save Garage’s own 3D models, exported from the game’s files and hosted at savegarage.dev/assets3d/. The page asks savegarage.dev for a model when you open one, with nothing about you or your save, and your browser may keep it in its cache. Nothing is asked of any other site.')
-          + para('The models are for official Save Garage releases: before the first one, SaveWave Editor asks savegarage.dev for a pass that shows it is one. The pass lasts a day or two, is the same for every copy of SaveWave Editor, and carries nothing about you, this computer or your save.')
-          + para('An item without a model is marked “No 3D model yet”. Without the models (no internet, or a browser without WebGL) an outfit shows as a list.')
+        () => para('The 3D views (View in 3D, the Outfit editor and Saved outfits, the Garage’s 3D editor) use Save Garage’s own 3D models, exported from the game’s files and hosted by the upstream Save Garage project.',
+          'Those hosted models are only for official Save Garage releases, so SaveWave Editor, a modified fork, cannot use them. The 3D views that need them are off in this fork.',
+          'An item without a model is marked “No 3D model yet”. Other parts of the editor still work.')
           + (S.models3d?.error ? `<p class="note m3d-fail">${m3dFailNote('m3d-fail-line')}</p>` : '')]]],
-    ['support', 'Supporting Save Garage', 'heart', 0, [
-      ['tips', 'How can I support Save Garage?',
-        para('Save Garage is made and run by HGM, with the contributors who open pull requests. It is a lot of work for a very small team, and donations are what keep it going and free.',
-          'To leave a tip, click Support at the top of the page or the button below. Each choice opens savegarage.dev in your browser.',
-          'You can also get VIP on the Save Garage Discord, £15 paid once, with Get VIP below. While the offer lasts, it comes with 1 month of GarlicSaves Priority.',
-          'Or get a custom role on the Save Garage Discord, £10 paid once, with Get a custom role below: your own name and colour, cosmetic only with no extra permissions. It’s a way to support Save Garage: it doesn’t speed up decryption or change any queue.')
-        + `<div class="row"><button class="btn small" type="button" data-act="support" aria-haspopup="dialog">${ic('heart')}Support Save Garage</button>`
-        + `<a class="btn small" href="https://savegarage.dev/vip" target="_blank" rel="noopener noreferrer" data-act="vip">${ic('gem')}Get VIP</a>`
-        + `<a class="btn small" href="https://savegarage.dev/custom-roles" target="_blank" rel="noopener noreferrer" data-act="roles">${ic('palette')}Get a custom role</a></div>`
-        + para('Tipping is up to you, and every feature stays free. Reporting a problem or telling a friend about Save Garage helps too.')]]]];
+    ['support', 'Support and downloads', 'heart', 0, [
+      ['tips', 'How do I get help or download SaveWave Editor?',
+        para('SaveWave Editor is free software maintained by CLS Enterprises. It has no paid version, tips, VIP or custom roles.',
+          'Download SaveWave Editor from its GitHub Releases page: https://github.com/clsbanks/savewave-editor/releases.',
+          'Get help, report a bug or ask for a feature on the fork issue tracker: https://github.com/clsbanks/savewave-editor/issues/new/choose.',
+          'For a security problem, use GitHub private vulnerability reporting: https://github.com/clsbanks/savewave-editor/security/advisories/new.',
+          'SaveWave Editor is not the official Save Garage. Do not send SaveWave Editor problems to NotHGM or the Save Garage community.')
+        + `<div class="row"><button class="btn small" type="button" data-act="support" aria-haspopup="dialog">${ic('heart')}Support SaveWave Editor</button>`
+        + `<a class="btn small" href="https://github.com/clsbanks/savewave-editor/releases" target="_blank" rel="noopener noreferrer">${ic('download')}Downloads</a>`
+        + `<a class="btn small" href="https://github.com/clsbanks/savewave-editor/issues/new/choose" target="_blank" rel="noopener noreferrer">${ic('help')}Report a problem</a></div>`]]]];
 
   // Usage view (owner tool, not linked anywhere): open #usage in the address bar. Shows how the decryption service is
   // answering and, when a personal worker is set, how often it has stepped in. Reads state only; no controls.
@@ -31007,11 +30994,11 @@
     return `${sideBack(S.state)}
       <section class="title-card st3-head"><h1>Help</h1>
         <p>Find the message or the problem you see. When a step fails, Show details lists what happened.</p>
-        <div class="row"><button type="button" class="btn small" data-act="find-open">${ic('search')}Find a feature</button><button type="button" class="btn small quiet" data-act="go" data-view="discord">${ic('discord')}Join Discord</button></div></section>
+        <div class="row"><button type="button" class="btn small" data-act="find-open">${ic('search')}Find a feature</button><a class="btn small quiet" href="https://github.com/clsbanks/savewave-editor/issues/new/choose" target="_blank" rel="noopener noreferrer">${ic('help', 1)}Report a problem</a></div></section>
       <div class="help">
         <nav class="help-toc" aria-label="Help"><ol>${toc}</ol></nav>
         <div class="help-groups">${groups}
-          <p class="note help-more">More answers and the issue tracker are on GitHub: <a href="https://github.com/clsbanks/savewave-editor" target="_blank" rel="noopener noreferrer" data-no-i18n>github.com/clsbanks/savewave-editor</a></p>
+          <p class="note help-more">More answers and the issue tracker are on the fork’s GitHub page: <a href="https://github.com/clsbanks/savewave-editor/issues" target="_blank" rel="noopener noreferrer" data-no-i18n>github.com/clsbanks/savewave-editor/issues</a></p>
           <div class="row"><button class="btn primary" data-act="go" data-view="back">Continue${ic('arrow-right', 1)}</button></div>
         </div>
       </div>`;
@@ -31035,21 +31022,14 @@
       : `The edit for ${name} didn’t match this save. Reload the page and try again.`;
   }
   const helpLink = (group, entry, text = 'Help') => `<button class="link help-link" type="button" data-act="go" data-view="help" data-help="${group}"${entry ? ` data-entry="${entry}"` : ''}>${ic('help', 1)}${text}</button>`;
-  // the online guide (1.56.0): a short "Read more" link out to the exact savegarage.dev guide or FAQ section for a topic,
-  // so the error card and the key steps point to the same page the Discord helper does (its anchors are mirrored here from
-  // savegarage-discord/config/faq-links.json). The link opens in the browser; nothing about the player or their save is sent.
-  const GUIDE_SITE = 'https://savegarage.dev';
+  // Help links for error cards and steps point to the fork's GitHub issue tracker, where SaveWave Editor help lives.
+  // The link opens in the browser; nothing about the player or their save is sent.
+  const GUIDE_SITE = 'https://github.com/clsbanks/savewave-editor/issues/new/choose';
   const GUIDE = {
-    // the steps
-    signin: '/guide#sign-in', pair: '/guide#pair', download: '/guide#download', edit: '/guide#edit', send: '/guides/send-back#send',
-    connect: '/guide#connect', linux: '/guide#linux-notes',
-    // the recurring problems and stuck points
-    'ce-112025': '/faq#ce-112025-1', firewall: '/faq#firewall', power: '/guide#download',
-    nw: '/guides/send-back#nw-errors', ipv6: '/guides/send-back#needs-ipv6', 'wont-load': '/guides/send-back#wont-load',
-    'ce-120064': '/faq#ce-120064-3', garlicsaves: '/guides/send-back#garlicsaves', 'item-limit': '/guides/money#limits',
-    'not-jsav': '/guide#troubleshooting', xbox: '/guide#xbox', 'xbox-changed': '/faq#xbox-cloud-changed',
-    backups: '/safety#backups', troubleshooting: '/guide#troubleshooting'};
-  const guideUrl = topic => GUIDE[topic] ? GUIDE_SITE + GUIDE[topic] : '';
+    signin: 1, pair: 1, download: 1, edit: 1, send: 1, connect: 1, linux: 1,
+    'ce-112025': 1, firewall: 1, power: 1, nw: 1, ipv6: 1, 'wont-load': 1, 'ce-120064': 1,
+    garlicsaves: 1, 'item-limit': 1, 'not-jsav': 1, xbox: 1, 'xbox-changed': 1, backups: 1, troubleshooting: 1};
+  const guideUrl = topic => GUIDE[topic] ? GUIDE_SITE : '';
   // the "More help" an error card links out to, by its code (families and aliases keyed by their raw code)
   const GUIDE_ERR = {
     pair_failed: 'ce-112025', console_not_found: 'ce-112025', console_timeout: 'troubleshooting',
@@ -31064,10 +31044,10 @@
     save_item_limit: 'item-limit', permission: 'linux',
     xbox_cloud_locked: 'xbox', xbox_cloud_changed: 'xbox-changed', xbox_not_jsav: 'not-jsav'};
   // text is translated (delta_156_inhelp); the URL is an href, so i18n never touches it
-  const guideLink = (topic, text = 'Read more on savegarage.dev') => { const u = guideUrl(topic);
+  const guideLink = (topic, text = 'Get help on GitHub') => { const u = guideUrl(topic);
     return u ? `<a class="link help-link guide-link" href="${u}" target="_blank" rel="noopener noreferrer">${ic('external', 1)}${text}</a>` : ''; };
-  // a calm "See this step on savegarage.dev" affordance under a step's heading (not a warning, so no caution sign)
-  const stepGuide = topic => guideUrl(topic) ? `<p class="st3-guide">${guideLink(topic, 'See this step on savegarage.dev')}</p>` : '';
+  // a calm "Get help on GitHub" affordance under a step's heading (not a warning, so no caution sign)
+  const stepGuide = topic => guideUrl(topic) ? `<p class="st3-guide">${guideLink(topic, 'Get help on GitHub')}</p>` : '';
   // the Help an error has: [group, answer], by its code (a permission error on Linux has its own)
   const HELP_ERR = {
     console_not_found: ['connect', 'not-found'], pair_failed: ['connect', 'not-listed'], port_in_use: ['connect', 'ports'],
@@ -31117,13 +31097,13 @@
     ['Put the originals back', ['Send back'], 'undo restore original revert backup', {view: 'send'}],
     ['Help', [], 'faq troubleshooting problems questions', {view: 'help'}],
     ['Where my saves and data folder are', ['Help'], 'where are my saves data files folder file location downloads backups kept on this computer open the folder path appdata find my save files save location where does save garage keep', {help: ['send', 'where']}],
-    ['Does VIP or paying make transfers faster?', ['Help'], 'vip priority faster speed up queue skip pay paid donate buy worth it supporter role discord garlicsaves transfer slow waiting line 5 dollars', {help: ['signin', 'vip-priority']}],
+    ['Does SaveWave Editor have VIP or paid options?', ['Help'], 'vip priority faster speed up queue skip pay paid donate buy worth it supporter role discord garlicsaves transfer slow waiting line 5 dollars fork free', {help: ['signin', 'vip-priority']}],
     ['No game sound after sending the save back', ['Help'], 'no sound audio missing sounds silent party chat headset headphones all audio after transfer console settings', {help: ['send', 'no-sound']}],
     ['3D quality', ['Help'], '3d quality simple normal high detail slow memory phone graphics model viewer reload crash', {help: ['edit', '3d-quality']}],
     ['Credits', [], 'contributors thanks image credits', {view: 'credits'}],
     // 1.62.0 (discordtab-162): the Discord page, by what people come to it for (its words are translated, DC_WORDS)
-    ['Join Discord', [], DC_WORDS, {view: 'discord'}],
-    ['Ask for help on Discord', [], DC_WORDS, {view: 'discord'}],
+    ['Save Garage Discord', [], DC_WORDS, {view: 'discord'}],
+    ['Get help with SaveWave Editor', ['Help'], 'support help issue github bug report problem fork download releases savewave editor', {help: ['support', 'tips']}],
     ['Language', [], 'language translate deutsch français español português italiano polski русский العربية 日本語 한국어 中文', {lang: true}],
     ['Check for updates', [], 'update version new release automatically', {foot: '[data-act="update-check"], #update'}],
     // Edit: the sections, then what is inside them
@@ -31483,16 +31463,13 @@
       <div class="row"><button type="button" class="btn small" data-act="find-open">${ic('search')}Find a feature</button><button type="button" class="btn small quiet" data-act="go" data-view="help">${ic('help', 1)}Help</button></div></div></div>`;
   }
 
-  // ---- Support Save Garage (1.37.0). SaveWave Editor is free; a player it helped can leave a tip on savegarage.dev/support,
-  // the page that holds the payment links, so they can change there without an update. The
-  // page makes no request of its own for any of this: it only shows links, which open in the player's browser
-  // (target=_blank: both desktop apps hand those to the system browser). The Support pill in the masthead, the footer link
-  // and the Help answer open the Support dialog; the Done screen after a send-back shows a quiet card; and after a
-  // send-back this page saw succeed, the dialog asks, not while a job runs. It keeps a little in this browser's
-  // localStorage, as the language is kept (save-garage-support: {"since": first seen, "asked": the version last seen}).
-  const SUPPORT_URL = 'https://savegarage.dev/support';
-  const TIPS = [1, 3, 5, 10, 20];                  // the website’s ?a= amounts, in pounds: "£5" in every language
-  const TIP_MIN = 1, TIP_MAX = 1000;               // the typed custom amount’s bounds, in pounds
+  // ---- Support SaveWave Editor: links to the fork's GitHub issue tracker, release downloads and private security
+  // reporting. The page makes no payment request. It keeps a little in this browser's localStorage, as the language is
+  // kept (save-garage-support: {"since": first seen, "asked": the version last seen}).
+  const SUPPORT_URL = 'https://github.com/clsbanks/savewave-editor/issues/new/choose';
+  const RELEASES_URL = 'https://github.com/clsbanks/savewave-editor/releases';
+  const SOURCE_URL = 'https://github.com/clsbanks/savewave-editor';
+  const SECURITY_URL = 'https://github.com/clsbanks/savewave-editor/security/advisories/new';
   const SUPPORT_KEY = 'save-garage-support';
   const SUPPORT_WAIT = 3800;                       // after a send-back: the "Save delivered" moment (2.6 s), then a breath
   // what it remembers, or null where this browser keeps nothing (then it never asks)
@@ -31516,87 +31493,43 @@
   const firstRun = () => FIRST_RUN && !S.state?.update?.installed;
   // the dialog may ask whenever this browser keeps its settings (it only comes up after a send-back this page saw succeed)
   const supportMay = () => !!prefs();
-  // the player has seen it in this version (opened Support, or followed a tip link), so the dialog won't ask in it
+  // the player has seen it in this version (opened Support, or followed a support link), so the dialog won't ask in it
   const supportSeen = () => { const v = S.state?.version, p = prefs(); if (v && p && p.asked !== v) savePrefs({...p, asked: v}); };
 
   const heartMark = `<span class="porthole heart" aria-hidden="true">${ic('heart')}</span>`;
   const LINK_OUT = 'target="_blank" rel="noopener noreferrer"';   // a new window: the player's browser
-  // the tip choices: the set amounts (£1 to £20), each a link to the website, and a box to type another amount (checked
-  // here, then the same website, where Stripe takes the amount). id keeps the label and the box unique when two jars
-  // show at once (the Done card and the dialog).
-  const tipChoices = id => `<div class="tip-pick"><p class="tip-label" id="${id}">Leave a tip</p>
-      <div class="tips" role="group" aria-labelledby="${id}">${TIPS.map(a => `<a class="btn small tip" href="${SUPPORT_URL}?a=${a}" ${LINK_OUT} data-act="tip" data-value="${a}"><span data-no-i18n>£${a}</span></a>`).join('')}</div>
-      <div class="tip-custom">
-        <label class="tip-custom-lbl" for="${id}-amt">Or enter another amount</label>
-        <div class="tip-custom-row">
-          <span class="tip-custom-cur" aria-hidden="true" data-no-i18n>£</span>
-          <input class="tip-custom-in ip" id="${id}-amt" type="text" inputmode="decimal" autocomplete="off" aria-label="Amount in pounds">
-          <button class="btn small tip" type="button" data-act="tip-custom">Tip</button>
-        </div>
-        <p class="tip-custom-err" role="alert" hidden>Enter an amount between £${TIP_MIN} and £${TIP_MAX}.</p>
-      </div>
-      <p class="note">Each choice opens savegarage.dev in your browser.</p></div>`;
-  // VIP (1.60.0): the VIP role on the Save Garage Discord, sold on savegarage.dev/vip, under the tips as another way to
-  // support. A link like the tips (it opens in the player's browser, and counts as following one); it unlocks nothing
-  // here. Since 1.69.1 it comes with a month of GarlicSaves Priority, which GarlicSaves gives to a buyer who links the
-  // same Discord account there; the number is limited, so every text says "while the offer lasts". The wording is the
-  // site's VIP page's.
-  const VIP_URL = 'https://savegarage.dev/vip';
-  // how a VIP gets the month (1.69.1): the same steps here and in Help. "Link with Discord" is GarlicSaves' own button,
-  // in English on its page, so it stays as it is in every language. A function, as Help above uses it before this line runs
-  function vipSteps() {
-    return `<ol class="vip-steps"><li>Sign in on garlicsaves.com, or make a free account there.</li>
-        <li>In the Discord box there, click “Link with Discord”. Use the Discord account that has VIP.</li>
-        <li>Sign in to SaveWave Editor with that same GarlicSaves account. The Sign in step then shows Priority next to your name.</li></ol>`;
-  }
-  const vipChoice = id => `<div class="vip-pick" role="group" aria-labelledby="${id}"><p class="tip-label" id="${id}">Or get VIP</p>
-      <p class="vip-text">VIP on the Save Garage Discord: the VIP role with its own icon, GIFs in chat and an exclusive VIP chat. £15, paid once.</p>
-      <p class="vip-text">While the offer lasts, VIP comes with 1 month of GarlicSaves Priority, which skips GarlicSaves’ free queue. The month doesn’t renew by itself.</p>
-      <p class="vip-how">How to get your month of Priority</p>
-      ${vipSteps()}
-      <p class="vip-text">Already have VIP? You can claim the month too, while passes are available.</p>
-      <div class="row"><a class="btn small vip-get" href="${VIP_URL}" ${LINK_OUT} data-act="vip">${ic('gem')}Get VIP</a></div></div>`;
-  // Custom Roles (1.64.0): a custom role on the Save Garage Discord, sold on savegarage.dev/custom-roles, a third way to
-  // support alongside the tips and VIP. A link like the tips and VIP (it opens in the player's browser, and counts as
-  // following one); it is cosmetic only, unlocks nothing here and speeds nothing up, and the block says so.
-  const ROLES_URL = 'https://savegarage.dev/custom-roles';
-  const rolesChoice = id => `<div class="roles-pick" role="group" aria-labelledby="${id}"><p class="tip-label" id="${id}">Or get a custom role</p>
-      <p class="vip-text">A custom role on the Save Garage Discord: your own name and colour, cosmetic only with no extra permissions. £10, paid once.</p>
-      <p class="vip-text">It’s a way to support Save Garage: it doesn’t speed up decryption or change any queue.</p>
-      <div class="row"><a class="btn small vip-get" href="${ROLES_URL}" ${LINK_OUT} data-act="roles">${ic('palette')}Get a custom role</a></div></div>`;
-  const SUPPORT_LEAD = 'Save Garage is made and run by HGM, with the contributors who open pull requests. It is a lot of work for a very small team, and donations are what keep it going and free.';
+  // The fork's help links: issue tracker, downloads and private security reports. The Support dialog, footer links,
+  // Help answer and the quiet Done card all use these.
+  const supportLinks = () => `<div class="row"><a class="btn small" href="${SUPPORT_URL}" ${LINK_OUT}>${ic('help', 1)}Report a problem</a>
+      <a class="btn small" href="${RELEASES_URL}" ${LINK_OUT}>${ic('download', 1)}Downloads</a>
+      <a class="btn small" href="${SECURITY_URL}" ${LINK_OUT}>${ic('lock', 1)}Report a security problem</a></div>`;
+  const SUPPORT_LEAD = 'SaveWave Editor is free software maintained by CLS Enterprises. Get help, report a problem or ask for a feature on the fork’s GitHub issue tracker. Report security problems privately through GitHub.';
   // the Done screen's card, under the success message: quiet (no primary button, nothing lit), and it blocks nothing
   const supportCard = () => `<section class="panel support-card" aria-labelledby="support-card-h">
-      <div class="support-head">${heartMark}<div class="support-text"><h2 class="h3" id="support-card-h">Support Save Garage</h2>
-        <p class="detail">Save Garage is made and run by HGM, with the contributors who open pull requests. If it helped you, a tip keeps it going.</p></div></div>
-      ${tipChoices('tip-label-card')}${vipChoice('vip-label-card')}${rolesChoice('roles-label-card')}</section>`;
+      <div class="support-head">${heartMark}<div class="support-text"><h2 class="h3" id="support-card-h">Support SaveWave Editor</h2>
+        <p class="detail">${SUPPORT_LEAD}</p></div></div>${supportLinks()}
+      <p class="note">SaveWave Editor is maintained by CLS Enterprises, not NotHGM. Do not send SaveWave Editor problems to NotHGM or the Save Garage project.</p></section>`;
   // an occasional, dismissible line on the Edit home: shown to a returning player at most once per version, never on a
   // first run, never while a job runs, and not in a version whose send-back question has already come up. Opening
   // Support, or Dismiss, settles it for this version. It blocks nothing and interrupts no edit or transfer.
   const supportNudgeShow = () => { const v = S.state?.version, p = prefs(); return !!(v && p && !firstRun() && !running() && p.nudged !== v && p.asked !== v); };
   const supportNudge = () => supportNudgeShow() ? `<div class="support-nudge" role="note">${heartMark}
-      <p class="support-nudge-text"><strong>Support Save Garage</strong> <span>Save Garage is made and run by HGM, with the contributors who open pull requests. If it helped you, a tip keeps it going.</span></p>
+      <p class="support-nudge-text"><strong>Need help?</strong> <span>Get help with SaveWave Editor on the fork’s GitHub issue tracker.</span></p>
       <button class="btn small quiet" type="button" data-act="support" aria-haspopup="dialog">${ic('heart')}Support</button>
       <button class="btn small quiet support-nudge-x" type="button" data-act="support-nudge-dismiss" aria-label="Dismiss">${ic('x')}</button></div>` : '';
-  // a VIP bar under the support bar on the Edit home: shown together with it (same gate, same Dismiss), a second quiet
-  // way to support. It opens savegarage.dev/vip in the player's browser.
-  const vipNudge = () => supportNudgeShow() ? `<div class="support-nudge vip-nudge" role="note"><span class="porthole heart vip-ph" aria-hidden="true">${ic('gem')}</span>
-      <p class="support-nudge-text"><strong>Get VIP</strong> <span>VIP on the Save Garage Discord: the VIP role with its own icon, GIFs in chat and an exclusive VIP chat. £15, paid once. While the offer lasts, it comes with 1 month of GarlicSaves Priority.</span></p>
-      <a class="btn small quiet vip-get" href="${VIP_URL}" ${LINK_OUT} data-act="vip">${ic('gem')}Get VIP</a>
-      <button class="btn small quiet support-nudge-x" type="button" data-act="support-nudge-dismiss" aria-label="Dismiss">${ic('x')}</button></div>` : '';
-  // the dialog's content: 'panel', the tip choices (from the pill, the footer and Help), or 'ask', the once-per-version
-  // question after a send-back, whose Support Save Garage turns it into the panel and whose Get VIP opens
-  // savegarage.dev/vip in the browser (and closes it, as a tip link does). data-first: where the keyboard starts
-  // ("Not now" when it asks, so a stray Enter only closes it)
+  // Upstream Save Garage VIP promotion is not part of this fork.
+  const vipNudge = () => '';
+  // the dialog's content: 'panel', the fork support links (from the pill, the footer and Help), or 'ask', the
+  // once-per-version note after a send-back. data-first: where the keyboard starts ("Not now" when it asks, so a stray
+  // Enter only closes it)
   function supportBody(mode) {
-    const head = `<div class="support-head">${heartMark}<h2 id="support-title" tabindex="-1"${mode === 'panel' ? ' data-first' : ''}>Support Save Garage</h2></div>
+    const head = `<div class="support-head">${heartMark}<h2 id="support-title" tabindex="-1"${mode === 'panel' ? ' data-first' : ''}>Support SaveWave Editor</h2></div>
         <p class="support-lead" id="support-lead">${SUPPORT_LEAD}</p>`;
     if (mode === 'ask') return `<div class="dialog-box">
-        <p class="support-done">${ic('check-circle')}<span>Your save is back on the PS5</span></p>${head}
-        <div class="dialog-actions"><button class="btn primary" type="button" data-act="support-open">${ic('heart')}Support Save Garage</button>
-          <a class="btn" href="${VIP_URL}" ${LINK_OUT} data-act="vip">${ic('gem')}Get VIP</a>
-          <button class="btn" type="button" data-act="support-later" data-first>Not now</button></div></div>`;
-    return `<div class="dialog-box">${head}${tipChoices('tip-label-dialog')}${vipChoice('vip-label-dialog')}${rolesChoice('roles-label-dialog')}
+        <p class="support-done">${ic('check-circle')}<span>Your save is back on the PS5</span></p>${head}${supportLinks()}
+        <div class="dialog-actions"><button class="btn" type="button" data-act="support-later" data-first>Not now</button></div></div>`;
+    return `<div class="dialog-box">${head}${supportLinks()}
+        <p class="note">SaveWave Editor is maintained by CLS Enterprises, not NotHGM. For the original Save Garage, see its own project page.</p>
         <div class="dialog-actions"><button class="btn" type="button" data-act="support-close">Close</button></div></div>`;
   }
   // the dialog is in the page only while it is open (a <dialog> at the end of <body>), so nothing of it is left closed
@@ -31690,25 +31623,6 @@
     if (!$('#passed').hidden) { supportSoon.t = setTimeout(supportAsk, 400); return; }
     savePrefs({...prefs(), asked: S.state.version});
     openSupport('ask');
-  }
-  // the typed custom amount: a plain number from £1 to £1000 (up to two decimal places). Valid, it opens the website's
-  // custom tip in the player's browser, where Stripe takes the amount; invalid, it shows the hint and stays put. Nothing
-  // about the save or the player ever leaves.
-  function supportTip(btn) {
-    const wrap = btn.closest('.tip-pick'), input = wrap?.querySelector('.tip-custom-in'), err = wrap?.querySelector('.tip-custom-err');
-    const raw = (input?.value || '').trim().replace(/^£\s*/, ''), amt = Number(raw);
-    if (!/^\d+(\.\d{1,2})?$/.test(raw) || !(amt >= TIP_MIN && amt <= TIP_MAX)) {
-      if (err) err.hidden = false;
-      if (input) { input.setAttribute('aria-invalid', 'true'); input.focus(); }
-      return;
-    }
-    if (err) err.hidden = true;
-    if (input) input.removeAttribute('aria-invalid');
-    supportSeen();
-    const a = document.createElement('a');
-    a.href = `${SUPPORT_URL}?a=custom`; a.target = '_blank'; a.rel = 'noopener noreferrer';
-    document.body.append(a); a.click(); a.remove();
-    if (btn.closest('dialog')) setTimeout(supportClose);
   }
 
   // ---- The update prompt (1.49.0). When SaveWave Editor finds a newer version (the engine checks at start-up and every 6
@@ -32751,8 +32665,8 @@
       : `<span>About ${ago(est.seconds)} to go</span> <small>Estimated from your recent saves</small>`;
     return `${eta ? `<div class="detail eta">${eta}</div>` : ''}${cryptoLines(job)}${closeOk(job)}<div class="detail">${stageList(job)}</div>${noPlay(job)}`;
   };
-  // a step Save Garage's backup service did because GarlicSaves couldn't (state.job.backup); Show details names it
-  const backupNote = job => (job.backup || []).length ? `<div class="callout backup-used"><div>GarlicSaves couldn’t do a step of this job in time, so Save Garage’s backup service at savegarage.dev did it. The save was processed in memory there and not stored.</div></div>` : '';
+  // a step Save Garage's upstream backup service did because GarlicSaves couldn't (state.job.backup); Show details names it
+  const backupNote = job => (job.backup || []).length ? `<div class="callout backup-used"><div>GarlicSaves couldn’t do a step of this job in time, so the upstream Save Garage backup service did it. That service is not part of SaveWave Editor.</div></div>` : '';
   // what the player's own PS5 did in this job (state.job.worker, 1.56.0): the transfer keys, a decrypt, an encrypt or a re-sign
   const workerNote = job => (job.worker || []).length ? `<p class="own-did">${ic('console')}<span>Your own PS5 did part of this job. Show details says which steps.</span></p>` : '';
   // tabindex: a long log scrolls inside its box, so the keyboard can scroll it too
@@ -33417,18 +33331,12 @@
         .catch(e => problemToast(e, {title: PB_SETTING})).finally(() => { S.updAuto = null; renderUpdate(); updRender(); });
       return;
     }
-    if (a === 'tip' || a === 'vip' || a === 'roles') {   // a link to savegarage.dev (a tip, VIP, or a custom role): it opens in the browser as it is
-      supportSeen();
-      if (b.closest('dialog')) setTimeout(supportClose);
-      return;
-    }
     if (b.tagName === 'A') return;
     e.preventDefault();
     if (a === 'support') { openSupport('panel', b); return; }   // the masthead pill, the footer link, Help's button
-    if (a === 'support-open') { supportPanel(); return; }       // the question's Support Save Garage: the tip choices
+    if (a === 'support-open') { supportPanel(); return; }
     if (a === 'support-later' || a === 'support-close') { supportClose(); return; }
     if (a === 'support-nudge-dismiss') { const v = S.state?.version; if (v) savePrefs({...prefs(), nudged: v}); b.closest('.support-nudge')?.remove(); return; }
-    if (a === 'tip-custom') { supportTip(b); return; }
     if (a === 'art-preview') { openLightbox(b.dataset, b); return; }
     if (a === 'cloud-check') { S.localError = null; cloudMount(true); return; }
     if (a === 'wdc-hide') { if (S.wdc) S.wdc.hidden = S.wdc.sig; wdcDraw(); return; }

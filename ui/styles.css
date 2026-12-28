@@ -184,7 +184,7 @@ body {
 [data-nav="b"] .nav-foot { order: 7; }
 /* icon-forward utilities: labels are kept for screen readers but clipped from view */
 [data-nav="b"] .find-pill .mast-pill-label, [data-nav="b"] .find-pill .find-kbd,
-[data-nav="b"] #discord-pill .mast-pill-label, [data-nav="b"] #support-pill .mast-pill-label, [data-nav="b"] #vip-pill .mast-pill-label,
+[data-nav="b"] #discord-pill .mast-pill-label, [data-nav="b"] #support-pill .mast-pill-label, [data-nav="b"] #download-pill .mast-pill-label,
 [data-nav="b"] .cv-pill .mast-pill-label, [data-nav="b"] .ap-pill .mast-pill-label {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
@@ -3848,7 +3848,7 @@ div.help { display: grid; gap: var(--sg-space-6); align-items: start; }   /* the
 #support-pill .icon, .support-link .icon { color: var(--sg-text-accent); }
 /* VIP (1.60.0), beside the heart: a link to savegarage.dev/vip styled as a pill (and in the footer, as the Support link) */
 a.mast-pill { text-decoration: none; }
-#vip-pill .icon { color: var(--sg-sun-gold); }   /* the VIP role is gold */
+#download-pill .icon { color: var(--sg-sun-gold); }   /* the VIP role is gold */
 .foot .legal .support-link { display: inline-flex; align-items: center; gap: .3rem; margin-inline-start: .6rem; color: inherit; font-size: inherit; text-underline-offset: 2px; }
 .foot .legal .support-link .icon { width: .95rem; height: .95rem; }
 .dialog {
@@ -3919,9 +3919,9 @@ a.mast-pill { text-decoration: none; }
   #support-pill .mast-pill-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
   /* VIP: the gem alone (its name stays for screen readers), in the row with the status and the version, not the corner;
      relative and above, as the Colours pill, so #find-pill's static hit area doesn't take its taps */
-  #vip-pill { position: relative; z-index: 1; inset: auto; width: 2rem; padding: 0; justify-content: center; }
-  #vip-pill::after { inset: -6px; }
-  #vip-pill .mast-pill-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+  #download-pill { position: relative; z-index: 1; inset: auto; width: 2rem; padding: 0; justify-content: center; }
+  #download-pill::after { inset: -6px; }
+  #download-pill .mast-pill-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
   .dialog-box { padding: var(--sg-space-4); }
   .dialog-actions > .btn { flex: 1 1 100%; }
   .support-head { gap: var(--sg-space-3); }

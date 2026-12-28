@@ -132,7 +132,7 @@
   86% { transform: translateY(0); }
 }
 .mast-pill.nudge-hop { animation: sg-nudge-hop 620ms var(--sg-ease-out); }
-#vip-pill.nudge-hop { color: var(--sg-coral); }
+#download-pill.nudge-hop { color: var(--sg-coral); }
 @media (prefers-reduced-motion: reduce) { .mast-pill.nudge-hop { animation: none; } }
 
 /* ---- the VIP bar sits under the support bar on the Edit home ---- */
