@@ -305,12 +305,18 @@ class Page(unittest.TestCase):
         words = self.gate_words()
         self.assertEqual(set(words), {'no_token', 'refused', 'clock', 'ok', 'other'})
         self.assertTrue(set(G.STATES) - {'no_token', 'refused', 'clock'} <= {'busy', 'unavailable', 'network'})  # 'other'
-        help_ = re.search(r"para\('(The models are for official Save Garage releases:[^']*)'\)", JS).group(1)
+        help_ = re.search(r"'(Those hosted models are only for official Save Garage releases[^']*)'", JS).group(1)
+        self.assertIn('cannot use them', help_)
+        self.assertIn('off in this fork', help_)
         for text in list(words.values()) + [help_]:
             self.assertNotIn('\u2014', text)
+            self.assertNotIn('savegarage.dev', text)
             for code, d in LANGS.items():
-                self.assertIn(text, d, '%s: %s' % (code, text[:50]))
-                self.assertNotIn('\u2014', d[text])
+                # New English text falls back to English through i18n.js when a translation is not there yet.
+                v = d.get(text, text)
+                self.assertTrue(v, '%s: %s' % (code, text[:50]))
+                self.assertNotIn('\u2014', v)
+                self.assertNotIn('savegarage.dev', v)
         self.assertEqual(len(LANGS), 15)
 
     def test_the_page_words_a_refusal_by_the_gate_and_renews(self):

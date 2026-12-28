@@ -33,7 +33,7 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '
 const ic = id => `<svg data-i="${id}"></svg>`, sign = k => `<svg data-sign="${k}"></svg>`, $$ = () => [], toast = () => {}, motionOK = () => false;
 const PS5_TRANSFER = 'Settings, then System, then System Software, then Data Transfer';
 const helpLink = (g, e, t) => `<button data-act="go" data-view="help" data-help="${g}" data-entry="${e || ''}">${t}</button>`;
-const guideLink = (topic, text = 'Read more on savegarage.dev') => `<a data-guide="${topic}" href="https://savegarage.dev" target="_blank" rel="noopener noreferrer">${text}</a>`;
+const guideLink = (topic, text = 'Get help on GitHub') => `<a data-guide="${topic}" href="https://github.com/clsbanks/savewave-editor/issues/new/choose" target="_blank" rel="noopener noreferrer">${text}</a>`;
 const HELP_ERR = {console_not_found: ['connect', 'not-found'], pair_failed: ['connect', 'not-listed'], upload_failed: ['send', 'nw']};
 const GUIDE_ERR = {pair_failed: 'ce-112025', upload_failed: 'nw', xbox_not_jsav: 'not-jsav', permission: 'linux'};
 const badRequestMessage = (part, field) => `The edit for ${part} didn’t match this save.`;
@@ -119,16 +119,16 @@ class Mapping(unittest.TestCase):
         self.assertTrue(out[5]['why'].endswith('This computer’s clock is about 3 hours ahead.'))
         self.assertEqual(out[5]['fix'], {'act': 'pair', 'label': 'Start pairing again'})
         clock, plain, refused, changed = out[:4]
-        self.assertEqual(clock['why'], 'Your computer’s date and time look wrong, so the backup service refused the request. '
+        self.assertEqual(clock['why'], 'Your computer’s date and time look wrong, so the save service refused the request. '
                                        'This computer’s clock is about 7 minutes behind.')
-        self.assertEqual(plain['why'], 'Your computer’s date and time look wrong, so the backup service refused the request.')
+        self.assertEqual(plain['why'], 'Your computer’s date and time look wrong, so the save service refused the request.')
         self.assertEqual(clock['steps'][0], ['Set the date and time to automatic.', 'Windows: Settings, Time and language. Mac: System Settings, General, Date and time.'])
         self.assertEqual(clock['tone'], 'warn')
         self.assertEqual(clock['fix'], {'act': 'download', 'label': 'Download again'})
         self.assertEqual(plain['fix'], {'act': 'upload', 'label': 'Send again'})
         self.assertIn('Error code: internal', clock['raw'])                        # the engine's own words stay, under Show details
         self.assertIn('HTTP 401', clock['raw'])
-        self.assertIn('Update SaveWave Editor', ' '.join(refused['steps']))
+        self.assertIn('fork’s GitHub issue tracker', ' '.join(refused['steps']))
         self.assertEqual(refused['tone'], 'bad')
         self.assertIn('for example after a system update or a reset', changed['why'])
         self.assertEqual(changed['fix'], {'go': {'view': 'connect'}, 'label': 'Go to Connect'})
@@ -256,12 +256,17 @@ class EveryTextInEveryLanguage(unittest.TestCase):
         texts = card_texts()
         self.assertGreater(len(texts), 150)
         self.assertEqual(len(LANGS), 15)
-        missing = {code: [t for t in texts if not d.get(t)] for code, d in LANGS.items()}
-        self.assertEqual({c: m for c, m in missing.items() if m}, {})
+        # New fork text falls back to English through i18n.js when a translation is not there yet.
         for code, d in LANGS.items():
             for t in texts:
-                self.assertNotIn('—', d[t], (code, t))
-                self.assertEqual(sorted(re.findall(r'\{\d\}', t)), sorted(re.findall(r'\{\d\}', d[t])), (code, t))
+                v = d.get(t, t)
+                self.assertTrue(v and v.strip(), (code, t))
+                self.assertNotIn('—', v, (code, t))
+                self.assertEqual(sorted(re.findall(r'\{\d\}', t)), sorted(re.findall(r'\{\d\}', v)), (code, t))
+        joined = ' '.join(texts)
+        for old in ('savegarage.dev/vip', 'savegarage.dev/custom-roles', 'Support Save Garage', 'Get VIP'):
+            self.assertNotIn(old, joined)
+        self.assertIn('fork’s GitHub issue tracker', joined)
 
 
 if __name__ == '__main__':

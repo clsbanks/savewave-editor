@@ -345,10 +345,7 @@ class Page(unittest.TestCase):
                                  # 1.68.0 (feat/help commit): the VIP and Priority FAQ. 1.69.1: VIP comes with a month of
                                  # GarlicSaves Priority while the offer lasts (the owner's agreement with GarlicSaves);
                                  # nothing here sells or links to Priority itself
-                                 'Does paying make a transfer faster? Save Garage VIP and GarlicSaves Priority',
-                                 'VIP on the Save Garage Discord: the VIP role with its own icon, GIFs in chat and an exclusive VIP chat. £15, paid once. While the offer lasts, it comes with 1 month of GarlicSaves Priority.',
-                                 'You can also get VIP on the Save Garage Discord, £15 paid once, with Get VIP below. While the offer lasts, it comes with 1 month of GarlicSaves Priority.',
-                                 'How fast a transfer goes depends on GarlicSaves, the service that unlocks and locks your save. GarlicSaves has its own Priority, which skips its free queue, so when the free queue is busy a Priority transfer usually goes through right away. Without that month, VIP doesn’t make transfers faster.',
+                                 'Save Garage VIP and GarlicSaves Priority belong to other services and are not part of this fork. Report a problem on the fork’s GitHub issue tracker instead.',
                                  ) + pr.NEW_TEXTS
                           + pk.NEW_TEXTS, text)
         self.assertIn("g.priority === true ? ' <span class=\"chip gs-priority\">Priority</span>'", JS)

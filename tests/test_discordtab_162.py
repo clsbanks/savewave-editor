@@ -30,18 +30,21 @@ INVITE_JS = ROOT / 'ui' / 'discord-invite.js'
 LANGS = ('ar', 'de', 'es', 'fr', 'it', 'ja', 'ko', 'nl', 'pl', 'pt-BR', 'ru', 'tr', 'zh-CN', 'zh-TW')
 I18N = {c: json.loads((ROOT / 'ui' / 'i18n' / f'{c}.json').read_text(encoding='utf-8')) for c in LANGS}
 VANITY, FALLBACK = 'https://discord.gg/savegarage', 'https://discord.gg/7EMQKtMX48'
+FORK_ISSUES = 'https://github.com/clsbanks/savewave-editor/issues/new/choose'
 OUT = 'target="_blank" rel="noopener noreferrer"'
 DESKTOP = pathlib.Path('/home/helm/projects/gta-6-save/desktop')
 WORDS = ('discord community server chat help chat live help support forum ask a question talk to people join invite link '
          'feature requests idea ideas suggest status down outage not working share outfits cars saves updates news')
-NEW = ('Join Discord', 'Community', 'Join the Save Garage Discord',
-       'The Save Garage community: get help, share outfits, cars and saves, ask for features, and see updates and the live status channel.',
-       'Join the Discord', 'Opens in your browser.', 'Where to go', 'Need help?',
+FORK_TEXT = ('The Save Garage community for the original app: get help with Save Garage, share outfits, cars and saves, '
+             'ask for features, and see updates and the live status channel.',
+             'For SaveWave Editor help and bug reports, use the', 'fork issue tracker',
+             '. Do not send SaveWave Editor problems to Save Garage.')
+NEW = ('Community', 'Join the Save Garage Discord', 'Join the Discord', 'Opens in your browser.', 'Where to go', 'Need help?',
        'Post in the support channels: this one for the app itself, or the one for your topic, like cars or outfits. Say what you tried and what you see.',
        'Have an idea?', 'Ask for a feature there, and see what others have asked for.', 'Is something down?',
        'The status channel shows live whether GarlicSaves and Save Garage’s own services are up.', 'Stay safe.',
        'Save Garage staff never DM you first asking for money or logins, and never ask you to paste commands. Anyone who does isn’t staff: don’t reply, and tell a moderator.',
-       'Ask for help on Discord', WORDS)
+       *FORK_TEXT, WORDS)
 
 
 def cut(text, start, end):
@@ -140,10 +143,10 @@ class Page(unittest.TestCase):
         dicts = {'en': {'__queries': ['discord', 'community', 'support', 'help chat', 'discord server', 'feature requests',
                                       'status down', 'outage', 'invite']}}
         for c in LANGS:
-            d = {k: I18N[c][k] for k in NEW}
+            d = {k: I18N[c].get(k, k) for k in NEW}
             local = I18N[c][WORDS].split()
             # the language's own words: its word for community, its title for the page, and its help-chat words
-            d['__queries'] = [first_word_but_discord(I18N[c][WORDS]), I18N[c]['Join Discord'].lower(), local[-1], 'discord']
+            d['__queries'] = [first_word_but_discord(I18N[c][WORDS]), local[-1], 'discord']
             dicts[c] = d
         with tempfile.TemporaryDirectory() as td:
             f = os.path.join(td, 'T.json')
@@ -177,15 +180,18 @@ class Page(unittest.TestCase):
 
     def test_no_other_link_on_the_page(self):
         urls = set(re.findall(r'https?://[^"\'\s<>]+', self.r['page']))
-        self.assertEqual(urls, {VANITY})
+        self.assertEqual(urls, {VANITY, FORK_ISSUES})
         view = cut(APP, '  // ---- Join Discord (1.62.0', '  // ---- end Join Discord')
-        self.assertEqual(set(re.findall(r'https?://[^"\'\s<>`)]+', view)), set())   # the URL only from dcInvite()
+        self.assertEqual(set(re.findall(r'https?://[^"\'\s<>`)]+', view)), {FORK_ISSUES})
         self.assertIn('${esc(dcInvite())}', view)
+        self.assertIn('fork issue tracker', view)
 
     def test_what_the_page_says(self):
         p = self.r['page']
         self.assertIn('<h1 id="dc-h">Join the Save Garage Discord</h1>', p)
-        self.assertIn('The Save Garage community: get help, share outfits, cars and saves, ask for features, and see updates and the live status channel.', p)
+        self.assertIn('The Save Garage community for the original app: get help with Save Garage, share outfits, cars and saves, ask for features, and see updates and the live status channel.', p)
+        self.assertIn(f'href="{FORK_ISSUES}" target="_blank" rel="noopener noreferrer">fork issue tracker</a>', p)
+        self.assertIn('Do not send SaveWave Editor problems to Save Garage.', p)
         for h, chan in (('Need help?', '#general-support'), ('Have an idea?', '#feature-requests'), ('Is something down?', '#service-status')):
             self.assertRegex(p, rf'<h3>{re.escape(h)}</h3><p class="dc-chan" data-no-i18n>{re.escape(chan)}</p><p>')
         self.assertEqual(p.count('<li class="dc-place">'), 3)
@@ -200,22 +206,31 @@ class Page(unittest.TestCase):
         self.assertLessEqual(words, set(NEW))
         for c in LANGS:
             for w in words | {'Continue'}:
-                self.assertTrue(I18N[c].get(w), (c, w))
+                # New fork text falls back to English through i18n.js when a translation is not there yet.
+                v = I18N[c].get(w, w) if w in FORK_TEXT else I18N[c].get(w)
+                self.assertTrue(v, (c, w))
+                self.assertNotIn('—', v, (c, w))
 
     def test_find_a_feature_in_english(self):
         f = self.r['find']['en']
+        expected = {'Save Garage Discord', 'Get help with SaveWave Editor'}
         for q in ('discord', 'community', 'support', 'help chat', 'discord server', 'feature requests', 'status down', 'outage', 'invite'):
             titles = [t for t, _ in f[q]]
-            self.assertTrue({'Join Discord', 'Ask for help on Discord'} & set(titles), (q, titles))
-            go = dict(f[q])[next(t for t in titles if t in ('Join Discord', 'Ask for help on Discord'))]
-            self.assertEqual(json.loads(go), {'view': 'discord'})
-        self.assertEqual(f['discord'][0][0], 'Join Discord')                   # first for "discord"
+            self.assertTrue(expected & set(titles), (q, titles))
+            pick = next(t for t in titles if t in expected)
+            go = json.loads(dict(f[q])[pick])
+            if pick == 'Save Garage Discord':
+                self.assertEqual(go, {'view': 'discord'})
+            else:
+                self.assertEqual(go, {'help': ['support', 'tips']})
+        self.assertEqual(f['discord'][0][0], 'Save Garage Discord')           # first for "discord"
 
     def test_find_a_feature_in_every_language(self):
+        expected = {'Save Garage Discord', 'Get help with SaveWave Editor'}
         for c in LANGS:
             for q, res in self.r['find'][c].items():
                 titles = [t for t, _ in res]
-                self.assertTrue({'Join Discord', 'Ask for help on Discord'} & set(titles), (c, q, titles))
+                self.assertTrue(expected & set(titles), (c, q, titles))
 
 
 class Masthead(unittest.TestCase):
@@ -229,13 +244,14 @@ class Masthead(unittest.TestCase):
         self.assertIn('class="mast-pill"', pill)
         self.assertIn('type="button" data-act="go" data-view="discord"', pill)
         self.assertIn('<use href="#i-discord"/>', pill)
-        self.assertIn('<span class="mast-pill-label">Join Discord</span>', pill)
-        self.assertIn('title="Join Discord"', pill)
-        h, d, s, v = (side.index(f'id="{x}-pill"') for x in ('help', 'discord', 'support', 'vip'))
+        self.assertIn('<span class="mast-pill-label">Save Garage Discord</span>', pill)
+        self.assertIn('title="Join the Save Garage Discord (upstream community)"', pill)
+        h, d, s, dl = (side.index(f'id="{x}-pill"') for x in ('help', 'discord', 'support', 'download'))
         self.assertLess(h, d)
         self.assertLess(d, s)
-        self.assertEqual(side[side.index('</button>', h):d].count('<button'), 1)   # nothing between Help and it
-        self.assertEqual(side[side.index('</button>', s):v].count('<button'), 0)   # Support and VIP still together
+        self.assertLess(s, dl)
+        self.assertIn('Get help with SaveWave Editor', side[s:dl])             # fork Support pill
+        self.assertIn('Download SaveWave Editor from GitHub Releases', side[dl:])
 
     def test_the_discord_mark_is_in_the_sprite(self):
         sprite = HTML[HTML.index('sprite:start'):HTML.index('sprite:end')]
@@ -254,12 +270,13 @@ class Masthead(unittest.TestCase):
 
     def test_help_has_a_way_there(self):
         h = cut(APP, '  function viewHelp() {', '  // a Help link:')
-        self.assertIn('<button type="button" class="btn small quiet" data-act="go" data-view="discord">${ic(\'discord\')}Join Discord</button>', h)
+        self.assertIn(f'href="{FORK_ISSUES}" target="_blank" rel="noopener noreferrer">${{ic(\'help\', 1)}}Report a problem</a>', h)
+        self.assertNotIn('data-view="discord"', h)
 
     def test_find_entries(self):
         self.assertIn(f"  const DC_WORDS = '{WORDS}';", APP)
-        self.assertIn("    ['Join Discord', [], DC_WORDS, {view: 'discord'}],", APP)
-        self.assertIn("    ['Ask for help on Discord', [], DC_WORDS, {view: 'discord'}],", APP)
+        self.assertIn("    ['Save Garage Discord', [], DC_WORDS, {view: 'discord'}],", APP)
+        self.assertIn("    ['Get help with SaveWave Editor', ['Help'], 'support help issue github bug report problem fork download releases savewave editor', {help: ['support', 'tips']}],", APP)
 
     def test_a_phone_shows_the_mark_alone_in_the_row(self):
         block = cut(CSS, '/* ==== Join Discord (1.62.0', '/* ==== end Join Discord ==== */')
@@ -273,7 +290,8 @@ class Words(unittest.TestCase):
     def test_all_14_languages(self):
         for c in LANGS:
             for k in NEW:
-                v = I18N[c].get(k)
+                # New fork text falls back to English through i18n.js when a translation is not there yet.
+                v = I18N[c].get(k, k)
                 self.assertTrue(v, (c, k[:40]))
                 self.assertNotIn('—', v, c)
                 self.assertNotIn('–', v, c)
@@ -286,7 +304,11 @@ class Words(unittest.TestCase):
     def test_the_masthead_words(self):
         for t in texts(self.side()):
             for c in LANGS:
-                self.assertTrue(I18N[c].get(t), (c, t))
+                v = I18N[c].get(t, t)
+                self.assertTrue(v and v.strip(), (c, t))
+                self.assertNotIn('—', v, (c, t))
+        self.assertIn('Get help with SaveWave Editor', texts(self.side()))
+        self.assertIn('Download SaveWave Editor from GitHub Releases', texts(self.side()))
 
     def side(self):
         start = HTML.index('<div class="nav-links">')

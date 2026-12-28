@@ -129,25 +129,28 @@ class KeyRefusedWait(gd.Folder):
 
 
 class Page(unittest.TestCase):
-    STEP = ('If signing in again doesn’t help, keep Save Garage’s backup service on (Sign in step, Advanced options) and '
-            'try again. GarlicSaves may be refusing your account right now.')
+    STEP = ('If signing in again doesn’t help, wait a few minutes and try again. '
+            'GarlicSaves may be refusing your account right now.')
 
     def test_the_words_in_14_languages(self):
         js = (ROOT / 'ui' / 'app.js').read_text('utf-8')
         m = re.search(r"garlic_key_disabled: '([^']*)'", js)
         self.assertTrue(m.group(1).endswith(self.STEP))
         self.assertIn("'Try once more.', '%s'" % self.STEP, js)       # the key_disabled card's steps
+        self.assertNotIn('backup service on (Sign in step', js)
+        self.assertNotIn('savegarage.dev', m.group(1) + self.STEP)
         langs = sorted((ROOT / 'ui' / 'i18n').glob('*.json'))
         self.assertEqual(len(langs), 15)
         for p in langs:
             d = json.loads(p.read_text('utf-8'))
             for k in (m.group(1), self.STEP):
                 with self.subTest(lang=p.stem, key=k[:30]):
-                    self.assertTrue(d.get(k))
-                    self.assertIn('GarlicSaves', d[k])
-                    self.assertIn('SaveWave Editor', d[k])
-                    self.assertNotIn(chr(0x2014), d[k])
-                    self.assertNotIn(chr(0x2013), d[k])
+                    v = d.get(k, k)          # new English text falls back to English through i18n.js
+                    self.assertTrue(v)
+                    self.assertIn('GarlicSaves', v)
+                    self.assertNotIn('backup service', v)
+                    self.assertNotIn(chr(0x2014), v)
+                    self.assertNotIn(chr(0x2013), v)
 
 
 if __name__ == '__main__':

@@ -317,18 +317,22 @@ class KeyService(unittest.TestCase):
 class Card(unittest.TestCase):
     def test_the_card_is_on_the_page_in_every_language(self):
         js = (ROOT / 'ui' / 'app.js').read_text(encoding='utf-8')
-        self.assertIn("backup_unreachable: {tone: 'warn', title: 'Save Garage’s backup service couldn’t be reached'", js)
-        keys = ['Save Garage’s backup service couldn’t be reached',
-                'GarlicSaves couldn’t do this job, and the web server in front of Save Garage’s backup service answered '
-                'with a server error each time SaveWave Editor tried it, so nothing was done. That is on the servers’ side: '
-                'your PS5, your network and SaveWave Editor are fine. Your saves are safe on this computer.']
+        self.assertIn("backup_unreachable: {tone: 'warn', title: 'The backup service couldn’t be reached'", js)
+        keys = ['The backup service couldn’t be reached',
+                'GarlicSaves couldn’t do this job, and the web server in front of the backup service answered with a '
+                'server error each time SaveWave Editor tried it, so nothing was done. That service is not part of '
+                'SaveWave Editor. Your PS5, your network and SaveWave Editor are fine, and your saves are safe on this computer.']
+        self.assertNotIn('savegarage.dev', '\n'.join(keys))
         files = sorted((ROOT / 'ui' / 'i18n').glob('*.json'))
         self.assertEqual(len(files), 15)
         for f in files:
             d = json.loads(f.read_text(encoding='utf-8'))
             for k in keys:
-                self.assertTrue(d.get(k), (f.name, k[:30]))
-                self.assertNotIn('—', d[k])
+                # New English text falls back to English through i18n.js when a translation is not there yet.
+                v = d.get(k, k)
+                self.assertTrue(v, (f.name, k[:30]))
+                self.assertNotIn('—', v)
+        self.assertNotIn('Save Garage’s backup service couldn’t be reached', js)
 
 
 if __name__ == '__main__':

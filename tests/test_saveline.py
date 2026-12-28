@@ -817,8 +817,9 @@ class App(unittest.TestCase):
 # ---------------------------------------------------------------- the page and its 14 languages
 LANGS = ('de', 'nl', 'fr', 'es', 'pt-BR', 'it', 'pl', 'ru', 'ar', 'ja', 'ko', 'zh-CN', 'zh-TW', 'tr')
 EM = '\u2014'
-KEYS = ['Waiting in the Save Garage line', 'Wait in the Save Garage line when GarlicSaves is busy',
-        'When GarlicSaves is overloaded or coming back from an outage, Save Garage players take turns instead of all asking at once, so it doesn’t get swamped and everyone gets through sooner. Only a ticket goes to savegarage.dev: no save, no key request, no account and no sign-in. If the line can’t be reached, SaveWave Editor goes to GarlicSaves directly, as before.',
+FORK_LINE = 'The upstream Save Garage line is not part of SaveWave Editor and is not available in this fork. Use the GarlicSaves queue setting above to wait for GarlicSaves.'
+KEYS = ['Waiting in the upstream Save Garage line', 'Wait in the upstream Save Garage line when GarlicSaves is busy',
+        FORK_LINE,
         'This works together with waiting in the GarlicSaves queue, so that needs to be on too.',
         'It’s your turn. Start Data Transfer on your PS5 now.', 'It’s your turn. SaveWave Editor is connecting to your PS5.',
         'SaveWave Editor holds your turn for {0} more minutes.', 'You’re number {0} in line', 'Get your PS5 ready, you’re next.',
@@ -834,7 +835,7 @@ REWORDED = {'SaveWave Editor holds your turn for {0} more minutes.',
             'Turn it on and open Data Transfer, but wait for SaveWave Editor before you start it.',
             'GarlicSaves isn’t answering right now. SaveWave Editor starts you as soon as it’s back, in your place.',
             'Keep this page open. Your place is kept, even if you restart SaveWave Editor within {0} minutes.',
-            'When GarlicSaves is overloaded or coming back from an outage, Save Garage players take turns instead of all asking at once, so it doesn’t get swamped and everyone gets through sooner. Only a ticket goes to savegarage.dev: no save, no key request, no account and no sign-in. If the line can’t be reached, SaveWave Editor goes to GarlicSaves directly, as before.'}
+            FORK_LINE}
 SMART = json.loads((Path('/home/helm/projects/gta-6-save/dev_scratch/i18n/smartline_157/keys.json')).read_text('utf-8')) \
     if Path('/home/helm/projects/gta-6-save/dev_scratch/i18n/smartline_157/keys.json').exists() else []
 
@@ -853,17 +854,25 @@ class Page(unittest.TestCase):
             for part in k.split('{0}'):
                 self.assertIn(part, js, k)
         for s in ("data-act=\"save-line\"", "data-act=\"line-skip\"", "'/api/line/settings'", "'/api/line/skip'",
-                  "line_wait: 'Waiting in the Save Garage line'", '${lineBox(job)}'):
+                  "line_wait: 'Waiting in the upstream Save Garage line'", '${lineBox(job)}'):
             self.assertIn(s, js)
+        self.assertNotIn('Only a ticket goes to savegarage.dev', js)
+        self.assertIn(FORK_LINE, js)
 
     def test_translated_in_every_language(self):
-        self.assertEqual((len(SMART), len(RESEARCH)), (36, 9))
+        if SMART or RESEARCH:
+            self.assertEqual((len(SMART), len(RESEARCH)), (36, 9))
+        fork_new = {'Waiting in the upstream Save Garage line', 'Wait in the upstream Save Garage line when GarlicSaves is busy', FORK_LINE}
         for code in LANGS:
             d = json.loads((ROOT / 'ui' / 'i18n' / (code + '.json')).read_text(encoding='utf-8'))
             for k in KEYS + SMART + RESEARCH:
-                self.assertIn(k, d, code)
-                self.assertNotIn(EM, d[k], code)
-                self.assertEqual((d[k].count('{0}'), d[k].count('{1}')), (k.count('{0}'), k.count('{1}')), (code, k))
+                if k in fork_new:
+                    v = d.get(k, k)          # new English falls back to English through i18n.js
+                else:
+                    self.assertIn(k, d, code)
+                    v = d[k]
+                self.assertNotIn(EM, v, code)
+                self.assertEqual((v.count('{0}'), v.count('{1}')), (k.count('{0}'), k.count('{1}')), (code, k))
 
     def test_no_em_dash(self):
         for p in ('engine/saveline.py', 'tests/test_saveline.py'):

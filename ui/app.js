@@ -4226,7 +4226,7 @@
   }
 
   // The Save Garage line (state.saveLine): off by default. When GarlicSaves is overloaded or coming back from an outage,
-  // Save Garage players take turns instead of all asking at once. Only a ticket goes to savegarage.dev. It waits within
+  // Save Garage players take turns instead of all asking at once. Only a ticket goes to the upstream service. It waits within
   // the queue-wait limit above, so it needs that on. Saved in config.json as saveLine (POST /api/line/settings).
   function lineToggle(st) {
     const l = st.saveLine;

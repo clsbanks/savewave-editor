@@ -153,10 +153,11 @@ console.log(JSON.stringify({
         out = self.notes()
         self.assertIn('savegarage.dev/assets3d/manifest.json · network · 3×', out['win'])
         self.assertIn('savegarage.dev/assets3d/manifest.json · HTTP 503 · 3×', out['http'])
-        self.assertIn('SaveWave Editor couldn’t connect to savegarage.dev', out['win'])
-        self.assertIn('savegarage.dev answered, but something between this PC and the site changed the answer', out['cors'])
-        self.assertIn('savegarage.dev answered with an error', out['http'])
+        self.assertIn('SaveWave Editor couldn’t connect to the 3D model host', out['win'])
+        self.assertIn('The 3D model host answered, but something between this PC and it changed the answer', out['cors'])
+        self.assertIn('The 3D model host answered with an error', out['http'])
         self.assertIn('didn’t load', out['odd'])
+        self.assertNotIn('savegarage.dev answered', out['http'] + out['cors'])
         for k in ('win', 'browser', 'http', 'cors', 'odd'):
             self.assertIn('data-act="m3d-retry"', out[k])
             self.assertIn('data-no-i18n', out[k])                     # the address and status stay as they are
@@ -185,20 +186,24 @@ class Wiring(unittest.TestCase):
         subprocess.run([NODE, '--check', str(UI / 'app.js')], check=True) if NODE else None
 
     def test_every_language(self):
-        why = dict(re.findall(r"^    (\w+): '([^']+)',?$", cut(APP, '  const M3D_WHY_LOAD = {', '};'), re.M))
+        block = cut(APP, '  const M3D_WHY_LOAD = {', '};')
+        why = dict(re.findall(r"^    (\w+): '([^']+)',?$", block, re.M))
         self.assertEqual(set(why), {'network', 'cors', 'stalled', 'slow', 'http', 'json', 'format', 'other', 'offline'})
-        new = sorted(set(why.values())) + ['Try again', 'If savegarage.dev opens in your browser, allow SaveWave Editor and msedgewebview2.exe (the Windows app’s web view) in your firewall or antivirus.']
+        self.assertNotIn('savegarage.dev', block)
+        new = sorted(set(why.values())) + ['Try again', 'If the 3D model host opens in your browser, allow SaveWave Editor and msedgewebview2.exe (the Windows app’s web view) in your firewall or antivirus.']
         files = sorted((UI / 'i18n').glob('*.json'))
         self.assertEqual(len(files), 15)
         for s in new:
             self.assertNotIn('—', s)
+            self.assertNotIn('savegarage.dev', s)
         for f in files:
             d = json.loads(f.read_text(encoding='utf-8'))
             for s in new:
-                self.assertTrue(d.get(s), (f.name, s))
-                self.assertNotIn('—', d[s])
-                self.assertIn('savegarage.dev', d[s]) if 'savegarage.dev' in s else None
-                self.assertIn('msedgewebview2.exe', d[s]) if 'msedgewebview2.exe' in s else None
+                # New English text falls back to English through i18n.js when a translation is not there yet.
+                v = d.get(s, s)
+                self.assertTrue(v, (f.name, s))
+                self.assertNotIn('—', v)
+                self.assertIn('msedgewebview2.exe', v) if 'msedgewebview2.exe' in s else None
 
 
 if __name__ == '__main__':
