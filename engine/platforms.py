@@ -1,7 +1,7 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 #
 # Parts of this file are adapted from ViceHex by spk-c (https://github.com/spk-c/ViceHex, engine/victory_save.py at
-# commit deb0b26, GPL-3.0; ViceHex is a modified version of Save Garage): the checks on every entry of a profile zip
+# commit deb0b26, GPL-3.0; ViceHex is a modified version of SaveWave Editor): the checks on every entry of a profile zip
 # (names that could leave the folder, device names, duplicates, encrypted or unknown packing, a file where a folder
 # is), skipping the game settings containers and what a title-folder backup holds besides saves and storage, and
 # replacing one story slot with every other entry kept and checked again. ViceHex's notice for that file reads:
@@ -393,10 +393,18 @@ SLOT_NAME_RE = re.compile(r'(?:(SARC[0-9]{4})%s|(memory)%s\.dat%s)(?:\.[A-Za-z0-
                           % (X.COPY_SUFFIX, X.COPY_SUFFIX, X.COPY_SUFFIX), re.I)
 
 
+# 1.70.0 (upfundsss on Discord: a save edited in another tool): one save's name inside a longer one, "SARC0002 new outfit"
+SLOT_INSIDE_RE = re.compile(r'(?<![A-Za-z0-9])SARC[0-9]{4}(?![A-Za-z0-9])', re.I)
+
+
 def _jsav_name(name):
     """The local-file name (SARC0001, memory.dat) a decrypted file's name gives, or None."""
-    m = SLOT_NAME_RE.fullmatch((name or '').replace('\\', '/').rsplit('/', 1)[-1])
-    return None if not m else 'memory.dat' if m.group(2) else _canon_save(m.group(1))
+    base = (name or '').replace('\\', '/').rsplit('/', 1)[-1]
+    m = SLOT_NAME_RE.fullmatch(base)
+    if m:
+        return 'memory.dat' if m.group(2) else _canon_save(m.group(1))
+    inside = {x.upper() for x in SLOT_INSIDE_RE.findall(base.replace('_', ' '))}
+    return _canon_save(inside.pop()) if len(inside) == 1 else None
 
 
 def _canon_save(name):

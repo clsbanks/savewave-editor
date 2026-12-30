@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """awake-161 (GitHub #380, Discord): players leave SaveWave Editor waiting for hours, often overnight, while GarlicSaves' free
 queue is paused, and the wait died when the computer slept. engine/keepawake.py keeps the computer from sleeping while a
 job runs or saves are decrypted in the background, reference-counted, and lets it sleep again when the last one ends,
@@ -454,7 +454,7 @@ class Source(unittest.TestCase):
         key = 'SaveWave Editor keeps this computer awake while it waits.'
         self.assertIn(key, (ROOT / 'ui' / 'app.js').read_text('utf-8'))
         files = sorted((ROOT / 'ui' / 'i18n').glob('*.json'))
-        self.assertEqual(len(files), 15)
+        self.assertEqual(len(files), 16)
         for f in files:
             v = json.loads(f.read_text('utf-8')).get(key)
             self.assertTrue(v and v != key, f.name)

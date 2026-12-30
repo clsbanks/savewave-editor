@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """healthbar-158 (red.john666 on Discord, Xbox, 1.57.0): "Health bar for Lucia disappeared from the World tab: I can only
 modify her stamina, melee and focus, whereas for Jason I can also modify his health."
 
@@ -23,7 +23,7 @@ import growth                                                                   
 import nodescript                                                                  # noqa: E402
 
 UI = ROOT / 'ui' / 'app.js'
-LANGS = ('ar', 'de', 'es', 'fr', 'it', 'ja', 'ko', 'nl', 'pl', 'pt-BR', 'ru', 'tr', 'vi', 'zh-CN', 'zh-TW')
+LANGS = ('ar', 'de', 'es', 'fr', 'hu', 'it', 'ja', 'ko', 'nl', 'pl', 'pt-BR', 'ru', 'tr', 'vi', 'zh-CN', 'zh-TW')
 OWNERS = {'lucia': 1, 'jason': 2}
 
 

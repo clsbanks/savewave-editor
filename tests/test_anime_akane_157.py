@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """SaveWave Editor 1.57.0: the Anime Akane (Discord request; dev_scratch/research/animeakane-157.md).
 
 A player (dangar._.) shared the car from their own save as a SaveWave Editor car code. CODE below is that code with only
@@ -205,7 +205,7 @@ class Page(unittest.TestCase):
 
     def test_translated(self):
         files = sorted((ROOT / 'ui' / 'i18n').glob('*.json'))
-        self.assertEqual(len(files), 15)
+        self.assertEqual(len(files), 16)
         for f in files:
             d = json.loads(f.read_text('utf-8'))
             for t in self.TEXTS:

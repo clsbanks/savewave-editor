@@ -281,7 +281,7 @@ console.log(JSON.stringify({n: t.n, len: t.ground.length, bld: t.bld.n, wet, sea
 
 @unittest.skipUnless(shutil.which('node'), 'node is not installed')
 class Art(unittest.TestCase):
-    """The map art manifests data.js reads (the game's own models and pictures on the Save Garage assets site)."""
+    """The map art manifests data.js reads (the game's own models and pictures on the SaveWave Editor assets site)."""
     def test_manifests(self):
         js = """
 const m = await import(%s);
@@ -328,7 +328,7 @@ class Texts(unittest.TestCase):
     def test_every_text_in_every_language(self):
         texts = self.texts()
         self.assertGreater(len(texts), 120)
-        self.assertEqual(len(LANGS), 15)
+        self.assertEqual(len(LANGS), 16)
         for code, d in LANGS.items():
             for t in texts:
                 self.assertTrue(d.get(t), (code, t))

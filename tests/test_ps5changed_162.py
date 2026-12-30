@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """ps5changed-162 (GitHub #445, wilksyae): players play GTA VI on the PS5 during a long decrypt wait.
 
   * A PS5 send-back can't tell that the game saved after the download. Unlike Xbox (xbox_cloud_changed, from the
@@ -204,7 +204,7 @@ class Words(unittest.TestCase):
                 for name in ('SaveWave Editor', 'PS5', 'GTA VI'):
                     self.assertLessEqual(name in k, name in d[k], (code, name, k))
             self.assertTrue(d.get(CLOSE), code)                 # the failure cards' line stays translated
-        self.assertEqual(len(list((ROOT / 'ui' / 'i18n').glob('*.json'))), 15)
+        self.assertEqual(len(list((ROOT / 'ui' / 'i18n').glob('*.json'))), 16)
 
     def test_the_page_says_them(self):
         page = JS.replace('kept for ${LINE_KEEPS} minutes', 'kept for {0} minutes')

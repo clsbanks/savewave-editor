@@ -324,7 +324,7 @@ class Card(unittest.TestCase):
                 'SaveWave Editor. Your PS5, your network and SaveWave Editor are fine, and your saves are safe on this computer.']
         self.assertNotIn('savegarage.dev', '\n'.join(keys))
         files = sorted((ROOT / 'ui' / 'i18n').glob('*.json'))
-        self.assertEqual(len(files), 15)
+        self.assertEqual(len(files), 16)
         for f in files:
             d = json.loads(f.read_text(encoding='utf-8'))
             for k in keys:

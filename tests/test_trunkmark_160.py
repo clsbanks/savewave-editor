@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.60.0, TRUNKMARK (Discord, drakovich_, 1.59.5, PS5 manual save). After raising trunk sizes in the Trunks tab:
 1. the car kept its "Unsaved edit" marker after every Save edits: a draft keeps every edit, saved or not, and the tab
    called any staged trunk unsaved. Now it is unsaved only while it differs from the edit the save was saved with
@@ -254,7 +254,7 @@ class TheTrunksTab(unittest.TestCase):
 
     def test_every_new_text_in_every_language(self):
         files = sorted((ROOT / 'ui' / 'i18n').glob('*.json'))
-        self.assertEqual(len(files), 15)
+        self.assertEqual(len(files), 16)
         for p in files:
             d = json.loads(p.read_text('utf-8'))
             for k in KEYS:

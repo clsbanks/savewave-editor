@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.61.0 (sendv4-161, 8 players: "can't transfer data", NW-102265-6, with Send over IPv4 on).
 
 - Send over IPv4 gave the older answer to every PS5, and the PS5s that ask for the newer one (their data over IPv6) turn
@@ -241,7 +241,7 @@ class ThePage(unittest.TestCase):
                 for name in ('PS5', 'IPv4', 'IPv6', 'SaveWave Editor'):
                     if name in k:
                         self.assertIn(name, v, (code, name))
-        self.assertEqual(len(LANGS), 15)
+        self.assertEqual(len(LANGS), 16)
 
 
 @unittest.skipUnless(HAVE_NODE, 'Node.js is not installed')

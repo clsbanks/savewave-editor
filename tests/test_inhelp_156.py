@@ -98,7 +98,7 @@ class GuideLinks(unittest.TestCase):
         self.assertNotIn('savegarage.dev/guides', UI)
 
     def test_language_files_stay_valid_and_keep_no_upstream_guide_link(self):
-        self.assertEqual(len(sorted(I18N.glob('*.json'))), 15)
+        self.assertEqual(len(sorted(I18N.glob('*.json'))), 16)
         for code in LANGS:
             d = json.loads((I18N / (code + '.json')).read_text(encoding='utf-8'))
             self.assertNotIn('https://savegarage.dev/guide', json.dumps(d, ensure_ascii=False), code)

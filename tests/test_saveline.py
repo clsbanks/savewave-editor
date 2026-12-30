@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """The Save Garage line (engine/saveline.py; dev_scratch/research/queue/01-design.md): the app takes a ticket before a
 GarlicSaves job, beats while it waits, goes to GarlicSaves itself once admitted, and says how the job went.
 
@@ -828,7 +828,7 @@ KEYS = ['Waiting in the upstream Save Garage line', 'Wait in the upstream Save G
         'SaveWave Editor holds your turn for {0} more minutes.', 'You’re number {0} in line', 'Get your PS5 ready, you’re next.',
         'Turn it on and open Data Transfer, but wait for SaveWave Editor before you start it.', 'Make sure it is on.',
         'GarlicSaves isn’t answering right now. SaveWave Editor starts you as soon as it’s back, in your place.',
-        'The line keeps Save Garage players from all asking GarlicSaves at once, so it doesn’t get swamped and everyone gets through sooner.',
+        'The line keeps SaveWave Editor players from all asking GarlicSaves at once, so it doesn’t get swamped and everyone gets through sooner.',
         'Keep this page open. Your place is kept, even if you restart SaveWave Editor within {0} minutes.',
         'Don’t wait, start now', 'Use the backup service now']
 
@@ -841,6 +841,15 @@ REWORDED = {'SaveWave Editor holds your turn for {0} more minutes.',
             FORK_LINE}
 SMART = json.loads((Path('/home/helm/projects/gta-6-save/dev_scratch/i18n/smartline_157/keys.json')).read_text('utf-8')) \
     if Path('/home/helm/projects/gta-6-save/dev_scratch/i18n/smartline_157/keys.json').exists() else []
+# 1.70.0: the limit's text no longer promises that it passes within a minute (on 24 and 25 Dec 2026 it lasted for hours)
+SMART = ['GarlicSaves limits how much one sign-in can ask for, and yours reached that limit. The limit lifts by itself, but on '
+         'a very busy day it can come back for hours. Your saves are safe on this computer.'
+         if k.startswith('GarlicSaves lets each sign-in send only so many jobs a minute') else k for k in SMART]
+
+# 1.70.0 (hiddenagenda724, Discord: "I signed in once"): "Your sign-in reached" was read as a number of sign-ins
+SMART = [k.replace('Your sign-in reached GarlicSaves’ limit', 'You’ve reached GarlicSaves’ limit')
+         .replace('You’ve reached GarlicSaves’ limit for now', 'You’ve reached GarlicSaves’ limit')
+         .replace('You’ve reached GarlicSaves’ limit', 'You’ve reached GarlicSaves’ limit for now') for k in SMART]
 
 
 # 02-research.md: the ETA range, the limit warning, slow keys and the line-not-answering note

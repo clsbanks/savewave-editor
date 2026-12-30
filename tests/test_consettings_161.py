@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """consettings-161 (GitHub #436 "PS5 Bricked", #244, the 1.60.0 no game sound reports): with Console Settings ticked in
 Data Transfer the PS5 asks the source for its console settings (0xB4, after the last save file). The send tool answered
 every one with zeros (1 for key 0x02020000), and the PS5 took them as its own settings. Now it sends nothing for them:
@@ -231,7 +231,7 @@ class Page(unittest.TestCase):
         self.assertLess(box.index('USER_DATA_ONLY'), box.index('NO_POWER'))
 
     def test_every_text_in_every_language(self):
-        self.assertEqual(len(LANGS), 15)
+        self.assertEqual(len(LANGS), 16)
         for f in LANGS:
             d = json.loads(f.read_text(encoding='utf-8'))
             for text in CARD:

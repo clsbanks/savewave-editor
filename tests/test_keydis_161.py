@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """keydis-161 (player report, 14 Dec 2026): sending back failed with garlic_key_disabled, "GarlicSaves turned the request
 down for this worker key (HTTP 403)", at the encrypting stage, and signing in again didn't help. GarlicSaves was refusing
 the account's key, and FailoverGarlic never handed a 401/403 to the backup service, which doesn't use that key.
@@ -140,7 +140,7 @@ class Page(unittest.TestCase):
         self.assertNotIn('backup service on (Sign in step', js)
         self.assertNotIn('savegarage.dev', m.group(1) + self.STEP)
         langs = sorted((ROOT / 'ui' / 'i18n').glob('*.json'))
-        self.assertEqual(len(langs), 15)
+        self.assertEqual(len(langs), 16)
         for p in langs:
             d = json.loads(p.read_text('utf-8'))
             for k in (m.group(1), self.STEP):

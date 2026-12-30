@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Garage fixes of 1.56.0 (branch garage-156), from player reports.
 
 GitHub #196 follow-ups: a car registered with Registered to kept its tracker (registering and Remove tracker are
@@ -258,7 +258,7 @@ EN = [
 class Translations(unittest.TestCase):
     def test_every_language(self):
         files = sorted((ROOT / 'ui' / 'i18n').glob('*.json'))
-        self.assertEqual(len(files), 15)
+        self.assertEqual(len(files), 16)
         self.assertTrue(EN)
         for f in files:
             d = json.loads(f.read_text(encoding='utf-8'))

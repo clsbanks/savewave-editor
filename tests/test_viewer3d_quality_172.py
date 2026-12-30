@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Issue #172 (1.54.0): on the 1.53.1 Windows app the Mod shop loaded the high-detail car by itself, its Detail menu was
 disabled while it loaded, and the page ran out of memory and was reloaded, losing the edits not kept yet. Now:
 - one remembered 3D quality, Simple / Normal / High (ui/quality3d.js), never High unless picked, Simple on a device with
@@ -371,7 +371,7 @@ class ThePage(unittest.TestCase):
             self.assertIn(s, APP)
             self.assertNotIn('—', s)
         files = sorted((UI / 'i18n').glob('*.json'))
-        self.assertEqual(len(files), 15)
+        self.assertEqual(len(files), 16)
         for f in files:
             d = json.loads(f.read_text(encoding='utf-8'))
             for s in new + [k for k in d if k.startswith('Pick a lighter 3D quality.') or k.startswith('SaveWave Editor keeps your choice in this browser')]:

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.57.0 (autosavebig-157; rkebk23 on Discord, Windows 1.56.0, PS5): save_autosave_too_big "2382144 bytes, at most
 2080000 (save 2 of 2: sdimg_sce_sdmemory)". The log said "The Autosave would get too big, so its edits were not saved;
 the other saves go on", then the job went to ready_to_upload and ended FAIL: Save edits to all saves had saved the manual
@@ -221,7 +221,7 @@ class Card(unittest.TestCase):
                 'Your edits to the Autosave weren’t saved: they would make it too big for the PS5.',
                 'Your other saves are saved and ready to send.']
         files = sorted((ROOT / 'ui' / 'i18n').glob('*.json'))
-        self.assertEqual(len(files), 15)
+        self.assertEqual(len(files), 16)
         self.assertIn('tr', [f.stem for f in files])
         for f in files:
             d = json.loads(f.read_text('utf-8'))

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.51.0, a player on 1.50.0: "why it say this, I'm legit not editing my autosave". The save bar showed
 save_autosave_too_big under "The End of the Road", the mission title of both the Autosave and a manual save, so nothing
 said which save was open, and a patch job's error stayed in the bar when another save was picked.
@@ -158,7 +158,7 @@ class Page(unittest.TestCase):
 
     def test_badges_in_the_bar_the_picker_and_the_copy_panel(self):
         bar = JS[JS.index('  function renderPending() {'):JS.index('  // the bar leaves when everything')]
-        self.assertEqual(bar.count('${slotLine(s)}<small>'), 5)      # 1.69.0: a VODKA save's bar too
+        self.assertEqual(bar.count('${slotLine(s)}<small>'), 6)      # 1.69.0: a VODKA save's bar too; 1.70.0: edits the PS5 took
         # 1.57.0 (pendslot-157): unsaved edits of a download's save say the save they go to, badge and all
         self.assertEqual(bar.count('${st.localEdit ? slotLine(s) : saveToLine(s)}<small>'), 1)
         self.assertNotIn('<small><span data-no-i18n>${esc(missionName(s))}', bar)
@@ -189,7 +189,7 @@ class Page(unittest.TestCase):
                  'This is about the Autosave (memory.dat), not this manual save: the Autosave’s edits would make it too big to send back. Your edits fit this manual save.',
                  'Save edits to all saves but the Autosave', 'Leave the Autosave out', 'Autosave', 'Manual save {0}']
         files = sorted((ROOT / 'ui' / 'i18n').glob('*.json'))
-        self.assertEqual(len(files), 15)
+        self.assertEqual(len(files), 16)
         for f in files:
             d = json.loads(f.read_text('utf-8'))
             for t in texts:

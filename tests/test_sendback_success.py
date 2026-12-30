@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """What "Your save is back on the PS5" proves (1.56.0), and the stall watchdog (GitHub #189).
 
 rapidcarcano87 (1.55.0, Discord) pasted the job box of a send-back waiting at "Waiting for Data Transfer on the PS5"
@@ -300,6 +300,8 @@ class Page(unittest.TestCase):
         # consettings-161: User data only first, then the power button, both only while no stop before any file is shown
         self.assertIn('&& !noFiles ? `<div class="callout danger user-data-only" role="note"><strong>${USER_DATA_ONLY}', render)
         self.assertIn('<div class="callout"><strong>${NO_POWER}', render)
+        # 1.70.0: a known network cause stands before the notes every send has
+        self.assertLess(render.index('uploadNetworkHelp(job.hint)'), render.index('user-data-only'))
         self.assertIn('The PS5 didn’t take the save', body('function uploadNoFilesHelp('))
 
     def test_the_stall_card(self):

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """GitHub #186 again (PMTEA42, 1.55.0, PS5): Edition & Special still said "No free spot in a standard garage you own"
 while Your garages showed Port Gellhorn Station Garage "1 of 1 free" and the Billionaire penthouse "3 of 6 free".
 
@@ -115,7 +115,7 @@ class Page(unittest.TestCase):
         body = js[js.index('  function gaGarages('):]
         body = body[:body.index('\n  }\n')]
         self.assertIn('GA_KIND[grp.head.kind]', body)
-        self.assertIn('sub + kind', body)
+        self.assertIn('sub + parkSub + kind', body)
 
 
 class Engine(unittest.TestCase):

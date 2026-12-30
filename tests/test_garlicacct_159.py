@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.59.0, garlicacct-159: the GarlicSaves account on the Sign in step.
 
   * Sign out of GarlicSaves (POST /api/signout, this computer only) forgets the worker key, the installation ID
@@ -342,10 +342,14 @@ class Page(unittest.TestCase):
         for text in re.findall(r"'([^'\n]*Priority[^'\n]*)'", JS):
             self.assertIn(text, (' <span class="chip gs-priority">Priority</span>',
                                  '<p class="note">Priority comes with the GarlicSaves account you sign in with.</p>',
+                                 # 1.70.0 (gsPrioLine): whether the account signed in has Priority, always said
+                                 'This account has GarlicSaves Priority, so it skips the free queue.',
+                                 'This account has no GarlicSaves Priority, so it uses the free queue.',
+                                 'GarlicSaves hasn’t said yet whether this account has Priority.',
                                  # 1.68.0 (feat/help commit): the VIP and Priority FAQ. 1.69.1: VIP comes with a month of
                                  # GarlicSaves Priority while the offer lasts (the owner's agreement with GarlicSaves);
                                  # nothing here sells or links to Priority itself
-                                 'Save Garage VIP and GarlicSaves Priority belong to other services and are not part of this fork. Report a problem on the fork’s GitHub issue tracker instead.',
+                                 'SaveWave Editor VIP and GarlicSaves Priority belong to other services and are not part of this fork. Report a problem on the fork’s GitHub issue tracker instead.',
                                  ) + pr.NEW_TEXTS
                           + pk.NEW_TEXTS, text)
         self.assertIn("g.priority === true ? ' <span class=\"chip gs-priority\">Priority</span>'", JS)
@@ -374,7 +378,7 @@ class Page(unittest.TestCase):
         self.assertIn('data-act="signin" ${s.retryIn ? \'disabled\' : \'\'}', SIGNIN_VIEW)
 
     def test_new_texts_in_every_language(self):
-        self.assertEqual(len(LANGS), 15)
+        self.assertEqual(len(LANGS), 16)
         for t in NEW_TEXTS:
             self.assertIn(t.replace('{0}', '${') if '{0}' in t else t, JS.replace('${s.waitLeft}', '${').replace('${Math.max(1, n)}', '${')
                           .replace('${Math.ceil(n / 60)}', '${'), t)

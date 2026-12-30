@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """GitHub #195 (bruhmometum, Xbox, 1.56.0): the first player confirmation that the Armed vehicle weapons (Armed
 Valkyrie, Armed Buzzard) and a called P-996 LAZER's weapons work on an Xbox, the weapon swap picked on the weapon
 wheel but only holding while on the ground. This pins the reworded in-app notes (ui/app.js GA_ARMED_NOTE and
@@ -43,7 +43,7 @@ class App(unittest.TestCase):
 
     def test_translated(self):
         files = sorted((ROOT / 'ui' / 'i18n').glob('*.json'))
-        self.assertEqual(len(files), 15)
+        self.assertEqual(len(files), 16)
         for f in files:
             d = json.loads(f.read_text(encoding='utf-8'))
             for key, toks in ((ARMED_NOTE, []), (CALL_KEY, ['{0}'])):

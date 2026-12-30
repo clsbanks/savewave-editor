@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.59.4, the free wait (a live test of 1.59.3 on 12 Dec 2026 with a free GarlicSaves account: GarlicSaves up with 27
 workers, its free queue closed with 308 waiting). GarlicSaves answered the decrypt with 429, the job log said "no answer
 from it", the backup service was busy four times in a row and the job failed after about 4 minutes.
@@ -290,7 +290,7 @@ class Wording(unittest.TestCase):
 
     def test_the_free_wait_lines(self):
         text = self.log_of(
-            ('decrypt', 'wait', garlic.FreeWait("GarlicSaves' free queue is closed (308 waiting) and Save Garage's backup "
+            ('decrypt', 'wait', garlic.FreeWait("GarlicSaves' free queue is closed (308 waiting) and SaveWave Editor's backup "
                                                 "service is busy too, so this decrypt keeps waiting")),
             ('decrypt', 'busy', relayworker.BackupUnavailable(503, 'busy')),
             ('decrypt', 'start', garlic.FreeWait("still waiting for GarlicSaves' free queue to reopen, 308 waiting in it")),
@@ -326,9 +326,9 @@ class Wording(unittest.TestCase):
 
 
 class Page(unittest.TestCase):
-    NEW = ('Waiting for GarlicSaves’ free queue to reopen (closed now); Save Garage’s backup service is busy too, trying both',
-           'Waiting for GarlicSaves’ free queue to reopen (closed now, {0} waiting); Save Garage’s backup service is busy too, trying both',
-           'Waiting for GarlicSaves’ limit to pass; Save Garage’s backup service is busy too, trying both',
+    NEW = ('Waiting for GarlicSaves’ free queue to reopen (closed now); SaveWave Editor’s backup service is busy too, trying both',
+           'Waiting for GarlicSaves’ free queue to reopen (closed now, {0} waiting); SaveWave Editor’s backup service is busy too, trying both',
+           'Waiting for GarlicSaves’ limit to pass; SaveWave Editor’s backup service is busy too, trying both',
            'waiting for GarlicSaves’ free queue')
 
     def test_the_decrypting_panel_stage(self):
@@ -358,12 +358,12 @@ class Page(unittest.TestCase):
         src = (ROOT / 'ui' / 'app.js').read_text('utf-8')
         self.assertIn("c.wait && (c.wait.why === 'closed' || c.wait.why === 'limited')", src)
         self.assertIn('waitClosed:', src)
-        self.assertIn("Waiting for GarlicSaves’ free queue to reopen (closed now, ${n} waiting); Save Garage’s backup "
+        self.assertIn("Waiting for GarlicSaves’ free queue to reopen (closed now, ${n} waiting); SaveWave Editor’s backup "
                       "service is busy too, trying both", src)
 
     def test_every_new_text_in_14_languages_without_dashes_or_priority(self):
         langs = sorted((ROOT / 'ui' / 'i18n').glob('*.json'))
-        self.assertEqual(len(langs), 15)
+        self.assertEqual(len(langs), 16)
         for p in langs:
             d = json.loads(p.read_text('utf-8'))
             for k in self.NEW:

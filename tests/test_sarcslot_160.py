@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.60.0 (staff, kidsonyerks: "how do i know what the latest save is? the tool used to tell me the sarc"). Every list of
 saves says which file each one is and which is newest:
 
@@ -52,7 +52,7 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '
 const T = s => s, dateLang = () => 'en-GB', ymdhm = d => d.toISOString();
 const nf = new Intl.NumberFormat('en'), nf2 = new Intl.NumberFormat('en', {maximumFractionDigits: 2});
 const ic = id => `<svg data-i="${id}"></svg>`, problemCard = () => '<div class="pb"></div>';
-const keysReady = () => true, running = () => false, platErr = c => c, kindText = () => 'kind', riskTag = () => '';
+const keysReady = () => true, running = () => false, platErr = c => c, kindText = () => 'kind', riskTag = () => '', platRisk = () => '';
 const platTag = p => `<span class="plat-tag">${p}</span>`, keysBody = () => '';
 const XBOX_FORMAT = ['xbox', 'victory', 'whiplash', 'pcport'];
 const pendingDec = s => !!s?.decrypt;
@@ -249,7 +249,7 @@ class EveryList(unittest.TestCase):
             self.assertIn(sel, CSS)
 
     def test_translations(self):
-        self.assertEqual(len(LANGS), 15)
+        self.assertEqual(len(LANGS), 16)
         for code, d in LANGS.items():
             for k in ('Save info', 'Save file name', 'File date', 'Time played', 'Newest', 'Saved', '{0} h {1} min', '{0} min'):
                 v = d.get(k)

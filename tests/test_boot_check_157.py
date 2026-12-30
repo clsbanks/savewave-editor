@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.57.0 (branch macblank-157; Discord, 10 Dec 2026, 3 users of the 1.56.0 Mac app): the window opened, but its middle
 was empty, with no Connect step. ui/app.js and ui/i18n.js each held a regular expression with lookbehind ((?<= and
 (?<!), which Safari and WKWebView before WebKit 16.4 (macOS 11 and 12 without the Safari updates) refuse at parse
@@ -93,7 +93,7 @@ class CardWords(unittest.TestCase):
         card = re.sub(r'//[^\n]*', '', card)            # its comments
         texts = [t for t in re.findall(r"'([^'\n]*)'", card) if re.search(r'[A-Z][a-z]', t) and not t.startswith(('sg-app:', 'data-'))]
         self.assertGreaterEqual(len(texts), 11, texts)
-        self.assertEqual(len(LANGS), 15)
+        self.assertEqual(len(LANGS), 16)
         for code, d in LANGS.items():
             for t in texts:
                 self.assertTrue(d.get(t), (code, t))

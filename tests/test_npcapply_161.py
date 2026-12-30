@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """npcapply-161 (about 11 players, the top report of the 1.61.0 scan, dev_scratch/bugs_now_1613.md 1): after an NPC
 swap they loaded in as plain Jason or Lucia, or the hair stayed. What worked for them, said in this order after a swap
 (NPC swap, Character looks and their How it works, Help) and on the Send back Done screen for a save sent with a look:
@@ -51,7 +51,7 @@ class Words(unittest.TestCase):
     def test_after_a_swap(self):
         """NPC swap and Character looks say the steps under the looks, and How it works (shared by both) too."""
         ns = between('  function panelNpcSwap(s) {', '\n  }\n')
-        self.assertIn('<div class="note cl-after">${clSteps(clAuto(s))}<p>${esc(CL_STEP_WRONG)}</p></div>', ns)
+        self.assertIn('<div class="note cl-after">${clSteps(clAuto(s))}<p>${esc(CL_STEP_WRONG)}</p><p class="cl-revert">${esc(CL_REVERT_NOTE)}</p>', ns)
         self.assertEqual(APP.count('${clSteps(clAuto(s))}<p>${esc(CL_STEP_WRONG)}</p>'), 2)
         how = between('const clHowFold', '\n  //')
         self.assertIn('${clSteps(false)}', how)

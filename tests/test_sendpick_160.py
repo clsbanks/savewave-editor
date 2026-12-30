@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.60.0 (branch sendpick-160, GitHub #369): the Send your edited file to the PS5 card with nothing to choose.
 
 1.59.5 on Windows: an edited Manual save 2 (SARC0001) waited to go back, the download had one save, Manual save 1
@@ -254,7 +254,7 @@ class Texts(unittest.TestCase):
         self.assertIn("'Replace the Autosave with your file?'", PANEL)
 
     def test_every_new_text_in_14_languages_without_dashes(self):
-        self.assertEqual(len(LANGS), 15)
+        self.assertEqual(len(LANGS), 16)
         for code, table in LANGS.items():
             for k in NEW:
                 self.assertIn(k, table, (code, k[:40]))

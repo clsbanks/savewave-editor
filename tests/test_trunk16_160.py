@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.60.0, TRUNK16 (garage.py; GitHub #382 by LeeXDA21, the size pull request #227 had). A 16-slot trunk
 (vehicle_trunk_storage_16) behind the Experimental switch: LeeXDA21 wrote one on a Pegassi Piccia Furia (2 slots from
 the game) and on a retail PS5 the game showed Storage (16/16), all 16 bags stayed through a new manual save and a
@@ -234,7 +234,7 @@ class TheTrunksTab(unittest.TestCase):
 
     def test_every_new_text_in_every_language(self):
         files = sorted((ROOT / 'ui' / 'i18n').glob('*.json'))
-        self.assertEqual(len(files), 15)
+        self.assertEqual(len(files), 16)
         for p in files:
             d = json.loads(p.read_text('utf-8'))
             for k in KEYS:

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """The 3D showroom's Paint colour picker is PREVIEW ONLY (GitHub #491, #365; Discord). The input (data-m3d-paint) is
 wired to the showroom viewer's setPaint, which recolours the 3D render and never writes to the save (viewer3d.js
 Showroom.setPaint only touches mesh materials). Users picked a colour there, sent the car to the console and it spawned
@@ -18,7 +18,7 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 APP = (ROOT / 'ui' / 'app.js').read_text('utf-8')
 NOTE = re.search(r"const M3D_PAINT_NOTE = '([^']*)';", APP)
-LANGS = ('ar', 'de', 'es', 'fr', 'it', 'ja', 'ko', 'nl', 'pl', 'pt-BR', 'ru', 'tr', 'vi', 'zh-CN', 'zh-TW')
+LANGS = ('ar', 'de', 'es', 'fr', 'hu', 'it', 'ja', 'ko', 'nl', 'pl', 'pt-BR', 'ru', 'tr', 'vi', 'zh-CN', 'zh-TW')
 EMDASH, ENDASH = chr(0x2014), chr(0x2013)
 
 

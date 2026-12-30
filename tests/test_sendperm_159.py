@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.59.0 (GitHub #333, jamjam915, 1.58.0, Windows, PS5): Send back ended with upload_failed and the card blamed the
 network, but the send tool had stopped on "PermissionError: [Errno 13] Permission denied" while it waited for the PS5,
 and the log didn't say what was refused. These tests run the real dt_source with a refusal at bind and at the opening
@@ -253,7 +253,7 @@ class Card(unittest.TestCase):
         texts.add('The file it was refused:')
         texts.add(cards.node('console.log(JSON.stringify(ERR.send_permission))'))
         units = cards.node(tpl + 'console.log(JSON.stringify(%s.map(units)));' % json.dumps(sorted(texts)))
-        self.assertEqual(len(cards.LANGS), 15)
+        self.assertEqual(len(cards.LANGS), 16)
         for text, keys in zip(sorted(texts), units):
             whole = keys[0]
             for code, d in cards.LANGS.items():

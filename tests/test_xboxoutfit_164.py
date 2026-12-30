@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.64.0 (xboxwarn-164): the new Wardrobe's Write sheet warns, only on the Xbox path, that the Xbox game may drop an
 outfit that holds an experimental / non-wardrobe piece when it loads, while a PS5 keeps the same pieces (GitHub #500,
 #492, #498, #491; reported repeatedly as a SaveWave Editor bug, though the pieces are written correctly and it is the Xbox
@@ -90,7 +90,7 @@ class WriteSheetWiring(unittest.TestCase):
 class EveryLanguage(unittest.TestCase):
     """The warning is translated into all 15 languages, with no em dash and the same (zero) placeholders."""
     def test_fifteen_languages(self):
-        self.assertEqual(len(LANGS), 15)
+        self.assertEqual(len(LANGS), 16)
         self.assertNotIn(EM, WARN)
         for code, d in LANGS.items():
             with self.subTest(code=code):

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.60.0 (GitHub #359, on 1.59.5): GarlicSaves answered HTTP 502, Save Garage's backup service said busy, and then the
 job ended with "FAIL garlic_unreachable network: backup service: curl 55" while decrypting.
 
@@ -338,7 +338,7 @@ class EndState(fw.gd.Folder):
 
 class Page(unittest.TestCase):
     NEW = ('GarlicSaves and the backup service are both busy',
-           'GarlicSaves couldn’t do this job, and Save Garage’s backup service was busy with other saves each time Save '
+           'GarlicSaves couldn’t do this job, and SaveWave Editor’s backup service was busy with other saves each time Save '
            'Garage tried it, so nothing was done. That is on their side: your PS5, your network and SaveWave Editor are '
            'fine. Your saves are safe on this computer.')
 
@@ -361,7 +361,7 @@ class Page(unittest.TestCase):
 
     def test_in_14_languages(self):
         langs = sorted((ROOT / 'ui' / 'i18n').glob('*.json'))
-        self.assertEqual(len(langs), 15)
+        self.assertEqual(len(langs), 16)
         js = (ROOT / 'ui' / 'app.js').read_text('utf-8')
         for k in self.NEW:
             self.assertIn(k, js)

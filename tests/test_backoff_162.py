@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.62.0 (backoff-162; savegarage.dev's analytics for 30 minutes on 14 Dec 2026: 97,064 POST /relay/crypt answered 503
 "busy", carrying 51 GB of saves, and 44 jobs done). While GarlicSaves' free queue was closed and the backup service busy,
 every waiting copy of 1.61.0 sent its whole save to the backup every 30 s (FailoverGarlic.BACKUP_EVERY, the 1.59.4 free
@@ -447,12 +447,12 @@ class Cancel(Base):
 
 
 class Wording(unittest.TestCase):
-    NEW = ('Save Garage’s backup service is busy, checking again in {0} s',
+    NEW = ('SaveWave Editor’s backup service is busy, checking again in {0} s',
            'The Save Garage pool is busy, checking again in {0} s')
 
     def test_the_card_says_when_it_checks_again(self):
         src = (ROOT / 'ui' / 'app.js').read_text('utf-8')
-        self.assertIn('`Save Garage’s backup service is busy, checking again in ${againIn} s`', src)
+        self.assertIn('`SaveWave Editor’s backup service is busy, checking again in ${againIn} s`', src)
         self.assertIn('`The Save Garage pool is busy, checking again in ${againIn} s`', src)
         self.assertIn('c.backupIn', src)
 
@@ -478,7 +478,7 @@ class Wording(unittest.TestCase):
 
     def test_every_new_text_in_14_languages_without_dashes(self):
         langs = sorted((ROOT / 'ui' / 'i18n').glob('*.json'))
-        self.assertEqual(len(langs), 15)
+        self.assertEqual(len(langs), 16)
         for p in langs:
             d = json.loads(p.read_text('utf-8'))
             for k in self.NEW:
@@ -486,7 +486,7 @@ class Wording(unittest.TestCase):
                 v = d[k]
                 self.assertNotIn('—', v)
                 self.assertNotIn('–', v)
-                self.assertIn('Save Garage', v)
+                self.assertIn('SaveWave Editor', v)
                 self.assertNotIn('SaveWave Editor', v)
                 self.assertEqual(re.findall(r'\{\d+\}', k), re.findall(r'\{\d+\}', v), (p.name, k))
         for k in self.NEW:

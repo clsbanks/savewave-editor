@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Body-slider shape sync (shapesync-164, GitHub #506, pedrolara-boop, macOS/PS5): the Body sliders panel, Copy code
 and the per-row remove / clear-all / apply actions must work on the EFFECTIVE shape state (what the save holds now,
 after a saved body/look swap, plus any staged slider edit), not on the downloaded save's shape, so the shown, copied
@@ -30,7 +30,7 @@ import nodescript  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 APP = (ROOT / 'ui' / 'app.js').read_text(encoding='utf-8')
-LANGS = ('ar', 'de', 'es', 'fr', 'it', 'ja', 'ko', 'nl', 'pl', 'pt-BR', 'ru', 'tr', 'vi', 'zh-CN', 'zh-TW')
+LANGS = ('ar', 'de', 'es', 'fr', 'hu', 'it', 'ja', 'ko', 'nl', 'pl', 'pt-BR', 'ru', 'tr', 'vi', 'zh-CN', 'zh-TW')
 BY = {s['name']: s for s in L.SLIDERS}
 
 

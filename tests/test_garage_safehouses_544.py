@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """GitHub #544 (reporter on PS5): "give every property in one go" with Experimental on handed over all four story
 safehouses (Jason's safehouse 85e736e9, the Port Gellhorn motel 2bfc1c7d, the Y Hotel 5c9c70e7, the Billionaire
 penthouse 01c675fb), the not-in-game Ocean Beach garage (1d285cdb) and the two garages the game never sells (54b80379,
@@ -37,6 +37,13 @@ def owned(b):
 
 class Prevention(unittest.TestCase):
     """A blanket give never silently hands over a story safehouse / unavailable / not-in-game garage (#544)."""
+
+    def test_170_scuttlebutt_drive_has_its_name(self):
+        """theofficialrhett (#848): 5f5294a6 is Scuttlebutt Drive Garage, from Cal's fishing story; still never given in a
+        blanket give. 3bb3ec12 has no real estate entry and keeps its code."""
+        self.assertEqual(garage.property_label(0x5f5294a6), 'Scuttlebutt Drive Garage')
+        self.assertEqual(garage.PROPERTIES[0x5f5294a6]['kind'], 'unavailable')
+        self.assertEqual(garage.property_label(0x3bb3ec12), 'Garage 3bb3ec12')
 
     def setUp(self):
         self.base = t.fresh()

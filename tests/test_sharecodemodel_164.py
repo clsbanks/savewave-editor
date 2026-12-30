@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """sharecodemodel-164 (Discord #vehicle-support, threads SLED HOSS 1581183661271678986, Titan Marshall, weaponized v2):
 a shared SGV2 vehicle code "looks fine" (it decodes to the right model and words) but imports as a plain base car, or is
 pasted onto a car of another model, and the player is confused. The decode is not changed; the import message is.
@@ -24,7 +24,7 @@ import test_vehicle_share as tv
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 UI = ROOT / 'ui' / 'app.js'
-LANGS = ('ar', 'de', 'es', 'fr', 'it', 'ja', 'ko', 'nl', 'pl', 'pt-BR', 'ru', 'tr', 'vi', 'zh-CN', 'zh-TW')
+LANGS = ('ar', 'de', 'es', 'fr', 'hu', 'it', 'ja', 'ko', 'nl', 'pl', 'pt-BR', 'ru', 'tr', 'vi', 'zh-CN', 'zh-TW')
 KEY = tv.KEY
 
 # the new English strings the import card draws (checked on the page and in every language)

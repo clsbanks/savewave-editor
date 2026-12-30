@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """GitHub #345: SaveWave Editor never asks a Windows or macOS player to open PowerShell or a terminal and run or paste a
 command. Every release note says "SaveWave Editor will never ask you to paste a command into PowerShell. If a comment tells
 you to, it is malware", yet the Help page's sending-back checklist (step 5) said to run a PowerShell command "in the
@@ -230,7 +230,7 @@ class EveryLanguage(unittest.TestCase):
             'On Windows, see app/docs/transfer-network.md for the private-network firewall repair.')
 
     def test_new_in_all_14_and_the_old_gone(self):
-        self.assertEqual(len(LANGS), 15)
+        self.assertEqual(len(LANGS), 16)
         for code, d in LANGS.items():
             for k in self.NEW:
                 self.assertIn(k, JS.replace('&amp;', '&'), k[:40])

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """SaveWave Editor's updater. It finds a newer release on GitHub, makes sure it is one the maintainer signed, and stages it
 in the data folder; engine/bootstrap.py installs it the next time SaveWave Editor starts. README.md, "Updates", says the
 same for users.
@@ -57,13 +57,14 @@ REPO = 'clsbanks/savewave-editor'
 # SHA256:aeca18bbcadebdef8cf8da980696cbbbe578abcc18dcf237e7700d6215071423 (the SHA-256 of these bytes). Only a
 # SHA256SUMS.txt signed with its private key is ever installed. The private key is kept by the fork maintainer, outside
 # every repository (~/.config/savewave-release/ed25519.key); scripts/sign_release.py signs each release with it. This is
-# the fork's own key, separate from the upstream Save Garage release key.
+# the fork's own key, separate from the upstream SaveWave Editor release key.
 PUBLIC_KEY = bytes.fromhex('7dd9b91eef28c7b6b1846ad170374cf2a40581e338a6a1c596184820327048fa')
 USER_AGENT = 'SaveWaveEditor-update-check (+https://github.com/clsbanks/savewave-editor)'
 NOTES = 'https://github.com/clsbanks/savewave-editor/releases/tag/v%s'
 CHECK_EVERY = 6 * 3600                  # seconds between automatic checks
 FIRST_CHECK = 1                         # seconds after start-up: straight away, once the page can be served
 NOTES_LIMIT, TITLE_LIMIT = 20000, 120   # characters of a release's notes and name kept for the page
+WAKE_EVERY = 10 * 60                    # the thread looks at the clocks this often, see Updater._due
 MANUAL_GAP = 10                         # a manual check this soon after the last one just shows that one
 SUMS, SIG = 'SHA256SUMS.txt', 'SHA256SUMS.txt.sig'
 API_LIMIT, SUMS_LIMIT, SIG_LIMIT = 1 << 20, 64 << 10, 1024
@@ -1073,25 +1074,32 @@ class Updater:
         except OSError as e:
             log(self.dir, 'could not write state.json: %r' % (e,))
 
+    def _due(self, last):
+        """Whether the next automatic check is due; last: (time.monotonic(), time.time()) of the last one, or None. Both
+        clocks count: time.monotonic() stands still while a Mac or a Linux computer sleeps, so a laptop that is closed
+        a lot said "up to date" on an answer of the day before. A wall clock set back to before the last check is
+        no reason to check again (time.monotonic() still gets there)."""
+        return last is None or time.monotonic() - last[0] >= CHECK_EVERY or time.time() - last[1] >= CHECK_EVERY
+
     def _loop(self):
         self.wake.wait(FIRST_CHECK)
-        due = time.monotonic()
+        last = None
         while True:
             with self.lock:
                 manual, self.manual = self.manual, False
-            if manual or (self.auto and time.monotonic() >= due):
+            if manual or (self.auto and self._due(last)):
                 try:
                     self.check(manual)
                 except Exception as e:          # never let the thread die
                     self._set(status='failed', error='internal', progress=None, phase=None)
                     log(self.dir, 'check failed: %r' % e)
                 if self.auto:
-                    due = time.monotonic() + CHECK_EVERY
+                    last = (time.monotonic(), time.time())
             self.wake.clear()
             with self.lock:
                 again = self.manual
             if not again:
-                self.wake.wait(max(1.0, due - time.monotonic()) if self.auto else None)
+                self.wake.wait(WAKE_EVERY if self.auto else None)
 
     def check(self, manual=False):
         """One check, and the download when it finds an update to install. Runs in the thread (tests call it directly)."""

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Game configuration looks (garage.py GAME CONFIGURATION LOOKS; 1.52.0, EXPERIMENTAL, NOT TESTED ON A PS5): the '88
 Comet's widebody configurations (the street racer's Comet), whose wide fenders are a body_kit part the Mod shop doesn't
 fit, added whole the way the standouts are. Synthetic saves only."""
@@ -141,7 +141,7 @@ class ConfigLooks(unittest.TestCase):
             self.assertIn(s, app)
             self.assertNotIn('—', s)
         files = sorted((ROOT / 'ui' / 'i18n').glob('*.json'))
-        self.assertEqual(len(files), 15)
+        self.assertEqual(len(files), 16)
         for f in files:
             d = json.loads(f.read_text(encoding='utf-8'))
             for s in en:

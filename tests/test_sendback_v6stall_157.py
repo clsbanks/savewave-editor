@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.57.0 (Discord, a Mac on 1.56.0 with a PS5; GitHub #265): the PS5 connected, was told to fetch the save from this
 computer's link-local IPv6 address on port 1005, and no data connection ever came; afterwards Send over IPv4 stayed
 greyed out, as the send was still counted as running.
@@ -461,7 +461,7 @@ class Page(unittest.TestCase):
     ]
 
     def test_every_new_text_is_on_the_page_and_in_every_language(self):
-        self.assertEqual(len(LANGS), 15)
+        self.assertEqual(len(LANGS), 16)
         transfer = re.search(r"const PS5_TRANSFER = '([^']*)'", JS)[1]
         for text in self.NEW:
             self.assertIn(text.replace(transfer, '${esc(PS5_TRANSFER)}'), JS)

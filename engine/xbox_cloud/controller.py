@@ -83,6 +83,7 @@ class Controller:
         self.restored = False
         self.sent = False                       # this download is the cloud read back after a send (adopt)
         self._pending = None                    # pending()'s answer, kept while the editable files stay as they are
+        self._hashes = {}                       # _hash()'s answers, by path, while a file's size and time stay the same
         self._kept = {}                         # read_kept()'s answers, by folder, while its backup.json stays the same
         atexit.register(self.close)
         try:
@@ -114,6 +115,30 @@ class Controller:
                     'keys': self.app.xbox_keys() is not None,
                     'transfer': copy.deepcopy(self.transfer), 'canRestore': self.restore_point is not None,
                     'pending': len(self.pending()), 'sent': bool(self.batch and self.sent)}
+
+    def _read(self, path):
+        """A file's bytes, with their hash remembered for _hash()."""
+        st = path.stat()                        # before the read: a file written in between is hashed again
+        raw = path.read_bytes()
+        self._hashes[path] = (st.st_size, st.st_mtime_ns, sha(raw))
+        return raw
+
+    def _write(self, path, raw):
+        """Writes a file and remembers its hash, so pending() needn't open it again right after."""
+        self._hashes.pop(path, None)
+        path.write_bytes(raw)
+        st = path.stat()
+        if st.st_size == len(raw):
+            self._hashes[path] = (st.st_size, st.st_mtime_ns, sha(raw))
+
+    def _hash(self, path):
+        """The sha256 of a file, read only when its size or time changed since the last time."""
+        st = path.stat()
+        known = self._hashes.get(path)
+        if not known or known[:2] != (st.st_size, st.st_mtime_ns):
+            self._read(path)
+            known = self._hashes[path]
+        return known[2]
 
     def broker_for(self, target=None):
         from . import native_bridge
@@ -219,7 +244,7 @@ class Controller:
             atoms = {a['name']: a for a in c['atoms']}
             if X.BLOB_DATA not in atoms or X.BLOB_HEADER not in atoms:
                 continue
-            raw = safe_file(folder, atoms[X.BLOB_DATA]['path']).read_bytes()
+            raw = self._read(safe_file(folder, atoms[X.BLOB_DATA]['path']))
             try:
                 h = X.parse_header(raw)
                 X.check_story_header(h, len(raw))
@@ -251,7 +276,7 @@ class Controller:
                     'cloudAt': cloud_time(c['container'].get('clientFileTime')), 'replaced': None}
             shown = h
             try:
-                edited = safe_file(folder, save['dataPath']).read_bytes()
+                edited = self._read(safe_file(folder, save['dataPath']))
                 if edited != raw:
                     eh = X.parse_header(edited)
                     X.check_story_header(eh, len(edited))
@@ -261,7 +286,23 @@ class Controller:
                 pass
             self.show(save, shown)
             saves.append(save)
+        self.own_slots(saves)
         return saves
+
+    def own_slots(self, saves):
+        """1.70.0: a save another tool copied from one slot's container into another's still names its old slot, so the
+        download held that slot twice and none of its saves opened (xbox_slot_mismatch, six players on Discord, 9 to 26
+        Dec 2026). Such a save takes the slot its container is named after (SARC0003,savedGame), unless a save of the
+        download has that one already. What a send writes for it is fitted to that slot (prepare_edits)."""
+        taken = [s['slot'] for s in saves]
+        for s in saves:
+            m = re.match(r'(SARC[0-9]{4})(?![0-9])', s['container'])
+            if m and taken.count(s['slot']) > 1 and m.group(1) not in taken:
+                self.app.log('Xbox download: the story save in %s names slot %s, as another one does: shown as slot %s'
+                             % (s['container'], s['slot'], m.group(1)))
+                taken.remove(s['slot'])
+                taken.append(m.group(1))
+                s['slot'] = m.group(1)
 
     @staticmethod
     def show(save, h):
@@ -378,7 +419,7 @@ class Controller:
         """The editor's saved edits written into the download's editable files (each edited save encoded again, its
         Save Game Header made from it), then every changed story pair checked. Returns the changed containers.
         Since 1.53.0 this also runs each time the editor saves or undoes edits (sync), not only on Send to Xbox. Before,
-        edits saved in the editor stayed in its session until a send: closing or restarting Save Garage in between
+        edits saved in the editor stayed in its session until a send: closing or restarting SaveWave Editor in between
         (an update restart too) lost them, and Send to Xbox then said xbox_no_changes (Discord, 6 Dec 2026). A save
         whose edits were undone gets back the save the editor opened (BASE_DIR), only while the download still holds
         what the editor wrote for it: a prepared file put in the editable folder by hand stays."""
@@ -401,7 +442,7 @@ class Controller:
                 else:
                     continue
                 if data.read_bytes() != raw:
-                    data.write_bytes(raw)
+                    self._write(data, raw)
                     safe_file(self.batch, save['headerPath']).write_bytes(X.save_game_header(raw))
                 if base.parent.is_dir():
                     if slot['modified']:
@@ -418,10 +459,15 @@ class Controller:
             s = allowed[c['name']]
             raw = safe_file(self.batch, s['dataPath']).read_bytes()
             h = X.parse_header(raw)
-            if h.slot != s['slot'] or h.version != X.XBOX:
-                raise ToolError('xbox_slot_mismatch')
             if keys is None:
                 raise ToolError('xbox_keys_missing')
+            if h.slot != s['slot'] or h.version != X.XBOX:
+                # 1.70.0: another slot's save (a friend's, usually) copied over this one's file in the editable folder.
+                # It is moved into this slot, as import_prepared does: before, every save in the editor and every send
+                # stopped here with xbox_slot_mismatch, for the other slots' edits too.
+                raw = self.app.platforms.fit_slot(raw, keys, s['slot'])
+                self.app.log('Xbox: the save put into %s by hand was made for slot %s; it now fits slot %s' % (s['container'], h.slot, s['slot']))
+                self._write(safe_file(self.batch, s['dataPath']), raw)
             decoded, _ = X.decode(raw, keys)     # authenticates the complete ASAV before any network write
             self.app.validate_recovery(decoded)
             safe_file(self.batch, s['headerPath']).write_bytes(X.save_game_header(raw))
@@ -490,7 +536,7 @@ class Controller:
         self.prepare_edits()                    # keep edits already saved in the other slots
         self.leave_editor()
         self.editor = None
-        safe_file(self.batch, save['dataPath']).write_bytes(raw)
+        self._write(safe_file(self.batch, save['dataPath']), raw)
         safe_file(self.batch, save['headerPath']).write_bytes(X.save_game_header(raw))
         placed = read_json(self.batch / 'placed.json') if (self.batch / 'placed.json').is_file() else {}
         placed[save['container']] = save['replaced'] = dict(source, replacing=save['title'])
@@ -503,7 +549,7 @@ class Controller:
     # (containers/0000, 0001 ... 0015: one per container of the cloud, in the cloud's order, so one per save slot, not
     # backups of different times) and their numbered files (atoms/0000.bin, the Save Game Data, Save Game Header and the
     # like) told them nothing; opening one gave "That file can't be opened here". Restore an older save (the Download
-    # step) lists what Save Garage keeps of this account's cloud saves: every complete download (downloads/<time>), and
+    # step) lists what SaveWave Editor keeps of this account's cloud saves: every complete download (downloads/<time>), and
     # the backup each send or restore made of the cloud just before it wrote (transfers/<id>/before-upload). Newest
     # first, each with its story saves as the game wrote them (slot, mission title, completion, the time the game saved,
     # the save's own name and note), the folder and container names under Show details. put_back sends the saves
@@ -693,7 +739,7 @@ class Controller:
                     self.transfer.pop('lockWait', None)
 
     def adopt(self, journal, restore=False):
-        """After a verified send or restore: the cloud as Save Garage read it back then (the journal's 'after' backup)
+        """After a verified send or restore: the cloud as SaveWave Editor read it back then (the journal's 'after' backup)
         becomes the download, copied to downloads/<time> as Download saves would make it, with sent.json saying it
         came from a send. The editor stays open with its edits. Before 1.53.0 the download stayed the one from before
         the send, so the next send (more edits, or the same download again after a restart) was always refused with
@@ -719,7 +765,10 @@ class Controller:
         """The containers Send to Xbox would write now: those whose story save in the editable files isn't the one
         downloaded, and those with edits the editor saved that aren't written there yet (sync failed, BASE_DIR's
         .written isn't what the file holds). Kept while the files' sizes and times and the edited saves stay the same
-        (state.xboxCloud is read every poll)."""
+        (state.xboxCloud is read every poll). 1.70.0: only a save whose own file changed is read again (_hash). Each
+        saved edit had every save and its original read again, up to 20 files with the app's lock held; with an
+        antivirus checking each one on open, nothing answered for 40 seconds and the window said SaveWave Editor isn't
+        answering (steve_cannon, Discord, 28 Dec 2026)."""
         if not self.batch:
             return []
         context = self.app.STATE if self.app.STATE.get('xboxCloudSession') else self.editor
@@ -731,10 +780,10 @@ class Controller:
             if not self._pending or self._pending[0] != key:
                 out = []
                 for s in self.saves:
-                    raw = safe_file(self.batch, s['dataPath']).read_bytes()
+                    now = self._hash(safe_file(self.batch, s['dataPath']))
                     written = Path(context['session']) / BASE_DIR / (edited[s['container']] + '.written') if s['container'] in edited else None
-                    if raw != safe_file(self.batch, s['original']).read_bytes() or \
-                            (written and not (written.is_file() and written.read_text('utf-8').strip() == sha(raw))):
+                    if now != self._hash(safe_file(self.batch, s['original'])) or \
+                            (written and not (written.is_file() and written.read_text('utf-8').strip() == now)):
                         out.append(s['container'])
                 self._pending = (key, out)
             return list(self._pending[1])
@@ -758,14 +807,14 @@ class Controller:
         self.app.stage('xbox_backup_saved')
 
     def _ask_backup_dir(self):
-        """The backup-directory picker, owned by a top-most window so it comes to the front whether or not Save Garage
+        """The backup-directory picker, owned by a top-most window so it comes to the front whether or not SaveWave Editor
         is running elevated, instead of opening hidden behind the app window. Returns the chosen directory, or None
         when the person cancelled; raises xbox_folder_failed if the dialog could not be shown.
 
         GitHub #479: the old picker was a FolderBrowserDialog with no owner, so Windows left it behind the WebView
         window (which WebView2 keeps in front, worse under Run as administrator). Nobody saw it, so it sat until the
         300 s timeout and the backup failed with a raw TimeoutExpired. This gives it a top-most, off-screen owner form
-        in the same process (so it shares Save Garage's elevation) to raise it to the foreground, the way the page's own
+        in the same process (so it shares SaveWave Editor's elevation) to raise it to the foreground, the way the page's own
         choosers get a front-most owned dialog from the app window (filepick), and turns a dialog that cannot be shown
         into a clear failure instead of a long hang."""
         script = ("[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false); "
@@ -789,7 +838,7 @@ class Controller:
 
     def open_folder(self, which):
         """Open the download (or backup) folder in the computer's file manager. If the folder was moved, cleaned up
-        or is on a drive that isn't connected, open the nearest folder Save Garage still has instead of doing
+        or is on a drive that isn't connected, open the nearest folder SaveWave Editor still has instead of doing
         nothing, and say clearly when nothing can be opened at all."""
         p = self.exported if which == 'backup' else self.batch
         if not p:
@@ -853,7 +902,7 @@ class Controller:
             except ToolError as e:
                 # The broker's and the service's common failures get their own codes and messages (errors.py);
                 # anything else is still xbox_cloud_failed, with the reason in the job log's details.
-                # 1.57.0 (#264): whether Save Garage runs elevated goes in the details too (two players got past a link
+                # 1.57.0 (#264): whether SaveWave Editor runs elevated goes in the details too (two players got past a link
                 # to the Xbox app that kept stopping by running it as administrator; the card reads this line)
                 from .native_bridge import admin_line
                 try:

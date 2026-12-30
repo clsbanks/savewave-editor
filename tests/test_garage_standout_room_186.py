@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """GitHub #186 (PMTEA42, 1.54.0, PS5): Edition & Special said "No free spot in a garage you own." and greyed out every
 standout's Add while Add a car still worked.
 
@@ -156,7 +156,7 @@ class Words(unittest.TestCase):
     def test_thirteen_languages(self):
         app = UI.read_text('utf-8')
         langs = sorted((ROOT / 'ui' / 'i18n').glob('*.json'))
-        self.assertEqual(len(langs), 15)
+        self.assertEqual(len(langs), 16)
         for s in self.EN:
             self.assertIn(s, app)
             self.assertNotIn('—', s)

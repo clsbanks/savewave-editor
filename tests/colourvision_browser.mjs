@@ -1,4 +1,4 @@
-// Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+// SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 // The colour-vision sets in a real browser (headless Chromium, Playwright), for tests/test_colourvision.py, which
 // starts SaveWave Editor's own server for the page and a plain one for the synthetic fixture
 // (tests/fixtures/colourvision_fixture.html), runs this, and checks what it prints: one JSON object of measurements.
@@ -209,6 +209,8 @@ const shot = async (pg, name, opts = {}) => { if (SHOTS) await pg.screenshot({ p
 // ------------------------------------------------------------------ 6. the system asks for more contrast
 {
   const { ctx, pg } = await newPage({ contrast: 'more' });
+  const cdp = await ctx.newCDPSession(pg);         // Playwright before 1.51 ignores the contrast option
+  await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-contrast', value: 'more' }, { name: 'prefers-reduced-motion', value: 'reduce' }] });
   await pg.goto(APP);
   await pg.waitForSelector('#cv-pill');
   out.system = { none: await pg.evaluate(() => document.documentElement.getAttribute('data-cv')) };

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.60.0 (outfitsize-160), two player reports on 1.59.5.
 
 1. The new Wardrobe (Discord 1581313397792833556, frogy0211, Lucia): Add to my edits ended with "The outfit couldn't go
@@ -173,7 +173,7 @@ class WriteSheetWords(unittest.TestCase):
         ao = re.search(r"const AUTO_OVER = '([^']+)'", JS).group(1)
         words |= {ao, *re.split(r'(?<=\.) (?=[A-Z])', ao)}
         self.assertGreater(len(words), 20)
-        self.assertEqual(len(LANGS), 15)
+        self.assertEqual(len(LANGS), 16)
         for s in sorted(words):
             for code, d in LANGS.items():
                 with self.subTest(code=code, text=s[:50]):

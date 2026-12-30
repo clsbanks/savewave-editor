@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """truckcode-160 (Discord thread 1581380635505991810, "Weaponized monster truck (needs fixing)", 12 Dec 2026): a '20
 Marshall monster truck shared as a code, with an APC turret in its bed and a camo livery in the game's screenshot.
 Every reply that imported it got the truck without the weapons and the livery. The code is a fixture here, as posted
@@ -155,7 +155,7 @@ class ShareWhatThePageShows(unittest.TestCase):
 
     def test_the_page_sends_its_edit(self):
         js = UI.read_text('utf-8')
-        i = js.index("if (a === 'vsh-copy' || a === 'vsh-file' || a === 'vsh-all') {")
+        i = js.index("if (a === 'vsh-copy' || a === 'vsh-file' || a === 'vsh-all' || a === 'vsh-dup') {")
         body = js[i:js.index("if (a === 'vsh-read')", i)]
         self.assertIn('gaEdit(g)', body)
         self.assertIn('garage: edit', body)

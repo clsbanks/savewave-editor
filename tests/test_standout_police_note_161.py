@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """GitHub #380 (1.61.0): the game's police standouts, its "Law & Order" set (the Alpha Bison, Enforcer Coquette and
 Valiant Tempesta), are offered only under Police & emergency (garage.py POLICE VARIANTS, garagepolicevariants.py) and
 standout.py leaves them out of the Standout vehicles list, so players counted that list and thought they were missing.
@@ -84,7 +84,7 @@ class TheWords(unittest.TestCase):
             self.assertIn(s, APP)
         self.assertIn('`The vehicle count below leaves out these ${nf.format(names.length)}:`', APP)
         files = sorted((ROOT / 'ui' / 'i18n').glob('*.json'))
-        self.assertEqual(len(files), 15)
+        self.assertEqual(len(files), 16)
         for f in files:
             d = json.loads(f.read_text('utf-8'))
             for s in (NOTE, COUNT, COUNT_1):

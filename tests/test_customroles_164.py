@@ -76,7 +76,7 @@ class Source(unittest.TestCase):
         self.assertEqual(HTML.count('savegarage.dev/custom-roles'), 0)
 
     def test_old_upstream_translations_are_not_used_for_custom_roles(self):
-        self.assertEqual(len(LANGS), 15)
+        self.assertEqual(len(LANGS), 16)
         for code, d in LANGS.items():
             self.assertNotIn('https://savegarage.dev/custom-roles', json.dumps(d, ensure_ascii=False), code)
 

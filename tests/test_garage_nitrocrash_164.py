@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Nitro/boost on a vehicle with no engine to tune (1.64.0, branch nitrocrash-164; Discord #support, rcg5).
 
 The game's vehicle data gives the firetruck (Pumper) and the wheelchair a boost slot (nitrous or KERS) but no engine
@@ -29,7 +29,7 @@ FIRETRUCK = J('firetruk2')
 WHEELCHAIR = 0xb9c8d333
 COMET = J('comet7')                       # an ordinary car: still takes a boost
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-LANGS = ['ar', 'de', 'es', 'fr', 'it', 'ja', 'ko', 'nl', 'pl', 'pt-BR', 'ru', 'tr', 'vi', 'zh-CN', 'zh-TW']
+LANGS = ['ar', 'de', 'es', 'fr', 'hu', 'it', 'ja', 'ko', 'nl', 'pl', 'pt-BR', 'ru', 'tr', 'vi', 'zh-CN', 'zh-TW']
 
 
 class Table(unittest.TestCase):

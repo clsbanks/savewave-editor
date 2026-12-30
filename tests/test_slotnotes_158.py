@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.58.0 (branch slotnotes-158, GitHub #306, FloyyMP): a save slot's own name and note, kept only in SaveWave Editor on this
 computer (engine/slotnotes.py, <DATA>/slot-notes.json), never written into the save.
 
@@ -435,7 +435,7 @@ out.after = noteTag(S.state.slots[0]); out.calls = calls.length;
 
 class Words(unittest.TestCase):
     def test_in_every_language(self):
-        self.assertEqual(len(LANGS), 15)
+        self.assertEqual(len(LANGS), 16)
         block = page_block()
         for w in WORDS:
             self.assertIn(w, UI)

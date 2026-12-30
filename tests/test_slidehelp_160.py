@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.60.0 (slidehelp, Discord aevyre_: "body sliders preview / explain what each slider affects"). The Body sliders card
 (clSliders in ui/app.js) says what each slider changes in the game and what its ends mean:
 - every named slider in engine/bodysliders.json has a line in CL_SL_HELP, and the amounts that line names are the
@@ -175,7 +175,7 @@ class Languages(unittest.TestCase):
         return [AUDIT.template_of(t) for t in list(HELP.values()) + [CONTROL, SCALE]]
 
     def test_every_language(self):
-        self.assertEqual(len(LANGS), 15)
+        self.assertEqual(len(LANGS), 16)
         keys = self.keys()
         self.assertEqual(len(set(keys)), 37)
         self.assertIn('Makes the stomach slimmer (−{0}) or rounder ({1}).', keys)

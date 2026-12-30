@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.60.0, GitHub #366: the shooting ranges' gold wrote the medals and their counters but never the three range cheats
 the game unlocks at 25 medals (Max Ammo at 25 bronze, Infinite Ammo at 25 silver, No Reload at 25 gold). Replaying a
 course that already reads gold wins no new medal, so the game never checks them again and the player was stuck.
@@ -293,7 +293,7 @@ class Page(unittest.TestCase):
 
     def test_translated(self):
         files = sorted((ROOT / 'ui' / 'i18n').glob('*.json'))
-        self.assertEqual(len(files), 15)
+        self.assertEqual(len(files), 16)
         for f in files:
             d = json.loads(f.read_text('utf-8'))
             for k in self.EN:

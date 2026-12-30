@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.61.0 (quebz, Discord, Windows, 1.60.1, a PC whose two networks were Public): "The firewall rules couldn't be added.
 Windows said yes, but the rules still aren't there." With PowerShell mocked:
 - not a 1.60.0 regression: the add script is the same as in 1.59.5 for a path without quotes, and the check finds the
@@ -295,7 +295,7 @@ class Languages(unittest.TestCase):
         for k in self.NEW:
             for part in re.split(r'\{\d\}', k):
                 self.assertIn(part.strip(), fw, k)
-        self.assertEqual(len(LANGS), 15)
+        self.assertEqual(len(LANGS), 16)
         for code, d in LANGS.items():
             for k in self.NEW:
                 self.assertTrue(d.get(k), (code, k))

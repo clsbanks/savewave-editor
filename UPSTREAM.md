@@ -3,7 +3,7 @@
 SaveWave Editor is a modified fork of Save Garage by NotHGM. This process keeps track of Save Garage releases and
 ports security and bug fixes into SaveWave Editor without breaking the fork's name, notices or support links.
 
-Current upstream baseline: Save Garage v1.69.1, commit `7bd60a4a7d355358bbd26c405b02e1c278445ad9`.
+Current upstream baseline: Save Garage v1.70.0, commit `322b478444895c471fb9e559d1b7aa5b8788d4ab`.
 
 ## 1. Track upstream releases
 
@@ -102,3 +102,4 @@ problem. Port the fix again on a new branch.
 | Upstream release | Upstream commit | Date checked | Fork release or commit | Decision and notes |
 |---|---|---|---|---|
 | v1.69.1 | `7bd60a4a7d355358bbd26c405b02e1c278445ad9` | 2026-12-27 | v1.69.1 | Initial fork baseline. |
+| v1.70.0 | `322b478444895c471fb9e559d1b7aa5b8788d4ab` | 2026-12-30 | v1.70.0 | Full upstream sync into the fork; fork identity and disabled upstream services kept. |

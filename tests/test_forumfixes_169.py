@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Small gaps players named in Discord #feature-requests (1.69.0): a version's code pasted as an item code says so, tights
 and sleeves have a category, a refused plate names its car, and Cleo is found by her name."""
 import os
@@ -37,7 +37,8 @@ class ForumFixes(unittest.TestCase):
     def test_cleo_is_found_by_name(self):
         p = L.PRESETS[('lucia', 's_f_x_pg_stripclubdancers_00_face8')]
         self.assertEqual(L.look_note(p).get('aka'), 'Cleo')
-        self.assertTrue(L.look_note(p).get('lookNote'))
+        self.assertTrue(p['body'])          # since 1.70.0 with her own body, so no note that yours stays
+        self.assertNotIn('lookNote', L.look_note(p))
         self.assertEqual(L.look_note(L.PRESETS[('lucia', 'jacki')]).get('aka'), 'Jackie')
 
     def test_body_piercings_are_known_and_pickable(self):

@@ -255,7 +255,7 @@ class EveryTextInEveryLanguage(unittest.TestCase):
     def test_every_card_text_in_every_language(self):
         texts = card_texts()
         self.assertGreater(len(texts), 150)
-        self.assertEqual(len(LANGS), 15)
+        self.assertEqual(len(LANGS), 16)
         # New fork text falls back to English through i18n.js when a translation is not there yet.
         for code, d in LANGS.items():
             for t in texts:

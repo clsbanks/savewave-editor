@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.59.3, priokeep-1593 (GitHub #348): a Priority account whose GarlicSaves requests hang.
 
   * the last thing GarlicSaves said of the account's Priority (the account check's answer, or the sign-in's) is kept
@@ -312,7 +312,7 @@ class Race(gd.Folder):
 
 class Page(unittest.TestCase):
     def test_every_new_text_in_14_languages(self):
-        self.assertEqual(len(LANGS), 15)
+        self.assertEqual(len(LANGS), 16)
         for code, d in LANGS.items():
             for k in NEW_TEXTS:
                 self.assertTrue(d.get(k), (code, k))
@@ -329,7 +329,7 @@ class Page(unittest.TestCase):
     def test_wired(self):
         self.assertIn("const gsPrioUnknown = () => typeof S !== 'undefined' && S.state?.garlic?.prioritySource === 'unknown';", JS)
         self.assertIn("(gsPrio() ? 'prio' : gsPrioUnknown() ? 'up' : 'closed')", JS)       # the decrypting panel: no free queue
-        self.assertIn('g.priority, g.prioritySource, g.priorityAt, g.inUse', JS)           # the Sign in step redraws for it
+        self.assertIn('g.priority, g.prioritySource, g.priorityAt, g.checking, g.inUse', JS)           # the Sign in step redraws for it
 
     @unittest.skipUnless(shutil.which('node'), 'Node.js is not installed')
     def test_the_cards(self):

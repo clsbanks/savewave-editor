@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.57.0 (branch diskfull-157; jriftq, Discord, SaveWave Editor 1.56.0 on Windows): opening the editor ended with
 "Problem: internal  Error code: internal  OSError(28, 'No space left on device')  Traceback ... app.py, line 1033, in
 run". The drive was full, and the page said "Something went wrong".
@@ -378,7 +378,7 @@ class Translations(unittest.TestCase):
              'Free space on that drive: {0} MB', 'Free space on that drive: {0} GB']
 
     def test_every_text_in_all_12_languages(self):
-        self.assertEqual(len(LANGS), 15)
+        self.assertEqual(len(LANGS), 16)
         for t in self.TEXTS:
             self.assertIn(t.split(' {0}')[0], JS)             # each is the page's own text
         for code, d in LANGS.items():

@@ -150,7 +150,7 @@ class Source(unittest.TestCase):
         self.assertNotIn('#vip-pill', CSS)
 
     def test_language_files_stay_valid(self):
-        self.assertEqual(len(LANGS), 15)
+        self.assertEqual(len(LANGS), 16)
         for code, d in LANGS.items():
             self.assertNotIn('savegarage.dev/vip', json.dumps(d, ensure_ascii=False), code)
             self.assertNotIn('savegarage.dev/custom-roles', json.dumps(d, ensure_ascii=False), code)

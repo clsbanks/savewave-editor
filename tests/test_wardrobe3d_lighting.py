@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """The new Wardrobe's lighting, backdrops and Photo mode (lane B: ui/wardrobe/lighting.js, photo.js, lighting.css).
 The moods are real three.js lights (checked against the vendored three.js in Node: the rig goes into the viewer's
 scene, keeps the mood in force before every frame, and leaves the scene as it found it), the contract's names are all
@@ -267,7 +267,7 @@ class Files(unittest.TestCase):
         for f in ('lighting.js', 'photo.js'):
             src = (WD / f).read_text('utf-8')
             with self.subTest(f):
-                self.assertTrue(src.startswith('// Save Garage - Copyright (C) 2026 NotHGM'))
+                self.assertTrue(src.startswith('// SaveWave Editor - Copyright (C) 2026 NotHGM'))
                 self.assertNotIn(EM, src)
                 self.assertNotRegex(src, r'(?m)^\s*import\s')
                 self.assertNotRegex(src, r'\bnew\s+(Shared)?Worker\b|serviceWorker|WebAssembly|\beval\s*\(|new\s+Function\b|localStorage|sessionStorage')
@@ -279,7 +279,7 @@ class Files(unittest.TestCase):
         for s in STRINGS:
             probe = s.split('{0}')[0].rstrip(', ') or s
             self.assertIn(probe[:20], src, s)
-        self.assertEqual(len(LANGS), 15)
+        self.assertEqual(len(LANGS), 16)
         for code, d in LANGS.items():
             if code == 'en':
                 continue

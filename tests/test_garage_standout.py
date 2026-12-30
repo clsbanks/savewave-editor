@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Standout adds through the normal Garage path, using synthetic saves (garage.py STANDOUT VEHICLES; pull request #92
 by DKSus17). Since 1.51.0: no tracker in any recipe or anything written, and no police standout (the Valiant Tempesta
 is in the Police & emergency section)."""
@@ -250,7 +250,7 @@ class Standout(unittest.TestCase):
             self.assertIn(s.split('{')[0], app)
             self.assertNotIn('—', s)
         files = sorted((ROOT / 'ui' / 'i18n').glob('*.json'))
-        self.assertEqual(len(files), 15)
+        self.assertEqual(len(files), 16)
         for f in files:
             d = json.loads(f.read_text(encoding='utf-8'))
             for s in en:

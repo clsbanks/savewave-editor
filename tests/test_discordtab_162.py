@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Join Discord (1.62.0, discordtab-162; the owner: "a join discord tab aswell"): a pill in the masthead opens a page of
 its own (a SIDE view, like Help and Credits) with the community line, the invite, where to go for help, ideas and the
 status channel, and a safety note.
@@ -35,15 +35,15 @@ OUT = 'target="_blank" rel="noopener noreferrer"'
 DESKTOP = pathlib.Path('/home/helm/projects/gta-6-save/desktop')
 WORDS = ('discord community server chat help chat live help support forum ask a question talk to people join invite link '
          'feature requests idea ideas suggest status down outage not working share outfits cars saves updates news')
-FORK_TEXT = ('The Save Garage community for the original app: get help with Save Garage, share outfits, cars and saves, '
+FORK_TEXT = ('The SaveWave Editor community for the original app: get help with SaveWave Editor, share outfits, cars and saves, '
              'ask for features, and see updates and the live status channel.',
              'For SaveWave Editor help and bug reports, use the', 'fork issue tracker',
-             '. Do not send SaveWave Editor problems to Save Garage.')
+             '. Do not send SaveWave Editor problems to SaveWave Editor.')
 NEW = ('Community', 'Join the Save Garage Discord', 'Join the Discord', 'Opens in your browser.', 'Where to go', 'Need help?',
        'Post in the support channels: this one for the app itself, or the one for your topic, like cars or outfits. Say what you tried and what you see.',
        'Have an idea?', 'Ask for a feature there, and see what others have asked for.', 'Is something down?',
-       'The status channel shows live whether GarlicSaves and Save Garage’s own services are up.', 'Stay safe.',
-       'Save Garage staff never DM you first asking for money or logins, and never ask you to paste commands. Anyone who does isn’t staff: don’t reply, and tell a moderator.',
+       'The status channel shows live whether GarlicSaves and SaveWave Editor’s own services are up.', 'Stay safe.',
+       'SaveWave Editor staff never DM you first asking for money or logins, and never ask you to paste commands. Anyone who does isn’t staff: don’t reply, and tell a moderator.',
        *FORK_TEXT, WORDS)
 
 
@@ -189,13 +189,13 @@ class Page(unittest.TestCase):
     def test_what_the_page_says(self):
         p = self.r['page']
         self.assertIn('<h1 id="dc-h">Join the Save Garage Discord</h1>', p)
-        self.assertIn('The Save Garage community for the original app: get help with Save Garage, share outfits, cars and saves, ask for features, and see updates and the live status channel.', p)
+        self.assertIn('The SaveWave Editor community for the original app: get help with SaveWave Editor, share outfits, cars and saves, ask for features, and see updates and the live status channel.', p)
         self.assertIn(f'href="{FORK_ISSUES}" target="_blank" rel="noopener noreferrer">fork issue tracker</a>', p)
-        self.assertIn('Do not send SaveWave Editor problems to Save Garage.', p)
+        self.assertIn('Do not send SaveWave Editor problems to SaveWave Editor.', p)
         for h, chan in (('Need help?', '#general-support'), ('Have an idea?', '#feature-requests'), ('Is something down?', '#service-status')):
             self.assertRegex(p, rf'<h3>{re.escape(h)}</h3><p class="dc-chan" data-no-i18n>{re.escape(chan)}</p><p>')
         self.assertEqual(p.count('<li class="dc-place">'), 3)
-        self.assertIn('<div class="callout danger dc-safe"><strong>Stay safe.</strong> <span>Save Garage staff never DM you first asking for money or logins, and never ask you to paste commands.', p)
+        self.assertIn('<div class="callout danger dc-safe"><strong>Stay safe.</strong> <span>SaveWave Editor staff never DM you first asking for money or logins, and never ask you to paste commands.', p)
         self.assertIn('data-act="go" data-view="back">Continue', p)
         self.assertNotIn('—', p)
         self.assertNotIn('–', p)
@@ -260,13 +260,13 @@ class Masthead(unittest.TestCase):
         self.assertIn('**GitHub and Discord marks** | [Simple Icons](https://simpleicons.org) | CC0', (ROOT / 'CREDITS.md').read_text(encoding='utf-8'))
 
     def test_lit_while_open_and_a_side_view(self):
-        self.assertIn("const SIDE = ['credits', 'help', 'usage', 'discord'];", APP)
+        self.assertIn("const SIDE = ['credits', 'help', 'usage', 'discord', 'safety'];", APP)
         route = cut(APP, '  function renderRoute() {', 'const steps = stepsOf(st);')
         self.assertIn("setAttr($('#help-pill'), 'aria-current', viewFor(st) === 'help' ? 'page' : 'false');", route)
         self.assertIn("setAttr($('#discord-pill'), 'aria-current', viewFor(st) === 'discord' ? 'page' : 'false');", route)
-        self.assertIn('usage: viewUsage, discord: viewDiscord})[view]();', APP)
-        self.assertIn("const key = view === 'help' || view === 'discord' ? view : [view,", APP)
-        self.assertIn("if (!['help', 'credits', 'usage', 'discord'].includes(view)) { clampLong(); foldWarnings(); }", APP)
+        self.assertIn('usage: viewUsage, discord: viewDiscord, safety: viewSafety})[view]();', APP)
+        self.assertIn("const key = view === 'help' || view === 'discord' || view === 'safety' ? view : [view,", APP)
+        self.assertIn("if (!['help', 'credits', 'usage', 'discord', 'safety'].includes(view)) { clampLong(); foldWarnings(); }", APP)
 
     def test_help_has_a_way_there(self):
         h = cut(APP, '  function viewHelp() {', '  // a Help link:')

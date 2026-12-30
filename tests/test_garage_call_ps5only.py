@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """A ScooterBrothers call on a save that isn't a PS5 one (1.55.0, domfix-155; reworded 1.56.0, armedxbox-195). The
 first player confirmation came on an Xbox (GitHub #195, bruhmometum): a called P-996 LAZER arrived and its weapons
 fired, picked on the weapon wheel, though the swap only held while on the ground. An earlier Xbox report (Discord
@@ -71,7 +71,7 @@ class Text(unittest.TestCase):
 
     def test_translated(self):
         files = sorted((ROOT / 'ui' / 'i18n').glob('*.json'))
-        self.assertEqual(len(files), 15)
+        self.assertEqual(len(files), 16)
         for f in files:
             d = json.loads(f.read_text(encoding='utf-8'))
             self.assertTrue(d.get(KEY), f.name)

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Send back, 1.51.0: what the page says when the PS5 asks for IPv6 and this computer has none on that adapter
 (rando4949), and when the PS5 stops before any file, its "no data to transfer" CE-120064-3 (exho.service)."""
 import json
@@ -98,7 +98,7 @@ class NoFilesTests(Uploads):
         self.assertIn("${noFiles ? uploadNoFilesHelp(refusal.hint, refusal) : ''}", JS)   # keynote-157: it stays after a reconnect
 
     def test_its_texts_in_every_language(self):
-        self.assertEqual(len(LANGS), 15)
+        self.assertEqual(len(LANGS), 16)
         texts = ['The PS5 read the save list and stopped without taking the save, likely because the existing GTA VI save is still on the PS5.',
                  'The PS5 read the save list and stopped before any file. A GTA VI save is most likely still on the PS5, so it has nothing to receive (CE-120064-3, no data to transfer).',
                  'The PS5 stopped before any file arrived. If it says there is no data to transfer (CE-120064-3), a GTA VI save is still on the PS5.',

@@ -3,7 +3,7 @@
 Project: SaveWave Editor
 Fork owner: CLS Enterprises
 Fork started: 27 December 2026
-Based on: Save Garage by NotHGM (https://github.com/NotHGM/save-garage), version 1.69.1 (commit 7bd60a4a7d355358bbd26c405b02e1c278445ad9)
+Based on: Save Garage by NotHGM (https://github.com/NotHGM/save-garage), version 1.70.0 (commit 322b478444895c471fb9e559d1b7aa5b8788d4ab)
 
 SaveWave Editor is a modified version of Save Garage and is not the official Save Garage. NotHGM does not make, check or support SaveWave Editor.
 
@@ -95,4 +95,11 @@ SaveWave Editor is a modified version of Save Garage and is not the official Sav
 - After adding the macOS and Linux packages: `updater.unpack` and `check_package` accepted `SaveWaveEditor-1.69.1-macos.zip` (macos 1.69.1, 896 files) and `SaveWaveEditor-1.69.1-linux-x64.tar.gz` (linux 1.69.1, 854 files). The Linux build started on the Ubuntu runner (`--no-browser --port 7444 --host 127.0.0.1`) and served the SaveWave Editor page with the credit line and modified-version notice. The mac launcher passed `bash -n`, and its zip keeps the executable bit. The mac launcher was not run on a Mac.
 - Not done in this stage: no full test-suite run; no browser visual check; no console test; no run of the macOS package on a Mac.
 
-Next stage: test a real update from the published 1.69.1 release and add macOS and Linux packages when they can be built and checked.
+
+## 30 December 2026 - Stage 6: sync with Save Garage 1.70.0 (v1.70.0)
+
+- Imported the full upstream Save Garage v1.70.0 source tree (commit 322b478444895c471fb9e559d1b7aa5b8788d4ab). This adds the 1.70.0 features and fixes: the Map builder, the new Wardrobe with make-up and hairstyles, NPC body and outfit options, Car Editor Studio updates, the Safety page, more story fixes, games and completion changes, and Hungarian as the 17th language.
+- Kept the SaveWave Editor identity: app and package names, logo and icon, fork release signing key, fork help and support links, the required credit line and modified-version notice, unchanged LICENSE and NOTICE, and the fork's disabled upstream services (hosted web editor, backup relay, waiting line, community pool and hosted 3D models).
+- Rebranded the new upstream UI text and translations to SaveWave Editor, keeping the upstream Save Garage service names where they refer to NotHGM's services and the required attribution.
+- Updated the upstream baseline in UPSTREAM.md and SOURCE.txt, and version 1.70.0 in engine/app.py and CITATION.cff.
+- Release v1.70.0 is built with the fork release key and fork release files (see CODE_SIGNING.md).

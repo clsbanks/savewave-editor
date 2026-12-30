@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """SaveWave Editor 1.57.0, three Discord requests (dev_scratch/research/requests-157.md):
 
   * the non-lethal ammo chapter 5 missions hand out on Missing ammo (ammo.NONLETHAL, savedit.AMMO_NONLETHAL): Rubber
@@ -234,7 +234,7 @@ class Page(unittest.TestCase):
             for t in self.TEXTS:
                 self.assertTrue(d.get(t), (f.name, t[:40]))
                 self.assertNotIn('—', d[t])
-        self.assertEqual(len(list((ROOT / 'ui' / 'i18n').glob('*.json'))), 15)
+        self.assertEqual(len(list((ROOT / 'ui' / 'i18n').glob('*.json'))), 16)
 
 
 if __name__ == '__main__':

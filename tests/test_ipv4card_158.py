@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.58.0 (GitHub #305, userr377, Linux, 1.57.0): the "PS5 connected, but the transfer hasn't started" checklist
 (renderStall) always ended with "turn on Send over IPv4", also when Send over IPv4 was on and the PS5, which asked for the
 newer kind of answer (its data over IPv6), turned the IPv4 answer down. The checklist now takes its advice from what the
@@ -268,7 +268,7 @@ console.log(JSON.stringify(out));
         self.assertIn("['If it still fails, turn on Send over IPv4 on the Send back step and try again.',", JS)
 
     def test_every_text_is_on_the_page_and_in_every_language(self):
-        self.assertEqual(len(LANGS), 15)
+        self.assertEqual(len(LANGS), 16)
         for t in NEW + REUSED:
             self.assertIn(t, JS)
             self.assertNotIn('—', t)

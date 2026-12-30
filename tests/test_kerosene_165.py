@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """kerosene-165: "Add a character (Kerosene)" (engine/charlooksadd.py). A player pastes ONE ped-appearance JSON dump
 (the SixNG / mod-menu character format, the same shape as the Vice Outfit JSON files) and it appears in the Character
 looks list as a look they can apply this editing session only. Nothing is written to the generated catalogue or to
@@ -167,6 +167,26 @@ class LineFormat(unittest.TestCase):
         self.assertEqual({d['kit']: d['reason'] for d in dropped}.get(UNKNOWN), 'unknown')
         self.assertEqual(p['name'], 'cs_lucia_x look 2')     # default name: the model and look number
         self.assertEqual(p['model'], 'cs_lucia_x')
+
+    def test_170_says_what_was_left_out(self):
+        """toshibro and psykokwak1313 (Discord, 27 Dec 2026): 15 of the 21 kits left out were "not a kit SaveWave Editor knows".
+        The bartender of Nine1Nine, look 15: boots, a bra and a top, two tattoos and a piece of make-up. The look itself is
+        the same with and without the names."""
+        kits = ('0cd814ef', '9a20772d', '8c02b42b', 'd5fa9be3', '85324af2', '9fe0e615', 'e3acef9d', '364af7b3', '0ccc7c71', UNKNOWN)
+        txt = 'npc.1=s_f_y_aa_bartendernine1nine_00|look:15,=' + ',='.join(k + ':12345678' for k in kits)
+        p, dropped = A.build('lucia', txt, None)
+        r = {d['kit']: d['reason'] for d in dropped}
+        self.assertEqual({k: r[k] for k in kits[2:8]}, {'8c02b42b': 'cloth', 'd5fa9be3': 'cloth', '85324af2': 'cloth',
+                                                        '9fe0e615': 'tattoo', 'e3acef9d': 'tattoo', '364af7b3': 'skin'})
+        self.assertEqual(r[UNKNOWN], 'unknown')
+        with mock.patch.object(A.npckitkinds, 'kind', return_value=None):
+            q, plain = A.build('lucia', txt, None)
+        self.assertEqual(p, q)
+        self.assertEqual([d['kit'] for d in dropped], [d['kit'] for d in plain])
+        js = (pathlib.Path(__file__).resolve().parents[1] / 'ui' / 'app.js').read_text('utf-8')
+        drop = js[js.index('  const ADDC_DROP = {'):js.index('  function addcDropHtml(')]
+        for reason in set(A.NAMED.values()) | {'unknown', 'outfit'}:
+            self.assertRegex(drop, r"\b%s: '" % reason)
 
     def test_add_every_line_in_one_paste(self):
         store = {}

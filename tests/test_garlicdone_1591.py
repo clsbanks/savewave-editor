@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.59.1: "on GarlicSaves it shows as done, but SaveWave Editor says it failed".
 
   * a GarlicSaves job SaveWave Editor gave up on (the wait ran out, the status checks got no answer, Cancel, the result
@@ -468,7 +468,7 @@ class Page(unittest.TestCase):
 
     def test_every_new_text_in_14_languages_without_dashes(self):
         langs = sorted((ROOT / 'ui' / 'i18n').glob('*.json'))
-        self.assertEqual(len(langs), 15)
+        self.assertEqual(len(langs), 16)
         for f in langs:
             d = json.loads(f.read_text('utf-8'))
             for k in self.NEW:

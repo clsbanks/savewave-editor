@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.62.0 (sliders-162; the idea is Vix (The Chud)'s): players kept asking where the body sliders are (Discord helpers:
 "On the sliders", "Scroll down", "Under the NPC tab", "turn off 3d preview and scroll down"). They sat in NPC swap under
 the whole list of characters and in Barber & salon's Character looks. Now:
@@ -238,7 +238,7 @@ console.log(JSON.stringify(out));"""
             self.assertEqual(self.r['en'][w][0][1].get('tab'), 'body', w)             # the first result (weight, butt, hips: in the first 3)
 
     def test_in_every_language(self):
-        self.assertEqual(len(self.r['langs']), 15)
+        self.assertEqual(len(self.r['langs']), 16)
         for code, r in self.r['langs'].items():
             for k in ('title', 'first', 'last'):
                 self.assertIn(['Body sliders', {'tab': 'body'}], r[k], (code, k))
@@ -275,7 +275,7 @@ class Credit(unittest.TestCase):
 
 class Strings(unittest.TestCase):
     def test_every_language(self):
-        self.assertEqual(len(LANGS), 15)
+        self.assertEqual(len(LANGS), 16)
         for text in NEW:
             self.assertIn(text, APP)
             self.assertNotIn('—', text)

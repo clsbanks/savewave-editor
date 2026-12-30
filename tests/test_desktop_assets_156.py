@@ -192,7 +192,7 @@ class Wiring(unittest.TestCase):
         self.assertNotIn('savegarage.dev', block)
         new = sorted(set(why.values())) + ['Try again', 'If the 3D model host opens in your browser, allow SaveWave Editor and msedgewebview2.exe (the Windows app’s web view) in your firewall or antivirus.']
         files = sorted((UI / 'i18n').glob('*.json'))
-        self.assertEqual(len(files), 15)
+        self.assertEqual(len(files), 16)
         for s in new:
             self.assertNotIn('—', s)
             self.assertNotIn('savegarage.dev', s)

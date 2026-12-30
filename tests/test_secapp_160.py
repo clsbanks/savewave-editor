@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """secapp-160, the security review's fixes: a console's discovery answer never names a folder outside the data folder,
 only this server's own page may call the API (Origin with this port), every answer says nosniff and same-origin, a
 request body has a length the engine takes, the data folder is the user's own, PowerShell strings hold any quote, and a
@@ -50,6 +50,26 @@ class ConsoleAnswer(unittest.TestCase):
         out = json.dumps({'consoles': [dict(CONSOLE, hostId='/tmp/sg')]})
         with patch.object(app, 'run_tool', return_value=out):
             self.assertIsNone(app.probe_host('192.0.2.10'))
+
+    def test_picked_host_uses_the_search_answer(self):
+        """1.70.0: a PS5 the search found stays usable when the second question gets no answer; a typed address is asked
+        twice; an old answer or another address counts for nothing."""
+        out = json.dumps({'consoles': [dict(CONSOLE)]})
+        with patch.dict(app.FOUND, clear=True):
+            with patch.object(app, 'run_tool', return_value=out), patch.object(app, 'local_ipv4s', return_value=[]), \
+                    patch.object(app, 'DATA', Path(tempfile.mkdtemp())):
+                app.discover()
+            with patch.object(app, 'probe_host', return_value=None) as probe:
+                self.assertEqual(app.picked_host(CONSOLE['host']), CONSOLE)
+                self.assertEqual(probe.call_count, 1)
+                self.assertIsNone(app.picked_host('192.0.2.99'))
+                self.assertEqual(probe.call_count, 3)
+                self.assertIsNone(app.picked_host(None))
+                at, seen = app.FOUND[CONSOLE['host']]
+                app.FOUND[CONSOLE['host']] = (at - app.FOUND_FOR - 1, seen)
+                self.assertIsNone(app.picked_host(CONSOLE['host']))
+            with patch.object(app, 'probe_host', side_effect=[None, dict(CONSOLE)]):
+                self.assertEqual(app.picked_host('192.0.2.10'), CONSOLE)
 
     def test_select_refuses_and_writes_nothing(self):
         with tempfile.TemporaryDirectory() as tmp:

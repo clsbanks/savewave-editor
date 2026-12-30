@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """portleft-160 (Discord, Windows, 1.59.5, awaytohouse): a send-back stayed on "PS5 connected, keep this page open"
 for 13 minutes after the PS5 had taken the save and restarted ("SaveWave Editor is still busy"). After restarting things,
 the next send-back ended with port_in_use: "[data] connection ended: OSError: [WinError 10048] Only one usage of each
@@ -183,7 +183,7 @@ class PortInUse(Send):
     def test_the_issues_line_is_a_connection_not_a_listener(self):
         _, logs, error, _, _ = self.send(["[tcp] connection from ('192.0.2.2', 50000)", ISSUE])
         self.assertNotEqual(error.code, 'port_in_use')
-        self.assertTrue(any("Save Garage's key relay" in m for m in logs), logs)
+        self.assertTrue(any("SaveWave Editor's key relay" in m for m in logs), logs)
 
     def test_a_listener_in_use_is_port_in_use(self):
         busy = '[setup] ' + json.dumps({'op': 'bind', 'role': 'command', 'proto': 'tcp', 'port': 1004, 'address': '0.0.0.0',
@@ -466,7 +466,7 @@ class Card(unittest.TestCase):
 
     def test_every_text_in_every_language(self):
         langs = sorted((ROOT / 'ui' / 'i18n').glob('*.json'))
-        self.assertEqual(len(langs), 15)
+        self.assertEqual(len(langs), 16)
         for f in langs:
             d = json.loads(f.read_text('utf-8'))
             for t in self.TEXTS:

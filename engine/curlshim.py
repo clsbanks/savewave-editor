@@ -1,6 +1,6 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """curl without curl: the part of curl's command line SaveWave Editor uses (engine/garlic.py and engine/updater.py), done
-in this process with Python's urllib. For Save Garage for Android and for iPhone, which have no curl to run: used only
+in this process with Python's urllib. For SaveWave Editor for Android and for iPhone, which have no curl to run: used only
 with SAVEGARAGE_HTTP=python (and for the tools of the process-free mode, engine/inproc.py).
 
 garlic.py and updater.py keep building exactly the curl command lines they build today and keep reading curl's
@@ -92,7 +92,7 @@ def _config_lines(text):
     return pairs
 
 
-TAKES_VALUE = {'-m', '--max-time', '-D', '--dump-header', '-w', '--write-out', '-K', '--config', '-A', '--user-agent',
+TAKES_VALUE = {'--url', '--upload-file', '-m', '--max-time', '-D', '--dump-header', '-w', '--write-out', '-K', '--config', '-A', '--user-agent',
                '--connect-timeout', '--speed-limit', '-Y', '--speed-time', '-y', '-x', '--proxy', '-X', '--request', '-H',
                '--header', '-F', '--form', '--form-string', '-o', '--output', '--max-redirs', '--proto', '--proto-redir',
                '--max-filesize', '--data-raw', '-d', '--data', '--data-binary'}
@@ -143,7 +143,11 @@ def parse(argv, stdin_bytes=b''):
 
 
 def _set(o, name, value):
-    if name == '--max-time':
+    if name == '--url':
+        o['url'] = value
+    elif name == '--upload-file':
+        o['upload_file'] = value
+    elif name == '--max-time':
         o['max_time'] = float(value)
     elif name == '--connect-timeout':
         o['connect_timeout'] = float(value)
@@ -348,7 +352,12 @@ def perform(o, out, err, stop=None):
             headers.setdefault('User-Agent', 'curl/8.0.0')
         headers.setdefault('Accept', '*/*')
         data, method = None, o['method']
-        if o['form']:
+        if o.get('upload_file'):
+            body_file = open(o['upload_file'], 'rb')
+            data = body_file
+            headers['Content-Length'] = str(os.fstat(body_file.fileno()).st_size)
+            method = method or 'PUT'
+        elif o['form']:
             path, size, ctype = _multipart(o['form'], tmpdir)
             body_file = open(path, 'rb')
             data = body_file

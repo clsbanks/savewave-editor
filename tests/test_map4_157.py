@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Teleport map, owner round 4 (1.57.0): a calm map at first, counts that split up as the camera comes down, labels that
 step off the markers, smooth coastlines in the Map look, footprints that are real buildings on land, nothing of the
 game's models over the water, and the map's own bar shown as soon as the tab opens."""
@@ -97,7 +97,8 @@ class Behaviour(unittest.TestCase):
         sc = SRC['scene.js']
         self.assertIn('function buildingsFor(key)', sc)
         self.assertIn('const MAP_ZK = 0.25;', sc)
-        self.assertIn('Math.max(0, heightAt(cx, cy)) * MAP_ZK', sc)   # the buildings stand on the same calm ground
+        self.assertIn('Math.max(0, heightAt(cx, cy)) * MAP_K', sc)
+        self.assertIn('MAP_K = TRUE ? 1 : MAP_ZK', sc)   # the buildings stand on the same calm ground
 
     def test_satellite_stand_ins(self):
         p = SRC['paint.js']

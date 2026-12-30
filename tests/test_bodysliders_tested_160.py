@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.60.0 (slidertested): Body sliders (PR #332, charlooks.py BODY SLIDERS) are confirmed working on a PS5 by two
 players, Hasta187 (GitHub #312) and MartinXJason (GitHub #202, Jason's back and arms much bigger, no problems). The
 card in Character looks and NPC swap now says "Tested on PS5" from the one curated status map (ui/tested-status.js
@@ -60,7 +60,7 @@ class Wiring(unittest.TestCase):
         self.assertIn("const CL_SL_TESTED = '%s';" % NOTE, APP)
         self.assertIn('Not tested on an Xbox yet', NOTE)
         self.assertIn('Keep a backup of your save', NOTE)
-        self.assertEqual(APP.count('T(CL_SL_STATUS)'), 4)         # the Review list and What's being sent, for a slider pick and for a Reset to default (resetsliders-164)
+        self.assertEqual(APP.count('T(CL_SL_STATUS)'), 5)         # the Review list and What's being sent, for a slider pick and for a Reset to default (resetsliders-164)
         for s in (STATUS, NOTE):
             self.assertNotIn('—', s)
 
@@ -71,7 +71,7 @@ class Wiring(unittest.TestCase):
 
 class Languages(unittest.TestCase):
     def test_every_language(self):
-        self.assertEqual(len(LANGS), 15)
+        self.assertEqual(len(LANGS), 16)
         for code, d in LANGS.items():
             for k in (STATUS, NOTE, 'Experimental', 'Tested on PS5'):
                 self.assertTrue(d.get(k), (code, k))

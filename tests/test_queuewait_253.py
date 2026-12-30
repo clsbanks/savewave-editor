@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """GitHub #253, "No timeout for queue": while GarlicSaves is overloaded, SaveWave Editor keeps its place in GarlicSaves' queue
 instead of failing after a few seconds.
 
@@ -479,6 +479,9 @@ class Derivation:
     def __init__(self, why='no_worker'):
         self.why = why
 
+    def starved(self):
+        return False
+
     def late(self, wait):
         return True
 
@@ -687,7 +690,7 @@ class Words(unittest.TestCase):
     def test_the_page_has_the_waiting_state_cancel_and_the_setting(self):
         for needle in ("const queueBox = job =>", "${queueBox(job)}", "job.queue || [", "data-act=\"queue-wait\"",
                        "data-act=\"queue-cap\"", "api('/api/queue/settings', {minutes})", "key_queue_cap: {tone: 'warn'",
-                       "garlic_queue_cap: {tone: 'warn'", "queueWaitSetting(st) + lineToggle(st) + backupToggle(st)"):
+                       "garlic_queue_cap: {tone: 'warn'", "queueWaitSetting(st) + lineToggle(st) + velocityToggle(st) + backupToggle(st)"):
             self.assertIn(needle, UI)
 
 
