@@ -32711,21 +32711,21 @@
   const DC_PLACES = [
     ['help', 'Need help?', '#general-support', 'Post in the support channels: this one for the app itself, or the one for your topic, like cars or outfits. Say what you tried and what you see.'],
     ['sparkles', 'Have an idea?', '#feature-requests', 'Ask for a feature there, and see what others have asked for.'],
-    ['gauge', 'Is something down?', '#service-status', 'The status channel shows live whether GarlicSaves and Save Garage’s own services are up.']];
+    ['gauge', 'Is something down?', '#service-status', 'The status channel shows live whether GarlicSaves and SaveWave Editor’s own services are up.']];
   function viewDiscord() {
     const places = DC_PLACES.map(([icon, h, chan, p]) => `<li class="dc-place">
           <span class="porthole" aria-hidden="true">${ic(icon, icon === 'help')}</span>
           <div class="dc-place-b"><h3>${h}</h3><p class="dc-chan" data-no-i18n>${esc(chan)}</p><p>${p}</p></div></li>`).join('');
     return `${sideBack(S.state)}
       <section class="title-card dc-head" aria-labelledby="dc-h"><span class="chip">${ic('discord')}Community</span><h1 id="dc-h">Join the Save Garage Discord</h1>
-        <p>The Save Garage community for the original app: get help with Save Garage, share outfits, cars and saves, ask for features, and see updates and the live status channel.</p>
-        <p class="note">For SaveWave Editor help and bug reports, use the <a href="https://github.com/clsbanks/savewave-editor/issues/new/choose" target="_blank" rel="noopener noreferrer">fork issue tracker</a>. Do not send SaveWave Editor problems to Save Garage.</p>
+        <p>The SaveWave Editor community for the original app: get help with SaveWave Editor, share outfits, cars and saves, ask for features, and see updates and the live status channel.</p>
+        <p class="note">For SaveWave Editor help and bug reports, use the <a href="https://github.com/clsbanks/savewave-editor/issues/new/choose" target="_blank" rel="noopener noreferrer">fork issue tracker</a>. Do not send SaveWave Editor problems to SaveWave Editor.</p>
         <div class="row dc-join"><a class="btn primary" href="${esc(dcInvite())}" data-sg-discord target="_blank" rel="noopener noreferrer">${ic('discord')}<span>Join the Discord</span>${ic('external', 1)}</a>
           <span class="note">Opens in your browser.</span></div></section>
       <div class="stack dc-body">
         <section aria-labelledby="dc-where"><h2 id="dc-where" class="h3">Where to go</h2>
           <ul class="dc-places" role="list">${places}</ul></section>
-        <div class="callout danger dc-safe"><strong>Stay safe.</strong> <span>Save Garage staff never DM you first asking for money or logins, and never ask you to paste commands. Anyone who does isn’t staff: don’t reply, and tell a moderator.</span></div>
+        <div class="callout danger dc-safe"><strong>Stay safe.</strong> <span>SaveWave Editor staff never DM you first asking for money or logins, and never ask you to paste commands. Anyone who does isn’t staff: don’t reply, and tell a moderator.</span></div>
         <div class="row"><button class="btn" data-act="go" data-view="back">Continue${ic('arrow-right', 1)}</button></div>
       </div>`;
   }
