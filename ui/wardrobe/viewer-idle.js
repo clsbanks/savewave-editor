@@ -1,4 +1,4 @@
-// Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+// SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 // The new Wardrobe's idle animation (lane A, driven by viewer.js; since 1.64.0 also shared by the editor's Body sliders
 // 3D preview, slideranim-164, so that preview breathes like the Wardrobe): Lucia and Jason breathe, shift
 // their weight from hip to hip and move their head and arms a little, instead of holding the game's idle frame stiffly.

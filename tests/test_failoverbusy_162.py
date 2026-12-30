@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.63.0 (failoverbusy-162; GitHub #463): the backup-first race could strand a save on GarlicSaves alone.
 
 When SaveWave Editor sends a job to the backup first (right after it did one for a backed-up GarlicSaves queue), the backup

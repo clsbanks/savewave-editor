@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.59.0: "Decrypting this save…" says what the decrypt is at. Players saw a manual save read "Decrypting this save…"
 for many minutes with nothing else; now:
 

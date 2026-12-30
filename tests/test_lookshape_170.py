@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """A look together with a body code (charlooks.look_shape, 1.69.1): the edit written twice changes nothing.
 
 ocean731 on Discord (1.69.0): "save_verify_failed, jason, preset (again: records)" on pasting a body code. body_shape puts

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """GitHub #201 (hj-0909) and #766 (Pa-robb): adding the Charred Toros. Until 1.68.0 the recipe came from a car somebody had
 changed: a plain dark Toros with nitrous, a turbo and another transmission, and a note that the gold and burnt look could not
 stay on a car you own. Pa-robb shared his own unchanged Charred Toros, imported it and saw it keep its look, so the recipe is

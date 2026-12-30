@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Colour vision (ui/colour-vision.js, ui/colour-vision.css): an optional set of interface colours for protanopia,
 deuteranopia or tritanopia, or high contrast, from the Colours button in the top bar.
 

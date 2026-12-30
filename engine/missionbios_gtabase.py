@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Short descriptions for the story missions the game has no replay text for (engine/missionbios.py holds the game's
 own; those are never replaced). Source 'gtabase-summary': each text was written for SaveWave Editor from the facts on the
 mission's page in GTABase.com's GTA 6 missions guide (https://www.gtabase.com/gta-6/missions/<slug>; the owner approved

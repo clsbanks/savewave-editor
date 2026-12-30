@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.61.0, three asks from the Discord scan of 10 to 13 Dec 2026 (dev_scratch/qol_161.md):
 
   * the Autosave picked by mistake (about 8 players): where a save is chosen the manual saves come first and the

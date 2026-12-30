@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Build a 3D wardrobe browser: one page that lists every player-body piece Save Garage can place (engine/npcweardata.py
 plus the curated npcwear.PIECES), searchable by name or hash and filterable by character and category, and that renders
 the REAL game model for every piece that has one exported, in a live spin-around viewer. It is the "browse everything

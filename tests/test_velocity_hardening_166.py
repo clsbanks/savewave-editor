@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """velocity-hardening-166: the default-on Velocity crypt failover reads a remote server's response, so two guards from
 engine/garlic.Garlic that the first cut missed are enforced here too (found in a post-release security review):
   * the raw HTTP body is read with a size cap (MAX_RESPONSE), so a hostile or broken server cannot make the app

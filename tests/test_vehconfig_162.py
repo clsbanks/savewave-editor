@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """A parked car's configuration (garage.py A PARKED CAR'S CONFIGURATION; 1.62.0, Discord, mavisxe: "Config 2" on Donnie's
 Blista, picked in the Garage editor, loaded in the game as before).
 

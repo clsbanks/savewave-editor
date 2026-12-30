@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """tools/i18n_audit.py, the developer tool that audits ui/i18n/*.json and compares two releases. Every test builds its own
 small repository in a temporary folder (malformed files included), so nothing here depends on the real translations: a
 translation slip in a future release can't fail this suite. The one test on the real folder only checks that the tool

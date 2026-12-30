@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Garage, WHEEL/PART EDIT KEEPS BULLETPROOF (Discord, red.john666): a player saw a car's bulletproofing drop from
 five parts to three (the run-flat tyre armour layer lost) after changing the WHEEL kit, and reapplying Make
 Bulletproof in SaveWave Editor restored all five. The drop is GAME-SIDE: when the wheels change in game the game drops the

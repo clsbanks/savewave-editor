@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.63.0: the Trunks tab's "Pick any item" dropdown (shown on an empty slot) lost the player's pick in the same way the
 Add-commodity dropdown did (GitHub #453, fixed in trunkpick-162). Each empty slot's item dropdown was drawn from one
 shared option list with no selection kept, so any redraw of the tab (after a quick preset, a size change, switching

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.60.0 (branch macstdio-160; Discord thread 1581186787345301596, macOS 10.12.6, the browser zip, 1.59.5 after an
 automatic update from 1.57.0): clicking Send on Send back stopped at once with "Fatal Python error: init_sys_streams:
 can't initialize sys standard streams / OSError: [Errno 9] Bad file descriptor".

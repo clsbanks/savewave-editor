@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Platform-gate the NOT SHOW ON XBOX block, 1.64.0 (noshow-164, GitHub #297; HGM). A try-on piece flagged
 noshow='xbox' (the orange Mascot suit 408405aa and its colour 7 tail 7fe398da) came from a single Xbox player test.
 Until now the Outfit editor and Wear it now refused it in every outfit on EVERY platform ('not_shown', a hard refusal

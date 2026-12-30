@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """GitHub #608: QR codes for addresses meant for another device (ui/qr.js; the GarlicSaves sign-in link and, in the
 footer, the editor's own address when the page is open at a home-network address).
 

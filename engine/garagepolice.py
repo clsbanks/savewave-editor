@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 # The police part lists and the Tempesta rows below are adapted from Neon Tide (NeonTideVI/neon-tide, commit a0e5b85,
 # neon-save-editor/src/builds.rs POLICE and MOD_ROWS, and vehicles.rs SERVICE), Copyright the Neon Tide contributors,
 # GNU GPL-3.0-or-later. See CREDITS.md.

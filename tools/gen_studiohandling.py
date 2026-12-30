@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Builds ui/studio/studio-handling.json: the Car Editor Studio's "Handling from other cars" lists and its two
 ready-made presets, from Save Garage's own extraction of the game. The idea (hidden handling lists put on through
 Merge, each option under a plain name; a steering and a carbon preset read from the game's special Elegy) is from

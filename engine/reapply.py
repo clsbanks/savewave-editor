@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Apply again: the Completion lines a save already reads as done where the same pick would still change the save
 (SaveWave Editor feature module, GET /api/completion/reapply). Nothing here writes a save.
 

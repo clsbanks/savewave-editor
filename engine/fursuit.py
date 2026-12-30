@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Jason's fursuit in any colours (EXPERIMENTAL, NOT TESTED ON A CONSOLE YET).
 
 WHAT IT WRITES

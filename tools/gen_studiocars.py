@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Builds ui/studio/studio-cars.json: the Car Editor Studio's data per car model, from Save Garage's own game
 extraction (the same files the Mod shop's data, engine/garagemods.py, and the 3D assets are built from).
 

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.61.0 (players on 1.60.0 and 1.60.1, 13 Dec 2026): a download's decrypt ended with "Problem: internal",
 BackupError('backup service: refused the request (HTTP 500)'), after 30 to 50 minutes of waiting; another player got the
 same with HTTP 520. Those answers came from the web servers in front of the backup service (nginx out of connections,

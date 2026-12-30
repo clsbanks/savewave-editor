@@ -1,4 +1,4 @@
-/* Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+/* SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
    The new Wardrobe's shell (lane H; ui/wardrobe/CONTRACT.md, "DOM and CSS"). Every class here and in the other lanes'
    stylesheets starts with wdx-; sizes and colours come from tokens.css (--sg-*). Logical properties only (inline-start,
    inline-end), so Arabic (dir="rtl") mirrors the columns by itself; the 3D picture is never mirrored.

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Regression guard for the neck body sliders against the 1.63.1 Vicki body change (vickibody; Discord thread
 1581871338828603516, dari.anis, GitHub #400/#424). That change gave two of Vicki's own body kits (dd500b66, 1da907af)
 the body role 'shape' (VICKI_BODY_ROLES) and folded three (4f23a9d1, dd500b66, 1da907af) into the Vicki look's body

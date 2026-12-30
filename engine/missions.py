@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """The story's missions, chapter by chapter, and which of them a save has done (SaveWave Editor feature module, read only:
 the Missions tab; nothing here changes a save).
 

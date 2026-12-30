@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """HD models in the Car Editor Studio (1.60.0, hdcars-160): Save Garage's own high-detail car files from savegarage.dev
 assets3d, the body included (the manifest's new vehicles[h].hdcar), so an edited car stays in high detail.
 

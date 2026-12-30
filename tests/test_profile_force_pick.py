@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """The criminal profile card while 'Override the hold' waits (ui/app.js profileField).
 
 The override alone ({profileForce: true}) writes two values: the level back to 0 and the score to Professional (+4) when

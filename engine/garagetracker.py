@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Unlock tracker removal early: the game's removal of an advanced tracker, which lets a mod shop customise a car that
 has one (SaveWave Editor feature module, engine only; part of the Garage, called by garage.py). EXPERIMENTAL.
 

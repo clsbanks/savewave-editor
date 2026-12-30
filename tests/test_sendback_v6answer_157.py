@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.57.0 (GitHub #286, torettosek, Windows, PS5 on 14.40): the PS5 asks for the newer kind of answer (its data over
 IPv6). With Send over IPv4 on it got the older answer and turned it down (NW-102265-6, the #7 pattern); with it off the
 answer gave the computer's link-local IPv6 address and no data connection came (the #56 pattern, which a global IPv6

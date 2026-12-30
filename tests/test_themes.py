@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Colour themes (ui/themes.css, and the Colour theme group of the Display dialog in ui/appearance.js): optional palettes
 for the Dark theme (Midnight, Ocean, Sunset, Lavender, Midnight Tropical, Custom), Original being the default.
 

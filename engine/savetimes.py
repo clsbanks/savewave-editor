@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """When a PS5 save was last written: each save's savedAt, so the page can show it (docs/API.md, "savedAt").
 
 The PS5 keeps one "last saved" time per save, and two copies of it reach SaveWave Editor:

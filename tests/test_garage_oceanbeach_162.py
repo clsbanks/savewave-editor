@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.62.0 (Discord, biggestcomet41, thread 1581460278581796996, a 100% Ultimate Edition save): SaveWave Editor listed an
 "Ocean Beach garage" with two spots that the game doesn't show (Ocean Beach's garages are Thompson Court, Shore Court
 and Atlantic Court), cars added there never appeared, the real Thompson Court showed only as "Garage 72254fb4", and a

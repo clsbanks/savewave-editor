@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Export progress (1.60.0, Discord threads 1580970637080657981 and 1579992373004603393): what a story save has done and
 not done, as JSON or CSV, for online map and checklist trackers. READ ONLY: nothing here writes to a save.
 

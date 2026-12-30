@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Equip or unequip one wardrobe item by its hash (SaveWave Editor feature module, the Wardrobe and gear section's
 "Equip item by hash" part, experimental).
 

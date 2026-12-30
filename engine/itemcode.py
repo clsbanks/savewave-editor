@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Add by item code (SaveWave Editor 1.57.0, Wardrobe and gear > Tools & hair): what an item code is, and which of Save
 Garage's own ways can give it to Lucia or Jason. Display data only: nothing here reads or writes a save.
 

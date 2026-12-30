@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """The Body sliders 3D preview, animated like the Wardrobe (slideranim-164):
 - ui/body3d.js bodyPose maps the Body slider amounts to per-region world girths in the right direction and rough
   magnitude (weight/chest run both ways, muscle always adds, butt and hips sit on the pelvis and feed the thigh),

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """GarlicSaves' public stats (1.59.0): GET <server>/api/v1/stats, no sign-in, JSON, behind Cloudflare.
 
 The page asks for them (GET /api/garlic/stats, docs/API.md) only while a GarlicSaves job waits or is slow, or while a

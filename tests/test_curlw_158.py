@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.58.0 (GitHub #309, Windows 11 in mainland China, 1.57.0): "Sign in to GarlicSaves" failed with signin_unreachable,
 curl exit 43. Their curl (C:\\Windows\\System32\\curl.exe 8.8.0, Schannel) refused -w itself: the same POST was answered
 201 without -w and failed with exit 43 with -w "%{http_code}\\n", or even -w "hello\\n". Every curl SaveWave Editor ran

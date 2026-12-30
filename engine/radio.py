@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Radio track unlocks (SaveWave Editor feature module, the World tab; board card gta-main-55): turn on the story-gated
 radio tracks a save already lists as locked, and (1.57.0) unlock The Vault Radio. Experimental, not tested on a PS5.
 

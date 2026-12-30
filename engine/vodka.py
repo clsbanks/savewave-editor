@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 #
 # The folder layout and the way a version is committed follow VODKA (skuza-oss/vodka, GPL-3.0), read as documentation
 # only: crates/larp-hle/src/modules/xgamesave.rs and xgamesave/layout.rs, crates/larp-core/src/config.rs, the launcher's

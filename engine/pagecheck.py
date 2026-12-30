@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Whether the page's own files are all there, and the page that says so when they aren't (blackpage-157).
 
 1.59.4, Windows app and browser (Discord, 12 Dec 2026): the window was black with only "Skip to content" at the top and

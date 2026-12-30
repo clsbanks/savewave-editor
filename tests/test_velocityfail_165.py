@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """velocityfail-165: the Velocity crypt FAILOVER behind GarlicSaves, offline.
 
 The owner's routing: GarlicSaves (primary) -> Velocity (when Garlic is busy/unavailable) -> Save Garage pool/backup.

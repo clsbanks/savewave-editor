@@ -1,4 +1,4 @@
-// Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+// SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 // The Wardrobe's Fursuit part (engine/fursuit.py, experimental): Jason's Mascot suit in any colours, with the Wardrobe's
 // 3D view (ui/wardrobe/viewer.js) wearing it as it is coloured. The page (app.js, fsHost) hands over the save's reading
 // and the draft; nothing here writes a save. Colours are rows of one 256-colour palette (ui/fursuit-data.js).

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """baldjason-162 (GitHub #312, Hasta187, 1.61.0): the Bones look on Jason, every part ticked, kept Jason's own hair and
 didn't show Bones's head tattoos. engine/charlooks.py THE BARBER'S HAIRSTYLE ROW (1.62.0, baldjason): cuts_style only
 took Jason's barber hairstyle row out for a look whose hair held a kit not his own, and the bald looks (and three

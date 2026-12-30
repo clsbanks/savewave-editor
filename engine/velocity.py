@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """VelocityCrypt: a crypt backend that runs the save decrypt and encrypt through the Velocity API (api.vty.dev). See
 dev_scratch/velocity/API_SPEC.md and BUILD_NOTES.md. It serves in two ways:
 

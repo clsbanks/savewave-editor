@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """The game's plate_text part words (garage.py, PLATES): data only.
 
 A vehicle record's tag-1 word list can hold one word of the item database's slot plate_text (hash a622a940). The

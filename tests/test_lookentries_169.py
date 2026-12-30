@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """A look's drawing data stays when something is written over it (1.69.0; Discord: "when you put hash codes for tats the
 skin color goes back to lucia tone"). The working saves' Vicki and Valentina hold render-cache entries of kits that are in
 the look records but not worn (Vicki's body and hair colour); a custom hash, a hairstyle and another look's hair or face

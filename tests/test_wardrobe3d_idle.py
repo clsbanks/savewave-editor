@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """The new Wardrobe's idle animation (wardroberedo-162; ui/wardrobe/viewer-idle.js, private to viewer.js): Lucia and
 Jason breathe, shift their weight and move their head and arms a little over the standing pose instead of holding it
 stiffly. Checked here, in Node with the page's own three.js (no DOM, no WebGL):

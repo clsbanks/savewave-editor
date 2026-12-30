@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Shooting range rewards (SaveWave Editor feature module, the Completion tab's Experiments, 1.57.0): give the rewards the
 game hands out for gold at the shooting ranges to a save whose 42 courses read gold but which never got them (Discord
 "Firing Range", sviviid, 10 Dec 2026: "They show on the map as all gold but I don't have any of the rewards").

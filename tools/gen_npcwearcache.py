@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Write engine/npcwearcache.py: the 0xcabbe057 render-cache entries for the full npcwear EXPANSION set
 (engine/npcweardata.py, 4,074 player-body pieces), built the same proven way as tools/gen_charlookscache.py but into a
 SEPARATE cache that ONLY npcwear.py consults. It is deliberately NOT part of charlooks' GEN_CACHE / ALL_CACHE, so
@@ -35,7 +35,7 @@ def build(recs):
         else:
             skipped[k] = why
     z = base64.b64encode(zlib.compress(json.dumps(ents, separators=(',', ':'), sort_keys=True).encode(), 9)).decode()
-    lines = ['# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.',
+    lines = ['# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.',
              '"""Render-cache entries ($0xcabbe057) for the npcwear expansion set (engine/npcweardata.py), built from the',
              "game's wardrobe records by tools/gen_npcwearcache.py; do not edit. SEPARATE from charlookscache.py on",
              'purpose: only npcwear.py reads this, so charlooks presets and the playaswrite round-trip are untouched.',

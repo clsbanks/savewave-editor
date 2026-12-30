@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """The Missions tab's mission pictures: GTABase.com's mission images (credited on the tab and in Credits; the owner's
 decision of 13 Dec 2026), for the assets host (not the repo).
 

@@ -1,4 +1,4 @@
-// Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+// SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 'use strict';
 // Where the game's people are from (1.70.0, npcplaces). The lists of looks (NPC swap, Character looks, the new
 // Wardrobe's Play as another character) had two groups for 1,500 people: story characters and "Other people", so a

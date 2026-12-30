@@ -1,4 +1,4 @@
-/* Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+/* SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
    The Wardrobe's Fursuit part (ui/fursuit.js). */
 .fs-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, 1fr); gap: 1rem; align-items: start; }
 .fs-stage { position: sticky; inset-block-start: 4.5rem; block-size: min(72vh, 640px); min-block-size: 340px; border-radius: 14px; overflow: hidden; background: #1b1d24; }

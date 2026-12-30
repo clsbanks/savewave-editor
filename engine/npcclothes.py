@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """NPC clothes wardrobe catalog (1.65.0). Read-only display data: a de-duplicated list of the garment (clothing)
 hashes worn by the game's other people, so a player can browse and try them on. Nothing here reads or writes a save.
 

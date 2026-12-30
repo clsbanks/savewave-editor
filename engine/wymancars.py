@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Wyman's cars back in the scrapyard ('wymanCars'), shown by storyfixes.py in the Completion tab. Experimental.
 
 WHAT IT IS FOR (GitHub #709, VvVitekVvV and Eryskio)

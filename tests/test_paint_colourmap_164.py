@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Vehicle paint colour mapping (Car Editor Studio body paint, ui/app.js stPtMap / stPaintOpts; the data is the
 game.json pack's "paint" table served from the assets host, built outside this repo by the expcodes fork's
 scripts/gamedata.py).

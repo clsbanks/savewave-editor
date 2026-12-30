@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """GitHub #400 again (XAgarthaX, PS5, 1.61.0): with the Vicki or Mandy look written on Lucia, piercings she then bought
 in the game and took off again in the game's studio came back after every save and reload; with her own look they
 stayed off, and "Remove Lucia's hair, make-up and tattoos" cleared them (engine/lookrepair.py PIERCINGS THAT COME BACK

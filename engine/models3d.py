@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """3D models (SaveWave Editor feature module; GET /api/models3d). READ ONLY as far as saves go: nothing here reads or writes
 a save, and nothing here fetches anything.
 

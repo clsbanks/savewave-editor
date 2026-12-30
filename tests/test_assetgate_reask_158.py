@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.58.0: the page asks again by itself after savegarage.dev's gate refused the 3D models list (ui/app.js m3dLoad,
 M3D_REASK, m3dRefused). Found checking the gate before enforcing it (dev_scratch/research/assetgate-enforce-check.md):
 1.57.0 kept a refusal for the whole session, so after the site switched the gate back (or rotated its key) a player had

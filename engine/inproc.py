@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """The engine's process-free mode (SAVEGARAGE_INPROC=1): its worker processes, run as threads in this process. For Save
 Garage for iPhone and iPad: iOS lets an app start no process at all (no fork, no exec, no posix_spawn), but the engine
 runs its PS5 transfer tools (discovery, pairing, download, send-back, metadata) as `python main.py --mod <tool>`

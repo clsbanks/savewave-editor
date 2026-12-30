@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.57.0: the 3D models at savegarage.dev are for official releases (engine/assetgrant.py, engine/models3d.py index,
 ui/app.js m3dLoad, m3dRenew and M3D_WHY_GATE; the site's side: savegarage-site relay/server.py POST /relay/grant and
 docker/nginx.conf).

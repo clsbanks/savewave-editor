@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Builds the map's places (ui/map/places.json and ui/map/places-vehicles.json) from a snapshot of GTAVIMap's data.
 
     python3 -I tools/gen_places.py [--raw DIR] [--out DIR] [--fetched YYYY-MM-DD]

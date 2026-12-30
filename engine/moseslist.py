@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Story fix "Moses' car list won't close" ('mosesList'), shown by storyfixes.py in the Completion tab. Experimental.
 
 THE PROBLEM (GitHub #699, raphal1998 on a PS5, compared with StackTheFennec's saves)

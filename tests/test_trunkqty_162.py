@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.63.0: the Trunks tab's Add-commodity and Pick-any-item QUANTITY boxes lost the player's typed number on a redraw.
 Each box was drawn with its default value hard-coded (99 for Add commodity, 1 for Put item) and had no change handler,
 so any redraw of the tab (after an Add, a resize, a quantity change, switching vehicle, or an edit on another slot)

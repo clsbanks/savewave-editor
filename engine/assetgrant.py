@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """The 3D models' grant (1.57.0; GET /api/models3d, engine/models3d.py).
 
 Save Garage's 3D models at savegarage.dev/assets3d/ are for official Save Garage releases. An official release asks

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.64.0 (branch draftscope-164, GitHub #517, DoGMaTiiC): an unsaved-edit draft must not come back in a different
 download of the same save, nor surface another user's unsaved draft on a shared computer.
 

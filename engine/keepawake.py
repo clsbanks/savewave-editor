@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Keep the computer from sleeping while SaveWave Editor waits for a save job (awake-161, GitHub #380 and Discord: players
 leave SaveWave Editor waiting for hours, often overnight, while GarlicSaves' free queue is paused, and the wait died when the
 computer went to sleep). Only system sleep is held off; the display may still sleep.

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Force unlock (forceunlock-165): forcing a piece the game has not given the character (an NPC garment or an
 arbitrary item code) no longer needs the Outfit editor's Experimental "allow pieces the game hasn't given" switch
 turned on first. Both force surfaces now pass allowUnwritten by default: the Outfit editor's "Add any item" apply

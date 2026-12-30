@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """A tiny static server for a local copy of the Save Garage 3D assets (the folder with manifest.json, characters/ and
 wardrobe/), for testing the 3D wardrobe and taking screenshots without savegarage.dev:
 

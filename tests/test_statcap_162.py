@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Stat editor caps and exposure (statcap-162; Discord: doublepumpsformlkalan thread 1582175140802863265,
 hedge.hogs 1581380603104727182, "can't edit past 99 / past 255 to finish some stats").
 

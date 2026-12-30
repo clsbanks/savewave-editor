@@ -1,4 +1,4 @@
-// Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+// SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 // The make-ups of the Make-up panel (1.70.0; makeup.js), from soft to bold (how far each changes the face), run mascara, dirt and
 // camouflage last. The kits are
 // engine makeups.py's; the pictures are ui/art/makeup/<kit>.webp (see-through, over the face) and t/<kit>.webp (cards).

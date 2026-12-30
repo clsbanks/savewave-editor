@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """The nail salon (SaveWave Editor 1.56.0, Wardrobe and gear): Lucia's manicure (fingernails) and pedicure (toenails), read
 from the save and changed the way the game's salon keeps them. Experimental: not tested on a PS5.
 

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Per-install token groundwork for the savegarage.dev relay and the volunteer pool (ps5-crypto/05 recommendation).
 
 Today every official build signs relay requests with one shared secret, relay.token (ship.sh/package_release.sh copy it

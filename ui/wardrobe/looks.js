@@ -1,4 +1,4 @@
-// Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+// SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 // The new Wardrobe's Looks rail (lane F; ui/wardrobe/CONTRACT.md, "looks.js"): the game's story looks, the save's outfit
 // slots, My outfits (the library the page has too, engine/myoutfits.py, here with pictures and our own style tags), Favourites, Recent (the last 30 tried), Randomise
 // with pinned pieces kept and constraints, and Compare (two looks side by side or under a wipe, plus a text diff).

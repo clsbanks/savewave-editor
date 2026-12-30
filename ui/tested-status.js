@@ -1,4 +1,4 @@
-// Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+// SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 'use strict';
 // The one curated "tested on a console" status map behind SaveWave Editor's in-app tested badges (1.56.0).
 // Single source of truth: dev_scratch/research/tested-matrix.md and the README's tested/untested wording. Keep the

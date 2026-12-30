@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """GitHub #358: one user's update.log showed every version from 1.31.2 to 1.59.4 staged and none installed, with no
 line saying why. The start-up update step (engine/bootstrap.py) now writes one line whenever it leaves a staged update
 where it is: the staged version, this copy's version and the reason (updater.staged_check)."""

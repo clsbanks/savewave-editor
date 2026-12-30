@@ -1,4 +1,4 @@
-// Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+// SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 // The Garage's 3D editor (1.51.0): what to load for a car of the Save Garage 3D assets, read from their manifest.json
 // (format "save-garage-web3d/1", made by the web3d export from the game's own files), with the mods and the livery the
 // player picks. No three.js here: app.js reads the manifest with readGarage() and hands assemble()'s answer to the

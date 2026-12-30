@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.59.4: reachable() asks GarlicSaves' API (/api/v1/stats), not its home page. On 12 Dec 2026 Cloudflare kept its
 browser check on the home page for hours after the API answered apps again, so the home-page probe said unreachable
 and SaveWave Editor showed the decryption service as offline and refused Try again while GarlicSaves worked."""

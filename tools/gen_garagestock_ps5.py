@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Adds to engine/garagestock.py the builds of the garage_seen models no save and no stock build has a record for, from
 the standouts someasshole (the TwistIt handoff) confirmed in the game on a PS5 (1.51.0 coverage pass).
 

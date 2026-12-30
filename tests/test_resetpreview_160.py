@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Reset to default shows the plain build in the sliders and the 3D preview (resetpreview-160): staging a shape reset
 (resetShape) must render every body slider at its neutral base, not at the body the save holds now, so the sliders move
 to the plain build and b3dRegions (which reads the live slider DOM values and feeds the 3D preview) reads amount 0 for

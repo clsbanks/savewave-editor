@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """callcar-158 (Discord thread 1580912338524053585, 1.57.0, likely PS5): "some of the cars that I added into the game
 can't be called through ScooterBros. They are normal cars. The car isn't there, another car is, and the registration
 on that car has disappeared. The car that no longer had a registration was a car I already had."

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """SaveWave Editor's own send tool left running after its send-back ended (portleft-160).
 
 Discord, Windows, 1.59.5: a send-back stayed "running" after the PS5 had taken the save and restarted, SaveWave Editor was

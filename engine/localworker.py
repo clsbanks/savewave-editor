@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 #
 # The protocol client here follows GarlicTransfer's electron/local_worker.cjs by earthonion
 # (https://github.com/earthonion/GarlicTransfer, GPL-3.0; release 0.4.15, commit 803c0e4), rewritten in Python for Save

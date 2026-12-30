@@ -1,4 +1,4 @@
-// Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+// SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 // The page's start check, loaded before every other script (index.html). Two parts:
 // 1. Stand-ins for the few newer browser features the page's scripts use that Safari, and the macOS app's window
 //    (WebKit), lack before 15.4 and 16 (macOS 11 and 12 without the Safari updates): Array and String .at(),

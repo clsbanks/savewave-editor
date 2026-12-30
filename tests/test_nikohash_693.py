@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Niko Bellic on Jason after a custom hash (GitHub #693, "Cannot save Niko NPC anymore.", 1.67.0, PS5): the reporter
 typed a model name into the Custom hash box (sc_alien: unknown to the repo, written anyway; the game showed Jason as
 before), then picked Niko Bellic from the NPC list and every save failed with

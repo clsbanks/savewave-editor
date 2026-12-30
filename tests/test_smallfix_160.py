@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.60.0, three small text fixes:
 - "How do I redeem my Priority key?": the Sign in step says the key isn't entered in SaveWave Editor, as Priority is on the
   GarlicSaves account. One line, no link, no code field, nothing that offers or recommends Priority;

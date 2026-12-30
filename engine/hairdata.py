@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """The game's hair kits by kind, so engine/storyhair.py can tell Lucia's hair style and hair colour apart from the other
 kits in her PlayerAppearance records at any point of the story (SaveWave Editor data module, no code).
 

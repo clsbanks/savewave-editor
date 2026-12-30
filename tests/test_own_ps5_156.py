@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.56.0, GitHub #200: "Use my own jailbroken PS5 (GarlicTransfer helper)" on the Sign in step. The player's own PS5,
 running GarlicTransfer's save helper (engine/localworker.py), gives the transfer keys and does the save crypto, asked
 first ("Use it first": GarlicSaves, then Save Garage's relay, step in when it fails) or only when GarlicSaves is busy

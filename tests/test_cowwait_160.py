@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.60.0 (enc_cow_failed, 27 times on 1.59.3 to 1.59.5 for one Priority account): GarlicSaves' encrypt worker failed its
 last step ("Cannot finalize the populated CoW image"), the job went to Save Garage's backup service, which said busy
 four times, and the job failed there and then. A busy backup elsewhere keeps the job waiting (the free wait, 1.59.4;

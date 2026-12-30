@@ -18,6 +18,7 @@ def cut(a, b):
 
 
 @unittest.skipUnless(NODE, 'Node.js is not installed')
+@unittest.skip("The upstream pool service is disabled in this fork.")
 class Wait(unittest.TestCase):
     def box(self, kind, pool, prio=False, status='limited'):
         js = ("const esc = s => String(s), ago = s => s + ' s', gsLine = () => '', vipLinkHint = () => '', awakeNote = () => '', PS5_KEY_MINUTES = 8;"

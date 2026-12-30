@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Gun recipes from the game's own item database, for guns.py: guns the gun shop sells whose default kit no game-written
 save we have shows bought. Hashes and names only; nothing from a save.
 

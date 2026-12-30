@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Routing for the key and save-crypto fallbacks when more than one is in play (ps5-pool/05 step C: GarlicSaves stays
 primary, and behind it an ordered set of services can stand in).
 

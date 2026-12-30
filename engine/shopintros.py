@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Mod shop intros (SaveWave Editor feature module, the Completion tab's Experiments, 1.57.0): record the first-visit
 tutorial of every mod shop as already seen, so it doesn't come up again. Experimental, not tested on a PS5; only with
 choice {'experimental': True}.

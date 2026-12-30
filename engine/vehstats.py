@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """What a GTA VI save holds about a car's performance and condition, and the one condition edit SaveWave Editor makes
 (garage.py CONDITION; findings in dev_scratch/research/vehstats/01-findings.md, read 10 Dec 2026 from the 30 distinct
 decrypted saves gen_garagedata.py reads: 180 distinct records, 179 of them in the street form).

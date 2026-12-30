@@ -1,4 +1,4 @@
-// Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+// SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 // The new Wardrobe's catalogue (lane C; ui/wardrobe/CONTRACT.md, "data.js"): every garment a character can try, grouped
 // by model with its colours, with facets and counts, thumbnails, the game's story looks, and the save's own outfits.
 // It reads the per-character wardrobe manifest of the Save Garage assets (<assets>/wardrobe/<who>.json, format

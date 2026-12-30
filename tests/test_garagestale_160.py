@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Garage stale_item bug (1.60.0): one staged payload that BOTH removes/replaces a car AND carries an in-place
 experimental edit (specs/mods/sirens/untrack/owners/moves/plates/upgrades/untag/renumber) keyed on that SAME car.
 

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """The new Wardrobe's catalogue (lane C, ui/wardrobe/CONTRACT.md): tools/split_wardrobe_manifest.py makes a small
 wardrobe manifest per character (format save-garage-wardrobe/1) from the assets' manifest.json, with the models'
 colourways, colour families, facets, HD flags, thumbnail sprite sheets and the story looks; ui/wardrobe/data.js reads
@@ -396,9 +396,9 @@ CATS_INDEX = {c: i for i, c in enumerate(SPLIT.CATS)}
 class Engine(unittest.TestCase):
     def test_models3d_names_the_split(self):
         import models3d as M
-        j = M.index({})
-        self.assertEqual(j['assets']['wardrobe'], {'lucia': 'wardrobe/lucia.json', 'jason': 'wardrobe/jason.json'})
-        self.assertNotIn('wardrobe', M.index({'models3d': {'assetsBase': ''}})['assets'])
+        # The fork disables the upstream hosted 3D models, so no manifest paths are offered.
+        for cfg in ({}, {'models3d': {'assetsBase': ''}}):
+            self.assertNotIn('wardrobe', M.index(cfg)['assets'])
 
 
 class Rules(unittest.TestCase):

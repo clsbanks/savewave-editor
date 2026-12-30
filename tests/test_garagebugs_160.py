@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Garage and Car Editor Studio bugs a careful player reported (Discord, _sandyyshores_, thread 1581272957617963079,
 1.59.5), each pinned here:
 

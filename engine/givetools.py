@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Writes the same changes the game made when it gave the Snap Gun in a before/after pair of Xbox saves (GitHub #499).
 Experimental: not yet tested on a console."""
 from collections import namedtuple

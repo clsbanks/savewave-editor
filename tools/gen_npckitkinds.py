@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Write engine/npckitkinds.py: what kind of thing a kit of the game's own people is, for the kits no other table of Save
 Garage knows. Add a character (charlooksadd.py) listed them all as "not a kit Save Garage knows" (toshibro and
 psykokwak1313, Discord, 27 Dec 2026: 15 of 21 kits of one character).
@@ -28,7 +28,7 @@ SKIN_LAYERS = {'b4d9d470', 'e0622b84', '9583343f'}           # arms, legs and fe
 OVERLAY_TAG = '37192355'
 NOT_CLOTH = ('head_', 'hair', 'beard', 'brows', 'lashes', 'leghair', 'teeth', 'eye', 'feet', 'hand_', 'hands', 'player',
              'scextra', 'crm', 'crf', 'crb', 'crr', 'cra', 'cs_', 'hc_', 'u_', 'body')
-TEXT = '''# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+TEXT = '''# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """What kind of thing a kit of the game's own people is, where no other table knows it: 'tattoo', 'skin' (make-up or a
 skin overlay), 'mark' (one of the two, or a tattoo) or 'cloth' (clothing, jewellery, nails). Written by
 tools/gen_npckitkinds.py: see there. COUNTS: %s."""

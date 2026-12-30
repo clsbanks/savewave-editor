@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Render-cache entries ($0xcabbe057) for the npcwear expansion set (engine/npcweardata.py), built from the
 game's wardrobe records by tools/gen_npcwearcache.py; do not edit. SEPARATE from charlookscache.py on
 purpose: only npcwear.py reads this, so charlooks presets and the playaswrite round-trip are untouched.

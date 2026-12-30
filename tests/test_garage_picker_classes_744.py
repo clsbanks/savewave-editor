@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """GitHub #744 (gshehehsvehehsh, Xbox Series, 1.67.0): in Edit, Vehicles and garages, the Add a car picker's category
 nav showed the off-road classes you never meet on a normal road (Emergency, aircraft/planes, Military, and the rest of
 the garage_unseen classes) with a count, but clicking one gave an empty list, while the on-road classes (SUVs and so on)

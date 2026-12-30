@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Vicki's own outfits as ready-made Saved outfits for Lucia (1.64.0, vickioutfits; owner, tester dari.anis). Three
 looks in engine/moddedlooks.py (l-md-vicki, l-md-vicki-street, l-md-vicki-beach), each built only from Vicki's own NPC
 garments mined from her game data (saves/SARC0007's confirmed worn record and npcgarments.SWAPPED_LOOKS), not guessed.

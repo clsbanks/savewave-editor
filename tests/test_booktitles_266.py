@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Three books named by their keys (engine/collectibles2.py MAGAZINE_BOOK_TITLES, GitHub #266, jimbofreedman): Lethal
 By Design (f23c4e7e), Ashes of Glory (01832c64) and Orca: A Whole Different Animal (970debe3), tied to their keys by
 game-written saves made before and after each pickup in one fresh game. Checked: the titles are the map text's

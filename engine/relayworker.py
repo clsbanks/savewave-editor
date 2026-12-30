@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Save Garage's official key relay: a stand-in for GarlicSaves' transfer-key service when it is overloaded, hosted at
 savegarage.dev and backed by a worker console the maintainer runs. Keys only: a request carries the two 16-byte
 handshake values the Data Transfer session made and nothing else, and the answer is the 40-byte key material. No save,

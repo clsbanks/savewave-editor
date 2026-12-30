@@ -1,4 +1,4 @@
-// Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+// SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 // The Map builder's 3D view (an ES module, loaded by builder.js with three.js): the Teleport tab's map (ui/map3d/: the
 // satellite picture, the terrain, the buildings) as the ground, at its real heights, and on it the placed objects and
 // vehicles as they look in the game (builder-models.js). A plain shape of the measured size stands in until a model is

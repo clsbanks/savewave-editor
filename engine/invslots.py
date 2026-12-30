@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Inventory slots: what takes a character's Items entries, and a cleanup of rows the game never uses (1.57.1; Save
 Garage feature module, the Wardrobe and gear section's Tools & hair; the cleanup is EXPERIMENTAL, not tested on a PS5).
 

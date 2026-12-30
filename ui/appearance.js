@@ -1,4 +1,4 @@
-// Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+// SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 'use strict';
 // Display: the theme (Dark, Light, or System, which follows the operating system) and the size of the interface text
 // (100% to 200%), chosen from the Display button in the top bar (ui/appearance.css holds the light colours and the

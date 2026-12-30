@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """GitHub support finds of 23 December 2026 (1.69.0): Remove body armour with the vest's other versions (#778), a PS5's ID
 in a repr()'s doubled backslashes, and a data folder's name taken by something that is no folder (#678)."""
 import errno

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.60.1 (internalopen-160, Discord 13 Dec 2026, two Windows players on 1.60.0 with a PS5): "Problem: internal / Error
 code: internal" as the app opened, with nothing else under Show details.
 

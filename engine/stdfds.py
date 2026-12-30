@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Standard input, output and error a child process can start with (macstdio-160).
 
 Discord, 12 Dec 2026 (macOS 10.12, the browser zip, 1.59.5 after an automatic update): Send back stopped at once with

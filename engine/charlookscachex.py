@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Extra render-cache entries ($0xcabbe057) for the Custom hash / version (state) feature ONLY. NOT part of
 engine/charlookscache.py's entries() and deliberately NOT folded into charlooks.ALL_CACHE: charlooks presets, looks,
 recipes and the restore/way-back path are unchanged by this module (adding ~41k entries to ALL_CACHE reintroduced the

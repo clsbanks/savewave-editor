@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Dress an NPC look (SaveWave Editor 1.60.0, npcdress, experimental, NOT TESTED ON A PS5): the owner asked that a character
 swapped to an NPC look in NPC swap (Mandy, Vicki, Valentina, Kodak, Niko...) can be dressed in the Wardrobe too, in the
 Outfit editor and in the new Wardrobe preview.

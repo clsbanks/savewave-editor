@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.60.0 (Discord, on 1.59.5, after the 13:58Z relay deploy): "Save Garage's backup service couldn't encrypt it either:
 network: backup service: curl 28". curl 28 is curl's own time limit. SaveWave Editor gave a whole /relay/crypt request 300 s
 (curl --max-time 300: the upload, the wait for a work place, the job and the answer's download), while the relay's own

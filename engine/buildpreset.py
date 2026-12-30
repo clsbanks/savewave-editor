@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """BUILD PRESETS (1.60.0; Discord #feature-requests 1581147991668953200, also 1580345770614202480 and
 1580013448790540288: "save a car's build and put it on several cars at once instead of one by one").
 EXPERIMENTAL, NOT TESTED ON A PS5: the parts and the paint finish are the Mod shop's edits (garage.py MODS and PAINT

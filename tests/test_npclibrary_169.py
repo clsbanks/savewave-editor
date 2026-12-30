@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.69.0: the whole looks players collected (engine/npclibrary.py), and the added characters kept in the data folder
 (charlooksadd.Kept). kh3ros. (Discord, 23 Dec 2026): after an update "Dancer Ninenine cuban 0" was gone and "the body
 doesnt change": the look came from an edited charlooksnpc.py, which the update put back, and the program's own Cuban

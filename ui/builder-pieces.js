@@ -1,4 +1,4 @@
-// Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+// SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 // The Map builder's shapes (an ES module without three.js, so node can run it): the rotation the game uses, and the
 // ready pieces made of containers and barriers. builder.js offers them, builder-maps.js builds its maps from them.
 

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Fix Lucia's look after a story hairstyle (SaveWave Editor feature module; tested on a PS5, see RISK): the Tools &
 hair repair for piercings that show on her after a hair change (Discord, 1.50.0: "I changed my hair and it glitched and
 caused me to have facial piercings. I took them all off but there's one floating on my head"; Patch: "a random piercing

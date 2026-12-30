@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Force NPC-only clothes onto a character (1.63.1, npcforce; the owner: "if people want to have npc clothes they can,
 just have an experimental flag for it"). Wear it now gains a top-level 'force' flag (default off, experimental, may not
 render). With force on, npcdress.plan() lets an 'npc_only' or 'not_compatible' piece through: it is written only as a

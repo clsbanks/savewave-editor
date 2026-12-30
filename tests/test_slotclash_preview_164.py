@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """The live Outfit editor preview (POST /api/outfit-editor/check) must read the top-level 'allowSlotClash' flag the UI
 sends, exactly as the real write (/api/patch -> patch_edits) does, 1.64.0 (slotclash-164).
 

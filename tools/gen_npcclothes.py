@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Generate engine/npcclothes.json, the NPC clothes wardrobe catalog read by engine/npcclothes.py.
 
 Offline and read-only. Mines the garment (clothing) hash lists worn by the game's other people from the engine's

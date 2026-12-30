@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Force NPC clothing, fixed for 1.64.0 (forcewear, GitHub #500; HGM, tester dari.anis on Discord, PS5). Two fixes to
 Wear it now's experimental 'force' path:
 

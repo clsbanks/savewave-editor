@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """npcadds-164: the chapter-4 body builders the owner asked for by name, added as NPC-swap looks. Nate Bozer,
 Francisco Delgado and Kordell Grant are the game's bigger male body (mb1), Raina Koleva the bigger female body (fb1),
 not the player's mr1/fr1, so each is offered as a FACE-AND-HAIR-ONLY look on the matching player body (the player's own

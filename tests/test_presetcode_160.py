@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """presetcode-160 (Discord thread 1581183661271678986, 12 Dec 2026): a player's Yosemite 1500 build, shared three ways
 in the thread, and the replies "Preset code gives an error that it's not a SaveWave Editor code, on both the modded and
 official release. Share code gives me a regular Yosemite with huge offroad wheels". The three codes are fixtures here,

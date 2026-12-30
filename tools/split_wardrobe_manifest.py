@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """The new Wardrobe's per-character wardrobe manifests (ui/wardrobe/CONTRACT.md, lane C): the Save Garage assets'
 manifest.json (the web3d export, format save-garage-web3d/1, 24 MB with the cars) split into one small file per
 character, format save-garage-wardrobe/1, with what the Wardrobe's catalogue needs and nothing of the Garage:

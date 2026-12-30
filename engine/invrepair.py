@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Fix the inventory: repair a character's inventory that breaks one of the game's rules in a way that is provably safe
 to undo, and say what is wrong when it isn't (SaveWave Editor feature module, the Wardrobe and gear section's "Fix the
 inventory"). EXPERIMENTAL.

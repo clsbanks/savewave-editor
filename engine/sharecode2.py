@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """The short share codes of 1.57.0 (SaveWave Editor feature module, no save access): what the outfit codes SG2-L-/SG2-J-
 (outfitshare.py), the vehicle codes SGV2- (vehicleshare.py) and the Studio preset codes SGP3- (ui/sharecode2.js) have in
 common, and the outfit code itself. The owner asked for "a cleaner share code instead of it being so long", still

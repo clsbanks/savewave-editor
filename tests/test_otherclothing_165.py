@@ -146,7 +146,7 @@ class Wiring(unittest.TestCase):
         self.assertIn("import('./browse-other.js'", BROWSE_JS)
 
     def test_licence_and_no_dashes(self):
-        self.assertTrue(OTHER_JS.startswith('// Save Garage - Copyright (C) 2026 NotHGM'))
+        self.assertTrue(OTHER_JS.startswith('// SaveWave Editor - Copyright (C) 2026 NotHGM'))
         for ch in ('—', '–'):
             self.assertNotIn(ch, OTHER_JS)
             self.assertNotIn(ch, BROWSE_JS)

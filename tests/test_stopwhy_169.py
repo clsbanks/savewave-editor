@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.69.0 (stopwhy-169): CE-120064-3, "no data to transfer". The PS5 gives no reason when it stops before any file, and
 the page always blamed a GTA VI save left on it. Two other reasons show in what the PS5 sends: a PS5 sold for Japan asks
 for a detail of the account the download doesn't have (0x8c0, GitHub #43 and #508), and its power request names the

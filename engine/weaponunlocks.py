@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Make weapon variants a character owns equippable, and garments a character owns visible: their state in the save's
 unlock lists (SaveWave Editor feature module, used by items.apply, guns.apply and the Wardrobe and gear section's "Make
 added weapon variants equippable").

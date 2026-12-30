@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Merge Cars' Workbench, 1.57.0: Stickers, stacked liveries, aircraft and boat liveries, "every car" and the Glitch lab
 (wheel and window glitches, glitch roulette). From expcodes' fork (github.com/expcodes/save-garage, my-mods
 branch, 1.56.0 updates 1 to 3), ported with credit; every list is built from SaveWave Editor's own 3D data and the save's

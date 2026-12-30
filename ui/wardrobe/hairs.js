@@ -1,4 +1,4 @@
-// Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+// SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 // The new Wardrobe's Hairstyles panel (1.70.0; a private file of lighting.js, whose button opens it): every hairstyle the
 // people of NPC swap wear (host.npcHairs, the same list as the page's NPC hairstyles), found by word, length or kind, and
 // the picked one on the character's own head at once (viewer.js tryHair). A view only, until Add to my look picks that

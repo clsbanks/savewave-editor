@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Offline tests for engine/velocity.py (the PRIVATE TEST Velocity crypt path) against a MOCK Velocity server.
 Nothing here touches the real api.vty.dev. The mock implements /v1/jobs, /v1/artifacts, /v1/jobs/{id}/result and the
 save-tree / save-image outputs, and drives the decrypt and encrypt state machine (holding -> queued -> completed, a

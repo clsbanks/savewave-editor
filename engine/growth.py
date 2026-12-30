@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Lucia's and Jason's health, stamina, melee-stamina and focus capacity (SaveWave Editor feature module, World tab).
 
 The four capacities are the length of the bars, as opposed to the levels in levels.py. Each is kept in four places:

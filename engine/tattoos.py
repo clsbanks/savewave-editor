@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Tattoos (SaveWave Editor feature module, the Wardrobe and gear section's Tattoos list, 1.55.0): give Lucia or Jason any
 tattoo their tattoo parlours sell, or take one off, written the way the game writes a bought tattoo. Until 1.54.0 this
 module offered only Jason's Wreath, which the parlours no longer list; it is one of Jason's tattoos here.

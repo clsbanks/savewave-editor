@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.57.0 (branch diskfull2-157; fishman3757, Discord, SaveWave Editor 1.56.0 on Windows, PS5): Send back stopped at
 "preparing" with "tool_failed ... dt_metadata.py ... write_json_replace ... OSError: [Errno 28] No space left on device".
 The PC's drive was full. The disk_full card (diskfull-157) only caught OSErrors raised in the engine itself; a PS5 tool

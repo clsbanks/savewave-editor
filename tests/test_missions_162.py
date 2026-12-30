@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """The Missions tab (missions-162; owner's request): the story's chapters and missions, which a save has done, up next,
 and the load menu's story percentage, read only (engine/missions.py, ui/app.js panelMissions).
 

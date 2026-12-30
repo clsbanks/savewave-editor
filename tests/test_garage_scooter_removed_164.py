@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Removing a car takes it out of the ScooterBrothers request list (Discord, tedzisback, 1.64.0: "cars I removed still
 show when requesting a vehicle"). In the game the phone / ScooterBrothers list reads the vehicle rows in the inventory
 by their ItemId (garage.py AIRCRAFT CALLED WITH SCOOTERBROTHERS; the phone lists at most 40 vehicles, ui save_vehicle_limit),

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Merge Cars (engine/garage.py PART SWAP; EXPERIMENTAL, largely not tested on a PS5). The feature, by
 expcodes (github.com/expcodes/save-garage), was ported in with permission of the GPL-3.0 licence.
 

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Write engine/kitbodies.py: whose body a wardrobe kit is made for, for the kits Custom hash has drawing data for
 (engine/charlookscachex.py) and that no list of the app names, so Custom hash can say "the game knows this piece, it is
 Jason's" instead of "unknown hash" (players asked about ED014EA6, a zip hoodie of Jason's, for days).
@@ -25,7 +25,7 @@ import charlookshash as H                   # noqa: E402
 import gen_charlookscache as G              # noqa: E402
 import npcpiecedata as N                    # noqa: E402
 
-HEAD = '''# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+HEAD = '''# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Whose body a wardrobe kit without a name is made for (Custom hash). Written by tools/gen_kitbodies.py: see there."""
 import base64
 import struct

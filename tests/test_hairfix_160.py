@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """hairfix-160: with Hair ticked a Lucia look gave her "a face full of piercings" at every load and the hair didn't
 stick, and a story hairstyle (Chapter 2 waves) went back to a ponytail with the same piercings after a save in the game
 (a player's report, 1.59.1, the generated looks and the hand-made ones alike). engine/charlooks.py THE BARBER'S

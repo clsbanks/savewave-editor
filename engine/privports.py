@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Ports below 1024 on an older Mac, and the files a run with sudo leaves behind (oldmacports-161, GitHub #374).
 
 The PS5's Data Transfer needs TCP 1004 and 1005 and UDP 1006 on this computer, for pairing and for the send-back.

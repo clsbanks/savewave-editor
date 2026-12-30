@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """The Outfit editor's save card and the outfit number (flag), 1.69.0 (#outfit-support, 23 December 2026): a player was told
 to set the flag back to 0 under an outfit whose flag was 0. The check looks at every edited outfit, and the card put another
 outfit's refusal on the open one. A flag also no longer goes along when a copied outfit is changed."""

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 #
 # The ASAV container code here (the header and its checksum, the integrity trailer, the LZ4 block decoder, the
 # PS5/Xbox conversion and the Xbox "Save Game Header") is ported from gta6-ps5-to-victory by Noamb15

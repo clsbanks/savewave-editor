@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """The owner's rule for 1.59.0 (11 Dec 2026): "just straight up remove all mention of mymods text". Builds on
 test_nomymods_158 for what came after it (the high-quality studio, its Workshop look, NPC swap):
 - no "My Mods" in any page file, in its code or its comments (the comments say "expcodes' fork"), in the engine, the

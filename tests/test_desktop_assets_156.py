@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.56.0 (skattygb, Discord, 1.55.0): in the Windows app the Wardrobe's pictures and 3D list didn't load ("The 3D view
 isn't available here. The list shows what is worn.") while a browser on the same PC showed them.
 

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Body armour vest colour kept through a bulk add (vestcolour-164; lilchungus999 on Discord). The game keeps exactly
 one vest at slotid_wardrobe_armor_torso and treats its colour as permanent (engine/player.py, issue #95). Unlock all
 clothing and Add everything used to write the other vest colours as extra rows at that one slot (their catalogue items

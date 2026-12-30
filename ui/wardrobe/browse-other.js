@@ -1,4 +1,4 @@
-// Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+// SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 // NPC clothes (1.65.0, npcclothesui; renamed from "Other Clothing Items" in 1.66.0 npcclothesname): a view inside Browse (lane D's private file, mounted and shown by
 // browse.js) that lists EVERY garment in the 3D export's manifest, not just the per-character wardrobe split: the
 // pieces other characters wear are here too. The catalogue is the page's own parsed manifest

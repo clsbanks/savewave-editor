@@ -1,4 +1,4 @@
-/* Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE. */
+/* SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE. */
 /* Colour themes (ui/appearance.js): optional palettes for the Dark theme, picked under "Colour theme" in the Display
    dialog. ui/appearance.js puts the choice on <html> as data-palette="midnight" | "ocean" | "sunset" | "lavender" |
    "midnight-tropical" | "custom". Original sets no attribute, so nothing in this file changes the page unless a colour

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Relax the Outfit editor's slot_clash refusal behind an experimental opt-in, 1.64.0 (slotclash-164; Discord
 fad3dtob1ack and others). Two garments at one wardrobe slot (fishnets under a thong, a second layer of socks, two
 T-shirts) are normally refused 'slot_clash', one knocking the other off. The top-level 'allowSlotClash' flag, off by

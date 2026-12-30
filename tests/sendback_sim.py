@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """An end-to-end simulation of a save's crypto job with its failover (1.51.0): a fake GarlicSaves and a fake backup
 service (savegarage.dev's relay) as HTTP servers on 127.0.0.1, and the engine's own garlic.Garlic, relayworker.RelayCrypto
 and garlic.FailoverGarlic talking to them through curl, as they do for real. Nothing goes to a network.

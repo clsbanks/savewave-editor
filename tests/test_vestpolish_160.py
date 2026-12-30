@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """The per-category Add all leaves the body armour vest slot out too (vestpolish-160; adversarial review of vestcolour-164).
 
 The game keeps exactly one vest at slotid_wardrobe_armor_torso (WD_VEST_SLOT = '9fd13851'), so staging every vest colour

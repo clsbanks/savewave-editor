@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.57.0 (branch encfirst-157): the save is ready to send before the Send back step says to delete the PS5 save.
 
 10 Dec 2026, about ten PS5 players on 1.56.0 deleted the GTA VI save on their PS5 at the Send back step, then the

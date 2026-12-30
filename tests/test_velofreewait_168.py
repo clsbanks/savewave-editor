@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.68.0 (velofreewait-168): a FREE (non-Priority) account whose GarlicSaves free queue is closed under load must not
 sit on the closed queue. The save-crypto fallback behind GarlicSaves is an ordered poolrouting.CryptChain (Velocity,
 then the SaveWave Editor backup), so the free wait must cycle through its members in order and loop back to the start,

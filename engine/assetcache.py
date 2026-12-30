@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """3D models kept on this computer (GitHub #606; GET /assets3d-local/<file>). Off unless config.json says
 "models3d": {"cache": true}. READ ONLY as far as saves go: nothing here reads or writes a save.
 

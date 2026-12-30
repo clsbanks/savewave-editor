@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.63.0, GitHub #453 (maddoxluebker78): the Trunks tab's Add-commodity dropdown lost the player's pick. Each slot's
 dropdown was drawn from one shared option list with no selection kept, so any redraw of the tab (after an Add, a
 resize, or a quantity change) snapped every Add-commodity dropdown back to the first option (Marked Bills T5). A player

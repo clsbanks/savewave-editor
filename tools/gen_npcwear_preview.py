@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Build a single self-contained HTML preview of the native NPC-wardrobe set (engine/npcweardata.py plus the curated
 npcwear.PIECES), so the scope can be browsed and searched without the app: every piece with its readable label,
 category, which player body it fits (Jason or Lucia) and its hash, filterable by character and category, searchable by

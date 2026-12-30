@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.57.0, issue #276 (almarar10): "Failed re-save can leave an incomplete save marked for encryption".
 
 Until 1.57.0 a second Save edits swapped its new folder into mod/<save> first and ran the checks the encrypt needs

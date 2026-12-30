@@ -1,4 +1,4 @@
-// Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+// SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 // The fursuit page's colours (ui/fursuit.js; generated). SWATCH, SHADE and LIGHT: the 256 colours of the palette the suit's
 // tints pick from, 3 bytes each: the colour as it shows, its dark end and its light end. ZONES: per part, a small PNG of zone numbers
 // laid out as the piece's texture is: 0, 1 and 2 are its three tints, 3 the dark shading of the first.

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.57.0, TRUNKS OF ADDED CARS (garage.py; Discord, lurannh, PS5: a heist bag wouldn't go in the trunk of a car Save
 Garage added; GitHub #283, an added Neon or Dominator had none). An added car gets the trunk row the game gives its model
 (garagetrunks.py, from game-written saves, the game's item database and the model's storage type), in the shape the 13

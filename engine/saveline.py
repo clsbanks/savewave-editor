@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """The Save Garage line: the client half of Save Garage's own waiting line for GarlicSaves (the service is sgqueue/ in
 the site repo, at savegarage.dev/queue/v1; dev_scratch/research/queue/01-design.md).
 

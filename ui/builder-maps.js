@@ -1,4 +1,4 @@
-// Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+// SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 // The Map builder's ready stunt maps (an ES module without three.js, so node can run it), made for Save Garage out of
 // the objects a save can hold. Each is drawn round 0, 0 with the ground at 0 and its way north, and then turned and put
 // where it belongs: at {x, y, heading, z}, z above the ground there (or above the sea with `sky`).

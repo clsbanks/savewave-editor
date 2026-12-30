@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Character glitches (1.57.0, engine/mmchar.py). The feature, from expcodes' fork (github.com/expcodes/save-garage),
 was ported in with permission of the GPL-3.0 licence, like Merge Cars and the Car
 Editor Studio before it.
@@ -403,7 +403,7 @@ class Wiring(unittest.TestCase):
         self.assertEqual(credits.count('Character glitches'), 2)
         self.assertEqual(credits.count('`engine/mmchar.py`'), 2)
         head = (ROOT / 'engine' / 'mmchar.py').read_text('utf-8').split('"""')[0]
-        self.assertTrue(head.startswith('# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.\n'))
+        self.assertTrue(head.startswith('# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.\n'))
         self.assertIn('expcodes', head)
         self.assertIn('GPL-3.0', head)
         css = (ROOT / 'ui' / 'styles.css').read_text('utf-8')

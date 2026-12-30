@@ -1,4 +1,4 @@
-// Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+// SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 'use strict';
 // SaveWave Editor: redesigned UI for the local save editor service (same /api as the original UI, plus /api/slot and /api/stats).
 (() => {
@@ -1768,7 +1768,6 @@
       ${LIMIT_CODES_PB.includes(p.code) || p.limited ? gsReset() : ''}
       ${['key_rate_limited', 'send_keys_late', 'key_gate_cap'].includes(p.code) ? vipLinkHint(true) : ''}
       ${steps.length ? `<div class="pb-fix"><span class="pb-label">How to fix it</span><ol class="pb-steps">${steps.map(li).join('')}</ol></div>` : ''}
-      ${['key_rate_limited', 'key_timeout', 'key_queue_cap', 'send_keys_late', 'key_gate_cap'].includes(p.code) ? poolOffer(p.code) : ''}
       ${acts ? `<div class="pb-acts">${acts}</div>` : ''}
       ${raw ? `<details class="log pb-details"><summary>${ic('chevron-down')}<span>Show details</span></summary><div class="pb-raw"><pre tabindex="0" data-no-i18n>${esc(raw)}</pre>
         <button type="button" class="btn small" data-act="pb-copy">${ic('copy')}Copy details</button></div></details>` : ''}
@@ -34326,7 +34325,7 @@
   // note goes, a backup or pool source says so, and none of it shows after the PS5 has connected and moved on.
   // GarlicSaves' late answer ("answered too late") is no answer here.
   const KEY_FROM = [[/^Key service: answered in ([\d.]+) s/, 'garlic'],
-    [/^Key service: Save Garage's backup key service answered in ([\d.]+) s/, 'backup'],
+    [/^Key service: (?:Save Garage|SaveWave Editor)'s backup key service answered in ([\d.]+) s/, 'backup'],
     [/^Key service: a community console in the Save Garage pool answered in ([\d.]+) s/, 'pool'],
     [/^Key service: your PS5 answered in ([\d.]+) s/, 'own']];
   function sendKeys(job) {
@@ -34763,7 +34762,7 @@
   // 1.70.0 (Discord, 25 Dec, five VIP buyers in one night): at GarlicSaves' limit on an account without Priority, how the
   // month that comes with VIP reaches the account. Only for a player who has VIP already; it offers and links nothing
   const vipLinkHint = limited => !limited || gsPrio() || !S.state?.garlic?.stored ? '' : `<div class="detail vip-link-hint">
-      <strong>Do you have VIP on the SaveWave Editor Discord?</strong>
+      <strong>Do you have VIP on the Save Garage Discord?</strong>
       <span>Your month of GarlicSaves Priority starts once your Discord is linked there. Sign in on garlicsaves.com with the account you use here, and click “Link with Discord”. Then press Check my account again on the Sign in step.</span></div>`;
   const keyGateBox = job => {
     const g = job.keyGate;
@@ -34799,7 +34798,6 @@
       ${who ? `<div>${esc(who)}</div>` : ''}${again ? `<div>${esc(again)}</div>` : ''}${gsLine(undefined, q.status === 'limited')}
       <div>${q.status === 'limited' ? 'GarlicSaves sets this limit. Your PS5 and your network are fine, and your saves are safe on this computer.'
         : 'GarlicSaves is very busy right now. That is on its side: your PS5 and your network are fine, and your saves are safe on this computer.'}</div>${vipLinkHint(q.status === 'limited')}
-      ${job.kind === 'upload' || gsPrio() ? '' : poolSkip(S.state?.pool)}
       ${job.kind === 'upload' ? `<div class="detail">Your PS5 waits only about ${PS5_KEY_MINUTES} minutes on its Data Transfer screen. If GarlicSaves can’t send the keys by then, the PS5 stops, and SaveWave Editor then tells you what to do next.</div>${awakeNote()}</div>`
         : `<div>You can leave this open and do something else. SaveWave Editor keeps your place and carries on by itself.</div>
       <div class="detail">${q.limit == null ? 'SaveWave Editor keeps waiting until you cancel.' : `SaveWave Editor stops waiting after ${q.limit} minutes.`} You can change this on the Sign in step, under Advanced options.</div>${awakeNote()}</div>`}`;

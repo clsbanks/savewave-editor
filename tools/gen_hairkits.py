@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Write engine/hairkits.py: the hairstyles and beards the game's own characters wear that engine/hairdata.py and the
 barber's lists don't have (0x213E5121, long wavy pigtails, shared on Discord on 25 Dec 2026: "Unknown hash").
 
@@ -32,7 +32,7 @@ BEARDS = {'box': 'Box beard', 'full': 'Full beard', 'goatee': 'Goatee', 'stubble
           'strip': 'Chin strip', 'bandholz': 'Long full beard', 'imperial': 'Imperial moustache', 'chops': 'Mutton chops',
           'soulpatch': 'Soul patch'}
 MODEL = re.compile(r'(hair|beard)([a-z]+)_(fr1|mr1)_(\d{3})(?:_([a-z]+))?(?:_l(\d\d))?(?:_f(\d\d))?')
-HEAD = '''# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+HEAD = '''# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Hairstyles and beards the game's own characters wear that no barber sells and hairdata.py doesn't list: whose body
 they are for and a name. Written by tools/gen_hairkits.py: see there."""
 

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.63.0 (priobackup-162): an account with GarlicSaves Priority keeps to GarlicSaves and never takes a place on Save
 Garage's one thin backup service, so that free pool is reserved for players without Priority.
 

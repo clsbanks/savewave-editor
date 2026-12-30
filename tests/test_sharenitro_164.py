@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Nitro/boost crash via the shared-vehicle code import (nitrocrash-164 gap, found in review).
 
 garage.py refuses a nitrous/KERS boost on the firetruck and wheelchair on the add, parked, studio-swap and quick-upgrade

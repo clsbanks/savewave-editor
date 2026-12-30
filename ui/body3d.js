@@ -1,4 +1,4 @@
-// Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+// SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 // The Body sliders' "View in 3D" preview (GitHub #465) shapes the SAME real character body the Wardrobe's 3D view uses:
 // app.js loads Lucia's or Jason's base model through the models3d plumbing (viewer3d.js loadBase), then hands this
 // module's bodyPose() to viewer.setPose(). Nothing is downloaded or embedded here; this file is pure maths, no three.js

@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """GitHub #400 again on 1.61.0 (XAgarthaX, PS5): Vicki with every part ticked still comes out with piercings, "even
 ears" (engine/charlooks.py THE PLAYER'S SHOP PIERCINGS, 1.61.1).
 

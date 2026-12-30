@@ -1,4 +1,4 @@
-// Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+// SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 // The Map builder's 3D models (an ES module, loaded by builder3d.js): every object and vehicle that can be placed, as
 // it looks in the game. The files are Save Garage's own 3D assets (the address the Garage's cars come from), never in
 // the app: props/manifest.json ("sg-props/1": {props: {key: {file, bytes}}}, keys as engine/placeddata.py) for the

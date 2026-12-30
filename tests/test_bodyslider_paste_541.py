@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Body sliders paste regression (bodyslider-165, GitHub #541, "Body Sliders Not Being Applied", reporter on 1.63.1,
 PS5): after editing body sliders and using a body code, the edited sliders did not reach the game and SaveWave Editor
 reported "0 Body Sliders" being sent.

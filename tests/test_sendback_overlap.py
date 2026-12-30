@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.51.0: "Save edits to all saves" encrypts two saves at a time (app.ENCRYPT_AT_ONCE), so a batch waits for
 GarlicSaves' queue about half as long, and still imports the saves, and decides how the job ends, in order: a save whose
 encrypt fails stops the job at that save, the saves before it stay saved, the ones after it aren't imported and no new

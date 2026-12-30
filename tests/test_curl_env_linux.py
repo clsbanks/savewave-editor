@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """The packaged Linux app's curl for savegarage.dev (the key relay, the backup service, the 3D models' grant, the line
 and enrolment) gets the library path the app was started with, as garlic.py's curl and the update check do
 (garlic.curl_env).

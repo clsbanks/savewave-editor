@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """npcimport-165: the community's "add an NPC from a hash line" method, incorporated safely. An older community/AI
 upload of charlooksnpc.py added about twenty-two new looks. engine/charlooksnpc.py is generated and verified against
 tools/gen_charlooksnpc.py (test_npcall_158.test_generated_up_to_date), so it cannot be hand-edited; and the generated

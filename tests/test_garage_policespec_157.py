@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """1.57.0 (skeletonpelican, Discord thread 1580407615278686438, 1.56.0, PS5): "the edit for garage didnt match this save
 (garage.py line 3640)", save_bad_request on every save of an edit with a '92 Patriot added on police spec. With
 Experimental on the page offered Call it with ScooterBrothers on a police spec pick and called military vehicles by

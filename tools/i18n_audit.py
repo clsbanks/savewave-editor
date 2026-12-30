@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Developer tool: audits the page's translations (ui/i18n/<code>.json) and compares two releases. It only READS: it
 never translates anything and never writes a locale file. Standard library only, no network (git is run locally).
 

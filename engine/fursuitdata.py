@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Render-cache entries for the fursuit pieces (generated; engine/fursuit.py uses them).
 
 Built with the entry rule of tools/gen_charlookscache.py from the game's global wardrobe table, which holds Jason's own

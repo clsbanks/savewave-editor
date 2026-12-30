@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """The text codecs SaveWave Editor and the standard library look up by name, loaded once while the program starts.
 
 1.69.0 (GitHub #767, Discord uppereastsides; an Apple silicon Mac, Python 3.9.6, desktop app and browser version alike): a

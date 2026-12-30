@@ -1,4 +1,4 @@
-# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+# SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 """Earlier clothing edits that aren't on the PS5 any more (1.52.0): whether the clothes an earlier edit gave Lucia or
 Jason are in any save of a new download (GET /api/wardrobe-check). Nothing here writes a save.
 

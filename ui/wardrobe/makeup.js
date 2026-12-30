@@ -1,4 +1,4 @@
-// Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+// SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 // The new Wardrobe's Make-up panel (1.70.0; a private file of lighting.js, whose button opens it). Players on Discord
 // asked to see a make-up before they apply it: every whole make-up of the game (engine makeups.py, makeup-list.js) as a
 // picture of Lucia's face, and the picked one on her 3D face at once (viewer.js makeup). A view only, until Add to my look

@@ -1,4 +1,4 @@
-// Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+// SaveWave Editor - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
 // The Map builder's races and test drive (an ES module without three.js, so node can run it): a track through
 // checkpoints, a simple car that drives on the ground and on what is placed, and drivers that follow the track.
 // Everything is in the game's metres, z up, headings in degrees with 0 north and 90 west, as the builder has them.
