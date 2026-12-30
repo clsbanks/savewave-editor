@@ -6,7 +6,9 @@
 The folder must have been made by scripts/prepare_release.py and signed by scripts/sign_release.py sign. The script
 checks the signature and every file before it uploads anything. It needs the GitHub CLI (gh), logged in to an account
 that can write releases for the fork. The release for the tag must already exist and be published (not a draft or
-prerelease). Uploaded files replace GitHub release files with the same names; the checksum files go last."""
+prerelease). Uploaded files replace GitHub release files with the same names; the checksum files go last. After the
+upload, the script asks the mirror repository (clsbanks/savewave-mirror) to copy the three release files, so the mirror
+follows each new release right away."""
 import argparse
 import json
 import re
@@ -19,6 +21,8 @@ sys.path.insert(0, str(HERE))
 import sign_release  # noqa: E402
 
 REPO = 'clsbanks/savewave-editor'
+MIRROR_REPO = 'clsbanks/savewave-mirror'
+MIRROR_WORKFLOW = 'mirror-latest-release.yml'
 SUMS, SIG = sign_release.SUMS, sign_release.SIG
 TAG_RE = re.compile(r'v[0-9]+\.[0-9]+\.[0-9]+')
 
@@ -51,6 +55,15 @@ def release_view(tag, fields):
 
 def norm(text):
     return (text or '').replace('\r\n', '\n').replace('\r', '\n').strip()
+
+
+def start_mirror(tag):
+    """Ask the mirror repository to copy the three files for this release now."""
+    try:
+        gh('workflow', 'run', MIRROR_WORKFLOW, '--repo', MIRROR_REPO, '--ref', 'main')
+    except Refused as e:
+        raise Refused('the release is uploaded, but the mirror copy could not start: %s' % e)
+    print('Started the mirror copy for %s: https://github.com/%s/actions/workflows/%s' % (tag, MIRROR_REPO, MIRROR_WORKFLOW))
 
 
 def main(argv):
@@ -109,6 +122,7 @@ def main(argv):
         raise Refused('the release notes on GitHub do not match %s after the update' % notes_path)
     print('Uploaded %d files and updated the release notes for %s.' % (len(local), a.tag))
     print(rel.get('url') or check.get('url') or 'https://github.com/%s/releases/tag/%s' % (REPO, a.tag))
+    start_mirror(a.tag)
     return 0
 
 

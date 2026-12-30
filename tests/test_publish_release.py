@@ -31,11 +31,12 @@ URL = 'https://github.com/clsbanks/savewave-editor/releases/tag/' + TAG
 class FakeGh:
     """Stands in for the gh command. It keeps a small release state in memory and records every call."""
 
-    def __init__(self, bad_size=False):
+    def __init__(self, bad_size=False, mirror_fails=False):
         self.calls = []
         self.uploads = []
         self.edits = 0
         self.bad_size = bad_size
+        self.mirror_fails = mirror_fails
         self.state = {'url': URL, 'isDraft': False, 'isPrerelease': False, 'assets': {}, 'body': 'old notes'}
 
     def __call__(self, *args):
@@ -74,6 +75,10 @@ class FakeGh:
             notes = Path(args[args.index('--notes-file') + 1])
             self.state['body'] = notes.read_text(encoding='utf-8')
             self.edits += 1
+            return ''
+        if args[:2] == ('workflow', 'run'):
+            if self.mirror_fails:
+                raise publish_release.Refused('gh workflow failed: mirror workflow is disabled')
             return ''
         raise AssertionError('unexpected gh call: %r' % (args,))
 
@@ -130,6 +135,18 @@ class PublishReleaseTests(unittest.TestCase):
         self.assertEqual(self.fake.edits, 1)
         self.assertIn('Uploaded 6 files and updated the release notes for ' + TAG, printed)
         self.assertIn(URL, printed)
+        self.assertEqual(
+            self.fake.calls[-1],
+            ('workflow', 'run', 'mirror-latest-release.yml', '--repo', 'clsbanks/savewave-mirror', '--ref', 'main'),
+        )
+        self.assertIn('Started the mirror copy for ' + TAG, printed)
+
+    def test_mirror_start_failure_is_reported(self):
+        self.fake.mirror_fails = True
+        with self.assertRaisesRegex(publish_release.Refused, 'mirror copy could not start'):
+            self.run_main()
+        self.assertEqual(self.fake.state['body'], self.notes.read_text(encoding='utf-8'))
+        self.assertEqual(self.fake.calls[-1][:2], ('workflow', 'run'))
 
     def test_unsigned_folder_is_refused(self):
         unsigned = self.base / 'unsigned'
